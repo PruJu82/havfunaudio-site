@@ -94,6 +94,7 @@ fenêtre de licence recouvre l'interface jusqu'à l'activation. Réinstaller ne 
 <p>Une fois activé, Comma fonctionne hors ligne. Il vérifie la clé auprès de la boutique de temps à autre ; être hors ligne ne change rien. Seules la clé
 et une empreinte anonyme de l'ordinateur sont envoyées, rien d'autre. La fenêtre de licence indique l'état : les jours d'essai restants, ou
 « Activated on this computer » avec la clé en partie masquée.</p>
+<p><strong>Crédits.</strong> Comma est construit avec JUCE. La police de l'interface est Inter by Rasmus Andersson, SIL Open Font License 1.1 ; les textes des licences sont installés à côté de Comma (<span class="ui">Inter-OFL.txt</span>, <span class="ui">THIRD-PARTY-NOTICES.txt</span>).</p>
 
 <!-- ============================================================ -->
 <h2 id="quick">3. Prise en main rapide</h2>
@@ -144,12 +145,13 @@ Dans un hôte, c'est le tempo de l'hôte qui commande.</p>
 <h2 id="controls">5. Manipuler les réglages</h2>
 <table>
   <tr><th>Geste</th><th>Effet</th></tr>
-  <tr><td>Glisser</td><td>Change la valeur. Les potentiomètres suivent les glissements verticaux ou horizontaux ; les cases de valeur suivent les glissements horizontaux. Un simple clic ne fait jamais sauter une valeur.</td></tr>
+  <tr><td>Glisser</td><td>Change la valeur. Les potentiomètres suivent les glissements verticaux ou horizontaux ; les cases de valeur suivent les glissements horizontaux. Un simple clic ne fait jamais sauter une valeur. <kbd>Maj</kbd> enfoncé pendant le glissement : le <strong>réglage fin</strong>, dix fois plus lent, sur les potentiomètres, les cases, les chiffres du Ratio et les graphes ; enfoncez-le ou lâchez-le en plein geste, la valeur ne saute pas.</td></tr>
   <tr><td>Clic sur une case à choix</td><td>Jusqu'à six choix : passe au suivant (et revient au premier après le dernier). Plus de six (valeurs de note, moteurs, modes et sources de Warp, Routes...) : ouvre un menu de tous les choix, rangés par sections (pour les valeurs de note : normales, pointées, triolets), le choix actuel coché. Un glissement ou la molette fait défiler les choix.</td></tr>
   <tr><td>Commutateurs et sélecteurs</td><td>(Peak / RMS / LUFS, M / K / C, les circuits du Dist, le type des Mods...) Cliquez sur la position voulue, ou glissez le curseur jusqu'à elle. Avec deux ou trois positions, un clic sur la position actuelle passe à la suivante.</td></tr>
   <tr><td>Molette</td><td>Sur une case de valeur : un pas par cran.</td></tr>
   <tr><td>Double-clic</td><td>Retour à la valeur par défaut. Sur un potentiomètre de macro : retour au repos. Sur une case de panoramique : centre.</td></tr>
-  <tr><td>Triple-clic</td><td>Ouvre <em>Set value...</em> : tapez la valeur dans l'unité affichée (la fenêtre indique la plage). Entrée = OK, Échap = annuler.</td></tr>
+  <tr><td>Triple-clic, ou le crayon</td><td>Ouvre <em>Set value...</em> : tapez la valeur dans l'unité affichée (la fenêtre indique la plage). Entrée = OK, Échap = annuler. Au survol d'un réglage de valeur, un petit <strong>crayon</strong> apparaît dans son coin en bas à droite : un clic dessus ouvre la même fenêtre.</td></tr>
+  <tr><td>Trois points <span class="ui">⋮</span></td><td>Debout, à côté d'un nom (numéro de voix, macro, étiquette XY, bouton Mod, dossier, tag) ou dans le coin en haut à droite d'un graphe (enveloppes, EQ, filtres, Spectron) : un clic ouvre le menu de ce qui est là, le même que le clic droit. Ce qui marche se voit : le clic droit reste un raccourci, jamais le seul chemin.</td></tr>
   <tr><td>Clic droit</td><td>Le menu du réglage : <em>Set value...</em>, et pour chaque liaison de modulation qui l'atteint : Amount +10 %, Amount -10 %, Invert sign, Set amount..., Remove link.</td></tr>
   <tr><td>Survol</td><td>Une bulle affiche la valeur. Avec <span class="ui">?</span> allumé, une bulle d'aide explique le réglage.</td></tr>
   <tr><td>SYNC (graphes d'enveloppe)</td><td>En haut à gauche de chaque graphe d'enveloppe, sauf la hauteur : Attack, Decay et Release deviennent des valeurs de note du tempo (de 0 à 4 mesures, triolets et pointées). Chaque temps prend la valeur la plus proche, lue à 120 BPM (0,5 s = une noire) : glisser un point passe d'une valeur à l'autre, et les chiffres se lisent en valeurs de note. Une source de modulation sur Attack ou Decay les fait toujours bouger, de valeur en valeur. Éteint : les temps en secondes reviennent, inchangés.</td></tr>
@@ -159,7 +161,8 @@ l'<strong>information</strong> (une valeur, ou ce qu'une source de modulation fa
 <p>Un réglage sans effet dans la configuration actuelle est <strong>grisé</strong> (par exemple Res du filtre de Crush quand
 sa Band est grande ouverte).</p>
 <h3>Étiquettes cliquables</h3>
-<p>Une étiquette n'est pas toujours un simple nom. Certaines sont elles-mêmes le mute ou l'interrupteur de ce qu'elles nomment : cliquez sur le mot. L'étiquette
+<p>Une étiquette n'est pas toujours un simple nom. Certaines sont elles-mêmes le mute ou l'interrupteur de ce qu'elles nomment : cliquez sur le mot. Un mot
+qui se clique (Ratio, Semi, Pitch, Rate, Snap...) est écrit à la couleur d'accent ; un mot qui nomme seulement reste pâle. L'étiquette
 dit l'état actuel, par sa couleur ou par son texte. La valeur derrière une étiquette qui change de mode est conservée : revenez-y, elle est toujours là.</p>
 <table class="col-libre">
   <tr><th>Étiquette</th><th>Un clic...</th></tr>
@@ -168,14 +171,16 @@ dit l'état actuel, par sa couleur ou par son texte. La valeur derrière une ét
   <tr><td>Titres de cadre <span class="ui">ATTACK</span>, <span class="ui">WARP 1</span>, <span class="ui">WARP 2</span></td><td>Éteignent ou allument ce bloc (titre pâle quand il est éteint). Warp garde son mode.</td></tr>
   <tr><td><span class="ui">Ratio</span> / <span class="ui">Hz</span> (tête de voix)</td><td>La voix suit le clavier selon un rapport, ou joue une fréquence fixe.</td></tr>
   <tr><td><span class="ui">Semi</span> (Wave A et B, Logic A et B), <span class="ui">Pitch</span> (Impact, bande de Noise), <span class="ui">Cut</span> (filtre d'Attack), <span class="ui">Ratio</span> (Mod et Rate du Mangle)</td><td>Passe en mode Hz : l'étiquette devient <span class="ui">Hz</span> et la case donne une fréquence. Cliquez sur <span class="ui">Hz</span> pour revenir.</td></tr>
-  <tr><td><span class="ui">Div</span> / <span class="ui">Time</span> (Delay, Prism), <span class="ui">Div</span> / <span class="ui">Rate</span> (Flange, Phaser, les Mods)</td><td>Une valeur de note du tempo de l'hôte, ou un temps ou une vitesse libres. Une seule case s'affiche, au même endroit.</td></tr>
+  <tr><td><span class="ui">Rate</span> (Chorus, Flange, Phaser, Cloud, Spatial, Drift et Bloom de Motion, Disperse du Mangle, les Mods)</td><td>Trois unités pour une vitesse : <em>Hz</em> ; <em>Sync</em>, une valeur de note du tempo de l'hôte, qui prend la place de la valeur ; <em>ms</em>, la durée d'un cycle (tapez « 500 » ou « 2.5 s »). Un clic passe à l'unité suivante ; les trois points, juste après le mot, ouvrent la liste <em>Hz / Sync / ms</em>. Chaque unité garde sa valeur.</td></tr>
+  <tr><td><span class="ui">Sync</span> / <span class="ui">ms</span> (Delay, Prism)</td><td>Le temps en valeur de note du tempo de l'hôte, ou en ms. Ses trois points ouvrent le même choix.</td></tr>
   <tr><td><span class="ui">Snap</span> (Sidechain)</td><td>Fait défiler l'aimant de la courbe : Off, 1/4, 1/8, 1/16, 1/32.</td></tr>
-  <tr><td><span class="ui">Init</span> (Sidechain), <span class="ui">Mask</span> (Cloud)</td><td>Une action : la courbe de départ revient ; toutes les zones du masque reviennent.</td></tr>
+  <tr><td><span class="ui">Mask</span> (Cloud)</td><td>Une action : toutes les zones du masque reviennent.</td></tr>
 </table>
-<p>Cliquer sur le titre d'un cadre de moteur (<span class="ui">ADD</span>, <span class="ui">WAVE</span>...) ouvre la liste des moteurs de cette voix.
+<p>
 Le casque est le solo, partout où il apparaît.</p>
-<p><strong>Annuler.</strong> Comma n'a pas d'annulation générale, mais chaque changement est signalé à l'hôte : la fonction Annuler de votre hôte le voit donc.
-Les dés et les collages ont leur propre annulation : un clic droit sur un dé revient à l'état d'avant le tirage ; <em>Undo paste</em> dans les
+<p><strong>Annuler.</strong> Les flèches <span class="ui">Undo</span> et <span class="ui">Redo</span> de la barre du haut (ou <kbd>Ctrl</kbd> + <kbd>Z</kbd>,
+<kbd>Ctrl</kbd> + <kbd>Y</kbd>) annulent et refont les changements de réglages ; chaque changement est aussi signalé à l'hôte.
+Les dés et les collages ont en plus leur propre annulation : la flèche de retour <span class="ui">↶</span> après les dés, ou un clic droit sur un dé, revient à l'état d'avant le tirage ; <em>Undo paste</em> dans les
 menus de copie.</p>
 
 <!-- ============================================================ -->
@@ -187,12 +192,12 @@ menus de copie.</p>
 <figure><img src="img/voice-head.webp" alt="La tête de la voix V1"><figcaption>La tête de V1.</figcaption></figure>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Numéro de voix</td><td>Un clic coupe la voix (elle se grise, et son moteur, son spectre et sa page pâlissent). Clic droit : <em>Copy</em> copie le son de cette voix, <em>Paste</em> le colle sur une autre voix, <em>Copy to the other voices</em>, <em>Undo paste</em>. Le rapport, le désaccord, le niveau, le panoramique, le mute et le solo ne sont pas copiés. Un Exciter d'Impact qui désignerait la voix où il arrive repasse sur Hit.</td></tr>
+  <tr><td>Numéro de voix</td><td>Un clic coupe la voix (elle se grise, et son moteur, son spectre et sa page pâlissent). Ses trois points (à sa droite), ou un clic droit : <em>Copy</em> copie le son de cette voix, <em>Paste</em> le colle sur une autre voix, <em>Copy to the other voices</em>, <em>Undo paste</em>. Le rapport, le désaccord, le niveau, le panoramique, le mute et le solo ne sont pas copiés. Un Exciter d'Impact qui désignerait la voix où il arrive repasse sur Hit.</td></tr>
   <tr><td>Casque</td><td>Met cette voix en solo. Une voix en solo joue même si elle est coupée.</td></tr>
-  <tr><td>Case du moteur</td><td>Le moteur de la voix : Add, Impact, Chaos, Logic, Shard, Wave, Sample, Noise ou Empty. Clic : la liste des moteurs (un second clic la ferme) ; glisser : les fait défiler. Le titre du cadre du moteur ouvre la même liste.</td></tr>
-  <tr><td>Dés (trois)</td><td>Argenté : tire le moteur seul (jamais Empty). Doré : tire une texture jouable pour la voix (circuit de dissonance, Pluck, PM, Spectron avec sa courbe, et ses deux Warps). Rose : la même chose sur toute leur plage. Clic droit sur l'un d'eux : retour à l'état précédent.</td></tr>
-  <tr><td>Ratio</td><td>Hauteur de la voix en multiple de la note : 1 = la note, 2 = une octave au-dessus, 1,5 = une quinte (de 0,1 à 8). Faites glisser un chiffre vers le haut ou le bas pour le changer (<kbd>Ctrl</kbd> : plus lentement), cliquez pour taper une valeur. Déposez ici une source de modulation pour moduler la hauteur de cette voix seule, en demi-tons. Cliquez sur l'étiquette <span class="ui">Ratio</span>, ou faites un clic droit sur la case, pour une <strong>fréquence fixe</strong> (de 10 à 999,9 Hz) : la voix ignore le clavier, pour un bourdon, une grosse caisse ou un tom. Pitch, le désaccord et l'enveloppe de hauteur la déplacent toujours.</td></tr>
-  <tr><td>ct (V Detune)</td><td>Désaccorde la voix par rapport à son rapport, quel que soit son moteur (jusqu'à 2 demi-tons de part et d'autre). Quelques cents contre les autres voix : elles battent et l'accord respire. Clic droit : le désaccord en <strong>Hz</strong> à la place (jusqu'à 20 Hz de part et d'autre), le même battement sur toutes les notes, là où les cents battent plus vite vers le haut du clavier.</td></tr>
+  <tr><td>Case du moteur</td><td>Le moteur de la voix : Add, Impact, Chaos, Logic, Shard, Wave, Sample, Noise ou Empty. Clic : la liste des moteurs (un second clic la ferme) ; glisser : les fait défiler.</td></tr>
+  <tr><td>Dé</td><td>Le dé doré tire une texture jouable pour la voix (circuit de dissonance, Pluck, PM, Spectron avec sa courbe, et ses deux Warps). Ses trois points, à côté : tirer le <em>moteur seul</em> (jamais Empty), tirer <em>tout</em> sur toute sa plage, ou revenir en arrière (la texture, ou le moteur d'avant). Clic droit sur le dé : retour à l'état précédent.</td></tr>
+  <tr><td>Ratio</td><td>Hauteur de la voix en multiple de la note : 1 = la note, 2 = une octave au-dessus, 1,5 = une quinte (de 0,1 à 8). Faites glisser un chiffre vers le haut ou le bas pour le changer (<kbd>Maj</kbd> : pas fins), cliquez pour taper une valeur. Déposez ici une source de modulation pour moduler la hauteur de cette voix seule, en demi-tons. Cliquez sur l'étiquette <span class="ui">Ratio</span>, ou faites un clic droit sur la case, pour une <strong>fréquence fixe</strong> (de 10 à 999,9 Hz) : la voix ignore le clavier, pour un bourdon, une grosse caisse ou un tom. Pitch, le désaccord et l'enveloppe de hauteur la déplacent toujours. Les trois points, juste après le mot, ouvrent le même choix.</td></tr>
+  <tr><td>ct (V Detune)</td><td>Désaccorde la voix par rapport à son rapport, quel que soit son moteur (jusqu'à 2 demi-tons de part et d'autre). Quelques cents contre les autres voix : elles battent et l'accord respire. Un clic sur l'unité (<span class="ui">ct</span>, à la couleur d'accent), ou un clic droit : le désaccord en <strong>Hz</strong> à la place (jusqu'à 20 Hz de part et d'autre), le même battement sur toutes les notes, là où les cents battent plus vite vers le haut du clavier.</td></tr>
   <tr><td>Pan</td><td>Panoramique de la voix. Double-clic : centre. Le réglage <span class="ui">Stereo</span> de Spatial élargit ou resserre toutes les voix à la fois.</td></tr>
   <tr><td>Spectre</td><td>Le spectre en direct de la sortie de cette voix (30 Hz à 16 kHz, sur 72 dB).</td></tr>
 </table>
@@ -219,7 +224,18 @@ voix) et un <span class="ui">KeyT</span> (suivi de clavier : à 100, le moteur s
 ou texture fixe ; entre les deux, il suit moins). Plusieurs réglages de hauteur ont un <strong>mode Hz</strong> : cliquez sur l'étiquette
 (<span class="ui">Semi</span>, <span class="ui">Pitch</span> ou <span class="ui">Cut</span>) pour régler plutôt une fréquence fixe, cliquez de nouveau pour revenir.
 En mode Hz, la molette donne des pas fins.</p>
-<p>Cliquez sur le titre d'un moteur (<span class="ui">ADD</span>, <span class="ui">IMPACT</span>...) pour ouvrir la liste des moteurs et en changer : la même liste que dans la tête de voix. Rien ne change tant que vous n'avez pas choisi ; un second clic ferme la liste. Le moteur d'une voix coupée pâlit.</p>
+<p>Chaque rangée se lit de gauche à droite, dans le sens du son. D'abord l'<strong>objet</strong> du moteur : son graphe, son nom à flèches (une liste, ou le système du Chaos) et dans son coin le dé rose, le dé doré et la flèche de retour <span class="ui">↶</span> (voir Les dés). Puis ses <strong>familles</strong> de réglages, chacune dans un cadre teinté avec son titre : un potard à picto au-dessus de sa valeur pour un réglage continu (on tire le potard ou sa valeur), une pilule pour un choix, et <span class="ui">OUT</span> au bout, avec <span class="ui">Vol</span> en fader. Wave et Logic (A en haut, B en bas) et Shard (quatre shards) gardent des cases en grille. Le moteur se choisit dans la tête de voix ; le moteur d'une voix coupée pâlit.</p>
+<table>
+  <tr><th>Moteur</th><th>Familles, de gauche à droite</th></tr>
+  <tr><td>Add</td><td>SPECTRUM (Partials, Slope) &middot; PITCH (Det Rank, KeyT) &middot; OUT (Vol)</td></tr>
+  <tr><td>Impact</td><td>EXCITE (Input, Hard, Exciter) &middot; BODY (Inharm, Damp, Position, Modes, Material) &middot; PITCH (Pitch, KeyT, Decay) &middot; OUT (Width, Vol)</td></tr>
+  <tr><td>Chaos</td><td>MOTION (Chaos, Rate, Smooth, Retrig, Out) &middot; PITCH (Oct, Semi, KeyT) &middot; BANK (12 bands, Q, Bright, Bands) &middot; OUT (Drive, Mix, Stereo, Vol)</td></tr>
+  <tr><td>Logic</td><td>PITCH (A / B, Oct, Semi, KeyT, Fine) &middot; SHAPE (PW, Gate, Soft) &middot; OUT (Vol)</td></tr>
+  <tr><td>Shard</td><td>SHARDS (1-4) &middot; CUT (Num, Size, Frac, Jitter) &middot; CARRIER (Oct, Semi, KeyT) &middot; OUT (Vol)</td></tr>
+  <tr><td>Wave</td><td>TABLE (A / B, Scan, PW) &middot; PITCH (Oct, Semi, Fine, KeyT) &middot; OUT (Pan, Vol)</td></tr>
+  <tr><td>Sample</td><td>GRAIN (Position, Scan, Spray, Grain, Density, Reverse, Mode) &middot; PITCH (Pitch, Detune, KeyT) &middot; OUT (Width, Gain, Vol)</td></tr>
+  <tr><td>Noise</td><td>SOURCE (Density, Jitter, Grain, Color, Clusters, Mode) &middot; LOOP (Loop, Length) &middot; BAND (Band, Pitch, Res, KeyT) &middot; OUT (Width, Vol)</td></tr>
+</table>
 <figure><img src="img/engines-a.webp" alt="Les moteurs Add, Impact, Chaos et Logic"><figcaption>La page Engine : Add, Impact, Chaos et Logic.</figcaption></figure>
 <figure><img src="img/engines-b.webp" alt="Les moteurs Shard, Wave, Sample et Noise"><figcaption>Shard, Wave, Sample et Noise.</figcaption></figure>
 <p><strong>Parcourir.</strong> Les graphes de Wave, des tables de Shard, d'Impact, de Sample et de Noise ont deux flèches, à gauche et à droite : elles parcourent la liste sans l'ouvrir. Les listes sont rangées par familles (les sous-dossiers de la bibliothèque, pour les tables et les samples).</p>
@@ -236,7 +252,7 @@ agissent le plus finement, partiel par partiel.</p>
   <tr><td>Partials</td><td>Le nombre de partiels calculés, fractionnaire (le plus haut apparaît en fondu). Balayez-le pour une ouverture continue du spectre.</td></tr>
   <tr><td>Slope</td><td>Équilibre des niveaux des partiels. 1 = classique (chaque partiel à 1/n, comme une dent de scie). Plus bas = plus brillant : 0 = tous égaux, sous 0 le haut devient plus fort. Plus haut = plus sombre. Le niveau global reste le même.</td></tr>
   <tr><td>KeyT, Vol</td><td>Suivi de clavier et niveau (voir plus haut).</td></tr>
-  <tr><td>Dés</td><td>Doré : un spectre jouable (Partials de 4 à 40, Slope de 0,6 à 1,6, un Det Rank modéré). Rose : Partials, Slope et Det Rank sur toute leur plage.</td></tr>
+  <tr><td>Dé</td><td>Doré : un spectre jouable (Partials de 4 à 40, Slope de 0,6 à 1,6, un Det Rank modéré). Rose : Partials, Slope et Det Rank sur toute leur plage.</td></tr>
 </table>
 
 <h3 id="eng-impact">Impact</h3>
@@ -244,7 +260,7 @@ agissent le plus finement, partiel par partiel.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
   <tr><td>Graphe</td><td>Les modes de l'objet : chaque barre est un mode, placé selon sa fréquence (d'une octave sous la note à neuf au-dessus), aussi haute que Position la laisse sonner, plus claire quand elle dure plus longtemps. Clic : la liste des objets.</td></tr>
-  <tr><td>Liste d'objets</td><td>Recettes d'Impact par catégorie. <em>Custom</em> quand aucun ne correspond. Dé doré : une autre catégorie de la même famille ; dé rose : l'objet entier, n'importe où.</td></tr>
+  <tr><td>Liste d'objets</td><td>Recettes d'Impact par catégorie. <em>Custom</em> quand aucun ne correspond. Dé doré : une autre catégorie de la même famille ; rose : l'objet entier, n'importe où.</td></tr>
   <tr><td>Material</td><td>Tube, Bell, Bar, Membrane, Plate, du presque harmonique au dense. Entre deux, le plus proche s'affiche avec ~. Vous pouvez taper un nom ou un nombre.</td></tr>
   <tr><td>Hard</td><td>La force de la frappe : 0 = une mailloche douce (les modes aigus sonnent à peine), 100 = un clic.</td></tr>
   <tr><td>Decay</td><td>La durée de résonance, en secondes (jusqu'à -60 dB).</td></tr>
@@ -276,7 +292,7 @@ agissent le plus finement, partiel par partiel.</p>
   <tr><td>Mix</td><td>Du chaos brut (0) au chaos filtré par les bandes (1), à niveau égal.</td></tr>
   <tr><td>Drive</td><td>Sature le système avant les bandes (suréchantillonné, à niveau égal).</td></tr>
   <tr><td>Stereo</td><td>Une autre variable du système est ajoutée à gauche et retranchée à droite : l'attracteur dans l'espace.</td></tr>
-  <tr><td>Dés</td><td>Doré : un système jouable. Rose : tout ce qui précède sur toute sa plage. Aucun ne touche à KeyT, Retrig, Oct, Semi, aux bandes dessinées ni à Vol.</td></tr>
+  <tr><td>Dé</td><td>Doré : un système jouable. Rose : tout ce qui précède sur toute sa plage. Aucun des deux tirages ne touche à KeyT, Retrig, Oct, Semi, aux bandes dessinées ni à Vol.</td></tr>
 </table>
 
 <h3 id="eng-logic">Logic</h3>
@@ -291,7 +307,7 @@ agissent le plus finement, partiel par partiel.</p>
   <tr><td>Gate</td><td>La façon dont les deux carrés se combinent en un bit : XOR, XNOR, AND, NAND ou OR.</td></tr>
   <tr><td>Fine</td><td>Désaccorde B en cents : le battement qui fait bouger le son.</td></tr>
   <tr><td>Soft</td><td>Arrondit les fronts : un passe-bas qui suit la note.</td></tr>
-  <tr><td>Dés</td><td>Doré : une paire jouable (A près de la note, B sur un intervalle musical). Rose : Oct, Semi, PW, Gate, Fine et Soft n'importe où.</td></tr>
+  <tr><td>Dé</td><td>Doré : une paire jouable (A près de la note, B sur un intervalle musical). Rose : Oct, Semi, PW, Gate, Fine et Soft n'importe où.</td></tr>
 </table>
 
 <h3 id="eng-shard">Shard</h3>
@@ -300,7 +316,7 @@ agissent le plus finement, partiel par partiel.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
   <tr><td>Graphe</td><td>Un tour d'éclats côte à côte, en alternance cyan et blanc.</td></tr>
-  <tr><td>Tables 1-4</td><td>La table de chaque éclat. Clic : en choisir une autre ; clic droit : ouvrir ou relire le dossier Wavetables ; glissement latéral : la parcourir ; flèches : la table précédente ou suivante.</td></tr>
+  <tr><td>Tables 1-4</td><td>La table de chaque éclat. Clic : en choisir une autre (la liste ouvre ou relit aussi le dossier Wavetables) ; glissement latéral : la parcourir ; flèches : la table précédente ou suivante.</td></tr>
   <tr><td>Scan, Oct, Semi, Fine</td><td>Par éclat : position dans sa table, et sa hauteur par rapport à la porteuse (plus de cycles comprimés : la texture change, la note reste).</td></tr>
   <tr><td>Duty</td><td>Déforme la forme de l'éclat : l'endroit où tombe son milieu (50 % = tel que dessiné).</td></tr>
   <tr><td>Level</td><td>Niveau de chaque éclat.</td></tr>
@@ -308,14 +324,14 @@ agissent le plus finement, partiel par partiel.</p>
   <tr><td>Size</td><td>Longueur d'un éclat, en périodes de la note : de 1/64 (des miettes, âpre) à 64 (de longs blocs).</td></tr>
   <tr><td>Frac</td><td>Longueur fine, en % de Size. Entre les valeurs rondes, les relances se décalent par rapport à la note : sous-harmoniques, textures étranges.</td></tr>
   <tr><td>Jitter</td><td>Chaque éclat reçoit une longueur aléatoire (de la moitié au double à 100 %) : la texture seule, sans la note.</td></tr>
-  <tr><td>Car Oct, Car Semi</td><td>La porteuse : la vitesse à laquelle chaque éclat lit sa table (de -4 à +6 octaves par rapport à la note). Plus haut : une bande plus brillante ; plus bas : plus granuleux.</td></tr>
+  <tr><td>Oct, Semi (CARRIER)</td><td>La porteuse : la vitesse à laquelle chaque éclat lit sa table (de -4 à +6 octaves par rapport à la note). Plus haut : une bande plus brillante ; plus bas : plus granuleux.</td></tr>
 </table>
 
 <h3 id="eng-wave">Wave</h3>
 <p>Deux oscillateurs à table d'onde, A et B.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Graphes des tables</td><td>Chaque table selon son Scan et son PW. Clic : choisir une autre table ; clic droit : ouvrir ou relire le dossier ; glissement latéral : parcourir ; flèches : la table précédente ou suivante.</td></tr>
+  <tr><td>Graphes des tables</td><td>Chaque table selon son Scan et son PW. Clic : choisir une autre table (la liste ouvre ou relit aussi le dossier) ; glissement latéral : parcourir ; flèches : la table précédente ou suivante.</td></tr>
   <tr><td>A, B</td><td>Cliquez sur la lettre pour allumer ou éteindre une table (éteinte : elle n'est pas calculée, son Vol est conservé). B est muette par défaut (Vol à -inf).</td></tr>
   <tr><td>Scan</td><td>Position dans la table.</td></tr>
   <tr><td>Oct, Semi, Fine</td><td>Hauteur de la table par rapport à la voix. Mode Hz sur Semi : une horloge fixe qui ignore la note.</td></tr>
@@ -323,14 +339,14 @@ agissent le plus finement, partiel par partiel.</p>
   <tr><td>KeyT, Pan, Vol</td><td>Par table.</td></tr>
 </table>
 <p>Vos propres tables : déposez des fichiers WAV dans <code>Documents\Comma\Wavetables</code> (trames de 2048 échantillons, ou tables façon Serum ;
-jusqu'à 256 trames), en sous-dossiers si vous le souhaitez, puis clic droit sur un graphe de table &rarr; <em>Rescan folder</em>. Capture peut aussi fabriquer des tables (voir
+jusqu'à 256 trames), en sous-dossiers si vous le souhaitez, puis cliquez sur un graphe de table &rarr; <em>Rescan</em>. Capture peut aussi fabriquer des tables (voir
 <a href="#pg-capture">Capture</a>).</p>
 
 <h3 id="eng-sample">Sample</h3>
 <p>Lit un fichier WAV, en nuage de grains ou une fois par note.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Liste de fichiers</td><td>Les fichiers WAV de la bibliothèque Samples, par sous-dossier. Dé doré : un autre fichier ; dé rose : les réglages de grains n'importe où.</td></tr>
+  <tr><td>Liste de fichiers</td><td>Les fichiers WAV de la bibliothèque Samples, par sous-dossier. Dé doré : un autre fichier ; rose : les réglages de grains n'importe où.</td></tr>
   <tr><td>Graphe</td><td>Le fichier. Grain : Position (trait) et l'étendue de Spray. One-shot : en cyan, ce qui est joué. Clic : la liste de fichiers ; glissement latéral : Position.</td></tr>
   <tr><td>Mode</td><td><em>Grain</em> : des grains lus autour de Position. <em>One-shot</em> : le fichier est joué une fois par note, de Start sur Length, puis s'éteint en fondu.</td></tr>
   <tr><td>Position (Start)</td><td>Le point de départ de la lecture, en %.</td></tr>
@@ -432,7 +448,7 @@ emplacement n'est pas sur Off. Cliquez sur le titre WARP 1 / WARP 2 pour allumer
   <tr><td>Rank, Width</td><td>Une bande, en harmoniques de la voix (elle suit la note), et sa largeur.</td></tr>
   <tr><td>Depth</td><td>0 : pas de bande, tout le son est déformé. Jusqu'à 96 dB : seule la bande est déformée.</td></tr>
   <tr><td>Out</td><td>Hors de la bande : garder la voix telle quelle (<em>Keep</em>), ou la couper (<em>Cut</em> ; avec Amount à 100 %, seule la bande déformée s'entend).</td></tr>
-  <tr><td>Dés</td><td>Chaque emplacement a sa propre paire. Doré : une déformation jouable (un vrai mode, Amount et Shape apprivoisés, une bande sur une harmonique, Keep). Rose : tous les modes, sources et réglages de bande, Off et Cut compris. Clic droit : retour à cet emplacement avant le tirage. Le dé doré de la tête de voix tire les deux emplacements.</td></tr>
+  <tr><td>Dés</td><td>Chaque emplacement a sa propre paire. Doré : une déformation jouable (un vrai mode, Amount et Shape apprivoisés, une bande sur une harmonique, Keep). Rose : tous les modes, sources et réglages de bande, Off et Cut compris. La flèche, ou un clic droit : retour à cet emplacement avant le tirage. Le dé doré de la tête de voix tire les deux emplacements.</td></tr>
   <tr><td>Init</td><td>Ramène tous les réglages Warp de cette voix à leur valeur par défaut : les deux emplacements, quel que soit celui affiché. Leur allumé / éteint reste.</td></tr>
 </table>
 
@@ -441,7 +457,7 @@ emplacement n'est pas sur Off. Cliquez sur le titre WARP 1 / WARP 2 pour allumer
 <p>« Quelque chose qui malmène tout » : cinq blocs par voix, après les Warps et avant l'enveloppe de la voix, pour tous les moteurs. Chaque
 bloc a son propre interrupteur et est <strong>éteint par défaut</strong> (éteint, il ne calcule rien). Les onglets à gauche montrent un bloc à la fois
 (chaque voix mémorise le sien) ; le point d'un onglet s'allume quand son bloc est allumé pour cette voix. Chaque bloc a un dé doré (des réglages jouables) et
-un dé rose (n'importe où) ; tous deux allument le bloc, un clic droit revient en arrière. <span class="ui">Init</span> ramène tous les réglages Mangle de cette voix à leur valeur
+un dé rose (n'importe où) ; tous deux allument le bloc, la flèche (ou un clic droit) revient en arrière. <span class="ui">Init</span> ramène tous les réglages Mangle de cette voix à leur valeur
 par défaut : les cinq blocs, quel que soit celui affiché. Leurs interrupteurs et la courbe du Shaper restent.</p>
 <p>Modulables (section <em>Mangle</em> du menu des destinations, pour toutes les voix à la fois ou voix par voix) : Mod Ratio, Hz, AM, Pan et
 Drive ; Disperse Freq, Sweep, Rate et Mix ; Stutter Chance et Speed ; Rate Ratio, Hz et Mix ; Shaper Drive et Mix.</p>
@@ -457,7 +473,7 @@ Drive ; Disperse Freq, Sweep, Rate et Mix ; Stutter Chance et Speed ; Rate Ratio
   <tr><td rowspan="6">Disperse</td><td>Stages</td><td>8, 16 ou 32 étages passe-tout : d'un léger étalement à un long « laser » (32 coûte quatre fois 8).</td></tr>
   <tr><td>Freq</td><td>Le centre de l'étalement, de 100 Hz à 8 kHz : les fréquences autour de lui sont les plus retardées.</td></tr>
   <tr><td>Q</td><td>Bas = large et doux, haut = un « laser » plus net, qui sonne.</td></tr>
-  <tr><td>Sweep, Rate</td><td>L'amplitude du déplacement du centre (jusqu'à deux octaves de chaque côté) et sa vitesse (de 0,02 à 10 Hz) : les encoches voyagent.</td></tr>
+  <tr><td>Sweep, Rate</td><td>L'amplitude du déplacement du centre (jusqu'à deux octaves de chaque côté) et sa vitesse (de 0,02 à 10 Hz) : les encoches voyagent. Le mot Rate passe aussi en Sync ou en ms.</td></tr>
   <tr><td>Mix</td><td>50 % creuse les encoches les plus profondes (une couleur de flanger), 100 % donne l'étalement seul.</td></tr>
   <tr><td colspan="2">Ce n'est pas le même que le <a href="#fx">Disperse</a> du rail FX : celui-ci est propre à chaque voix, plus court, et il balaie.</td></tr>
   <tr><td rowspan="5">Stutter</td><td>Every</td><td>La grille, au tempo de l'hôte (1/8, 1/4, 1/2, 1 mesure). À chaque pas, la voix tire au sort si elle bégaie jusqu'au pas suivant. La grille repart à chaque note.</td></tr>
@@ -495,11 +511,11 @@ Drive ; Disperse Freq, Sweep, Rate et Mix ; Stutter Chance et Speed ; Rate Ratio
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
   <tr><td>Drift</td><td>Lente dérive de hauteur de chaque partiel, en cents (jusqu'à une octave). Quelques cents : le son vit. Au-delà d'un demi-ton : les harmoniques se dissolvent en nuage. 0 = éteint.</td></tr>
-  <tr><td>Rate</td><td>Vitesse de la dérive, de 0,02 à 4 Hz.</td></tr>
+  <tr><td>Rate</td><td>Vitesse de la dérive, de 0,02 à 4 Hz. Le mot Rate passe aussi en Sync ou en ms.</td></tr>
   <tr><td>Focus</td><td>Répartit la dérive sur le spectre : +1, la fondamentale reste immobile et le haut bouge deux fois plus ; -1, l'inverse.</td></tr>
   <tr><td>Rand, mode</td><td><em>Periodic</em> : chaque partiel dérive sur une sinusoïde lente. <em>Random</em> : il glisse entre des cibles aléatoires ; Rand règle l'ampleur des mouvements.</td></tr>
   <tr><td>Bloom</td><td>Chaque partiel respire en niveau (du silence au double au maximum), le niveau moyen restant inchangé.</td></tr>
-  <tr><td>Rate, Focus (Bloom)</td><td>Vitesse (de 0,02 à 8 Hz) et répartition de la respiration (+1 = le haut respire, la fondamentale reste).</td></tr>
+  <tr><td>Rate, Focus (Bloom)</td><td>Vitesse (de 0,02 à 8 Hz) et répartition de la respiration (+1 = le haut respire, la fondamentale reste). Le mot Rate passe aussi en Sync ou en ms.</td></tr>
   <tr><td>Damp</td><td>La vitesse à laquelle les partiels aigus lâchent prise. La note n'est pas plus courte ; seul son haut s'éteint d'abord.</td></tr>
   <tr><td>Curve</td><td>Comment Damp croît avec le rang du partiel : 1 = proportionnellement (une corde), 2 = avec le carré (bien plus sourd).</td></tr>
   <tr><td>Darken</td><td>Les partiels aigus parcourent l'enveloppe plus vite : au maximum, le partiel n la parcourt n fois plus vite que la fondamentale.</td></tr>
@@ -511,7 +527,7 @@ Drive ; Disperse Freq, Sweep, Rate et Mix ; Stutter Chance et Speed ; Rate Ratio
 <p>Une courbe de gain que vous dessinez sur le spectre, appliquée aux partiels de la voix. Elle va de &minus;60 dB à +12 dB. Monter une zone baisse tout le son pour que le niveau ne grimpe pas ; creuser une zone n'est pas rattrapé : ce que vous retirez reste retiré.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Graphe</td><td>Cliquez pour ajouter un point, glissez pour le déplacer, glissez l'anneau au milieu d'un segment pour le courber, double-cliquez sur un point pour le supprimer. Clic droit : la grille magnétique.</td></tr>
+  <tr><td>Graphe</td><td>Cliquez pour ajouter un point, glissez pour le déplacer, glissez l'anneau au milieu d'un segment pour le courber, double-cliquez sur un point pour le supprimer. Les trois points (en haut à droite), ou un clic droit : la grille magnétique.</td></tr>
   <tr><td>Bank</td><td>Les courbes Spectron : choisissez-en une pour la charger. Dé doré : une courbe de la banque ; dé rose : une nouvelle courbe (3 à 8 points, &plusmn;12 dB).</td></tr>
   <tr><td>Spectron</td><td>Allume ou éteint la courbe pour cette voix.</td></tr>
   <tr><td>Amount</td><td>La part de la courbe appliquée : 0 = rien, 1 = tout.</td></tr>
@@ -546,13 +562,13 @@ Drive ; Disperse Freq, Sweep, Rate et Mix ; Stutter Chance et Speed ; Rate Ratio
 <p>L'enveloppe d'amplitude de chaque voix, quel que soit son moteur, ses phases de départ, et son enveloppe de hauteur.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Graphe d'enveloppe</td><td>Faites glisser les points : Attack et Release à l'horizontale (le temps), la fin de Decay à l'horizontale et à la verticale (Sustain), le plateau à la verticale. Molette ou clic droit : la courbure des segments. <kbd>Ctrl</kbd> : pas fins. Les chiffres se lisent A / D / S / R / courbure. Déposez une source de modulation sur Attack ou Decay pour la moduler. Le point d'Attack se déplace aussi à la verticale : le <em>sommet</em> que l'attaque atteint (Peak, 1 = plein). Sous le Sustain, l'enveloppe remonte vers lui après l'attaque. Il ne règle que l'enveloppe ; la page Punch dompte la frappe contenue dans le son lui-même.</td></tr>
+  <tr><td>Graphe d'enveloppe</td><td>Faites glisser les points : Attack et Release à l'horizontale (le temps), la fin de Decay à l'horizontale et à la verticale (Sustain), le plateau à la verticale. Molette, clic droit ou les trois points (en haut à droite) : la courbure des segments, copier / coller l'enveloppe. <kbd>Maj</kbd> : pas fins. Les chiffres se lisent A / D / S / R / courbure. Déposez une source de modulation sur Attack ou Decay pour la moduler. Le point d'Attack se déplace aussi à la verticale : le <em>sommet</em> que l'attaque atteint (Peak, 1 = plein). Sous le Sustain, l'enveloppe remonte vers lui après l'attaque. Il ne règle que l'enveloppe ; la page Punch dompte la frappe contenue dans le son lui-même.</td></tr>
   <tr><td>Link</td><td>Les enveloppes liées bougent ensemble : changez-en une, les autres suivent. Lier une voix lui donne l'enveloppe de celles déjà liées.</td></tr>
   <tr><td>Free / Retrig</td><td>Le moment où les phases de départ des partiels sont posées : seulement une fois le son éteint (Free), ou à chaque note (Retrig) -- aussi sur des notes liées, sans clic.</td></tr>
   <tr><td>Ph Align</td><td>0 = les phases telles qu'elles étaient, 1 = exactement la cible de Ph Curve.</td></tr>
   <tr><td>Ph Curve</td><td>Forme des phases de départ : 0 = toutes alignées (un clic net), &plusmn;1 = réparties sur la période.</td></tr>
   <tr><td>Pitch</td><td>Allume l'enveloppe de hauteur de cette voix (son graphe est à droite).</td></tr>
-  <tr><td>Graphe de hauteur</td><td>Un zap : à chaque note la hauteur saute, puis retombe sur la ligne du zéro (au milieu) en Time. Montez ou descendez le point de départ : l'Amount, &plusmn;24 demi-tons sur la hauteur du graphe (au-dessus de la ligne, la note part plus haut ; en dessous, plus bas). Le point d'arrivée, sur la ligne : Time. Molette ou clic droit : la courbe (0 = droite, vers le haut = un zap plus raide). Déposez une source de modulation sur le point de départ pour moduler l'Amount.</td></tr>
+  <tr><td>Graphe de hauteur</td><td>Un zap : à chaque note la hauteur saute, puis retombe sur la ligne du zéro (au milieu) en Time. Montez ou descendez le point de départ : l'Amount, &plusmn;24 demi-tons sur la hauteur du graphe (au-dessus de la ligne, la note part plus haut ; en dessous, plus bas). Le point d'arrivée, sur la ligne : Time. Molette, clic droit ou les trois points (en haut à droite) : la courbe (0 = droite, vers le haut = un zap plus raide). Déposez une source de modulation sur le point de départ pour moduler l'Amount.</td></tr>
   <tr><td>Link (pitch)</td><td>Lie les enveloppes de hauteur des voix et du Sub.</td></tr>
 </table>
 
@@ -608,7 +624,7 @@ Drive ; Disperse Freq, Sweep, Rate et Mix ; Stutter Chance et Speed ; Rate Ratio
 <figure><img src="img/eq-filters.webp" alt="Onglet EQ's/Filters"></figure>
 <p>Quatre EQ (A-D), quatre filtres (F1-F4), Modal et Warmth. Le rail de gauche affiche une page ; l'interrupteur de chaque bouton du rail allume
 ou éteint cet étage (l'allumer ouvre aussi sa page). Éteint : rien n'est calculé.</p>
-<p><strong>Faites glisser un bouton du rail vers le haut ou le bas pour changer l'ordre</strong> : le son traverse ces dix modules dans l'ordre de la liste,
+<p><strong>Faites glisser un bouton du rail vers le haut ou le bas pour changer l'ordre</strong> (la poignée à six points, au bout du bouton, le rappelle) : le son traverse ces dix modules dans l'ordre de la liste,
 où qu'ils soient routés (un seul ordre pour les voix, les groupes, Voices et All). L'ordre par défaut est EQ A-D, F1-F4, Warmth, Modal. L'ordre
 est enregistré avec le preset.</p>
 <h4>Route</h4>
@@ -636,7 +652,7 @@ sont enregistrés avec le preset.</p>
 <p>Cinq bandes chacun : Bell, Low Shelf, High Shelf, High Pass, Low Pass ou Notch.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Graphe</td><td>Faites glisser une bande : à l'horizontale = fréquence, à la verticale = gain (Q pour High Pass, Low Pass et Notch). Molette sur un Bell ou un shelf : son Q. Double-clic : bande allumée/éteinte. Clic droit : son type. <kbd>Ctrl</kbd> : pas fins. Derrière la courbe : le spectre en sortie de l'EQ. L'échelle s'arrête à -24 dB, le plus bas que puisse descendre une bande. En dessous, un casque sous chaque bande allumée : cliquez dessus pour n'écouter que la zone de cette bande, cliquez de nouveau pour arrêter. Les fréquences sont tout en bas.</td></tr>
+  <tr><td>Graphe</td><td>Faites glisser une bande : à l'horizontale = fréquence, à la verticale = gain (Q pour High Pass, Low Pass et Notch). Molette sur un Bell ou un shelf : son Q. Double-clic : bande allumée/éteinte. Les trois points (en haut à droite), un menu par bande, ou un clic droit sur une bande : son type, son Q, l'allumer ou l'éteindre. <kbd>Maj</kbd> : pas fins. Derrière la courbe : le spectre en sortie de l'EQ. L'échelle s'arrête à -24 dB, le plus bas que puisse descendre une bande. En dessous, un casque sous chaque bande allumée : cliquez dessus pour n'écouter que la zone de cette bande, cliquez de nouveau pour arrêter. Les fréquences sont tout en bas.</td></tr>
   <tr><td>Bank</td><td>Courbes d'EQ communes à tous les EQ, rangées dans son menu par familles (Basic, Presets). Dé doré : une courbe de la banque ; rose : une nouvelle courbe (2 à 5 bandes, &plusmn;12 dB).</td></tr>
   <tr><td>Shift</td><td>Déplace toutes les bandes ensemble, &plusmn;4 octaves : balaie toute la courbe.</td></tr>
   <tr><td>Gain</td><td>Ajoute ce gain à chaque bande qui en a un.</td></tr>
@@ -647,7 +663,7 @@ sont enregistrés avec le preset.</p>
 <p>Chaque filtre est une chaîne de cinq points au plus, en série : Bell, Low Shelf, High Shelf, High Pass, Low Pass, Notch, Allpass ou Band Pass.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Graphe</td><td>Faites glisser un point : à l'horizontale = fréquence, à la verticale = gain (Bell, shelves) ou Q. Molette sur un Bell ou un shelf : son Q. Double-clic : point allumé/éteint. Clic droit : ajouter un point, changer son type ou le supprimer. <kbd>Ctrl</kbd> : pas fins. Derrière la courbe : le spectre en sortie du filtre. L'échelle s'arrête à -24 dB, le plus bas que puisse descendre un point. En dessous, un casque sous chaque point allumé : cliquez dessus pour n'écouter que la zone de ce point, cliquez de nouveau pour arrêter. Les fréquences sont tout en bas.</td></tr>
+  <tr><td>Graphe</td><td>Faites glisser un point : à l'horizontale = fréquence, à la verticale = gain (Bell, shelves) ou Q. Molette sur un Bell ou un shelf : son Q. Double-clic : point allumé/éteint. Les trois points (en haut à droite), ou un clic droit : ajouter un point, changer son type ou le supprimer. <kbd>Maj</kbd> : pas fins. Derrière la courbe : le spectre en sortie du filtre. L'échelle s'arrête à -24 dB, le plus bas que puisse descendre un point. En dessous, un casque sous chaque point allumé : cliquez dessus pour n'écouter que la zone de ce point, cliquez de nouveau pour arrêter. Les fréquences sont tout en bas.</td></tr>
   <tr><td>F / E</td><td>Affiche au même endroit la courbe du filtre (F) ou son enveloppe (E).</td></tr>
   <tr><td>Cut, Res</td><td>Fréquence de coupure et résonance du point principal (le premier actif) ; les autres points suivent : toute la courbe balaie.</td></tr>
   <tr><td>Drive</td><td>Saturation en entrée et dans la résonance de chaque point, niveau compensé.</td></tr>
@@ -678,7 +694,7 @@ et <span class="ui">Init</span> (tous les réglages reviennent à leur valeur pa
 <h2 id="fx">11. Le rail FX</h2>
 <figure><img src="img/fx-crush.webp" alt="Onglet FX, page Crush"></figure>
 <p>L'onglet <span class="ui">FX</span> présente les effets sur son rail. Cliquez sur un bouton pour afficher la page de cet effet ; l'icône à sa gauche est son interrupteur et l'allume
-ou l'éteint (l'allumer ouvre aussi la page). <strong>Faites glisser un bouton vers le haut ou le bas pour changer l'ordre</strong> : le son traverse les
+ou l'éteint (l'allumer ouvre aussi la page). <strong>Faites glisser un bouton vers le haut ou le bas pour changer l'ordre</strong> (la poignée à six points, au bout des boutons qui bougent, le rappelle) : le son traverse les
 effets dans l'ordre de la liste. Deux places particulières : en haut de la liste, Dist passe avant le Warmth ; en bas,
 Sidechain passe après Spatial, juste avant Dynamics.</p>
 <p><span class="ui">FX On / FX Off</span> coupe tous les effets ensemble, pour comparer avec et sans (Spatial, Dynamics et le Limiter
@@ -692,8 +708,12 @@ course aux petites doses : 0,1 se trouve au milieu du potentiomètre, 0,5 aux qu
 <p><strong>Cases Band.</strong> <span class="ui">Band</span> réunit un passe-haut et un passe-bas dans une seule case, de 20 Hz à 20 kHz, et montre la partie qu'il garde.
 Faites glisser un bord pour le déplacer ; faites glisser le milieu pour déplacer les deux ensemble (un bord sur Off y reste et seul l'autre bouge) ; la molette déplace le bord le plus proche ;
 un double-clic ouvre les deux. Un Mod déposé sur la moitié gauche vise le HP, sur la moitié droite le LP.</p>
-<p><strong>Cases doubles.</strong> Sur Flange, Phaser, Delay et Prism, la valeur de note et la valeur libre partagent une case : cliquez sur son étiquette pour passer
-de Div (en valeurs de note du tempo de l'hôte) à Rate ou Time. Chacune garde sa valeur.</p>
+<p><strong>Les effets en bande.</strong> Delay, Reverb, Chorus, Flange, Phaser, Lush, Prism et Cloud se lisent de la même façon, de gauche à droite, dans le sens du son :
+en haut à gauche l'interrupteur, au nom de l'effet ; dessous <span class="ui">Mix</span>, et <span class="ui">Duck</span> quand l'effet en a un ; puis ses <strong>familles</strong>,
+chacune dans son cadre, avec son titre et son picto (TIME, LOOP, MOTION...). Un réglage continu est un potentiomètre : son nom au-dessus, sa valeur dessous.
+Le cadre a la même place et la même taille pour les huit : d'un effet à l'autre, rien ne bouge. Cloud, plus riche, prend deux bandes.</p>
+<p><strong>Rate, Sync, ms.</strong> Les vitesses ont trois unités, Hz, Sync et ms (chapitre <a href="#controls">5</a>). Le temps du Delay et du Prism a deux modes, écrits en haut de TIME :
+<span class="ui">Sync</span> (la division du tempo de l'hôte, dans la pilule, une note en picto) ou <span class="ui">ms</span> (le temps libre prend sa place). Un clic sur le mot change de mode, ses trois points ouvrent la liste. Chaque mode garde sa valeur.</p>
 
 <h3>Crush</h3>
 <table>
@@ -708,19 +728,19 @@ de Div (en valeurs de note du tempo de l'hôte) à Rate ou Time. Chacune garde s
 
 <h3>Dist</h3>
 <figure><img src="img/fx-dist.webp" alt="Dist à trois bandes"></figure>
+<p>En haut, une bande : l'interrupteur, Init, Recovery et Output. Dessous, le dessin : une colonne par bande (1 à 3), chacune dans sa nuance de la couleur du thème, avec la courbe de son circuit. Entre deux colonnes, le croisement : tirez sa poignée de côté (Maj : réglage fin) ou double-cliquez-la pour taper la fréquence ; sa valeur s'écrit au pied du trait. Le trait en pointillés marqué d'un <span class="ui">+</span> ajoute une bande (un clic, ou tirez-le pour régler tout de suite son croisement) ; la croix en haut du dernier croisement retire la dernière bande. Dessous, chaque bande a sa rangée de réglages, alignée sous sa colonne.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Init</td><td>Tous les réglages de Dist reviennent à leur valeur par défaut. Son interrupteur reste.</td></tr>
-  <tr><td>Bands, Xover 1-2</td><td>1, 2 ou 3 bandes, chacune avec son propre circuit ; les fréquences de séparation (aussi déplaçables sur le graphe des bandes).</td></tr>
-  <tr><td>Rangée des circuits</td><td>Tube, Tape, Diode, Hard, Fold -- ou Custom : la courbe que vous dessinez sur le graphe de la bande (dessiner fait passer le circuit en Custom).</td></tr>
-  <tr><td>Drive, Char</td><td>La force avec laquelle la bande est poussée (jusqu'à environ +30 dB) ; Char fait passer le circuit de doux à dur.</td></tr>
+  <tr><td>Dist, Init</td><td>En haut à gauche, avant Recovery : l'interrupteur ; Init remet tous les réglages de Dist à leur valeur par défaut (une bande, Tube). L'interrupteur reste.</td></tr>
+  <tr><td>Courbe de la bande</td><td>Ce que joue son circuit ; on peut y dessiner (le crayon dans son coin) : dessiner fait passer le circuit en Custom, « from Tube » dit le circuit d'où vient le dessin.</td></tr>
+  <tr><td>Pied de la colonne</td><td>La marche (allumer / éteindre la bande : éteinte, elle passe intacte, sa colonne s'assombrit et ses réglages pâlissent), son nom et sa plage de fréquences, le casque (l'écouter seule).</td></tr>
+  <tr><td>Rangée des circuits</td><td>Tube, Tape, Diode, Hard, Fold -- ou Custom : la courbe que vous dessinez. Un picto au-dessus de chaque nom ; le circuit choisi prend la couleur de la bande.</td></tr>
+  <tr><td>Drive, Char</td><td>La force avec laquelle la bande est poussée (jusqu'à environ +30 dB) ; Char fait passer le circuit de doux à dur (sans effet sur Custom).</td></tr>
   <tr><td>Color</td><td>La part de la couleur propre du circuit (ses filtres et son biais) qui entoure la courbe : 0 = la courbe nue, 1 = le circuit complet. Faible sur Tube, forte sur Diode et Fold.</td></tr>
-  <tr><td>Mix, Level</td><td>Par bande : du son direct au son traité, et son niveau après le circuit.</td></tr>
-  <tr><td>FB, Time</td><td>Réinjecte la sortie de la bande dans sa courbe après Time (de 0,1 à 50 ms) : une coloration, puis un peigne métallique. Les valeurs élevées peuvent siffler.</td></tr>
-  <tr><td>Casque, Byp</td><td>Écouter cette bande seule ; la laisser passer intacte.</td></tr>
-  <tr><td>Tone</td><td>Passe-bas après les circuits.</td></tr>
+  <tr><td>Mix, Level</td><td>Par bande : du son direct au son traité, et son niveau après le circuit (la boîte du haut-parleur).</td></tr>
+  <tr><td>Boucle : Feedback, Time</td><td>Réinjecte la sortie de la bande dans sa courbe après Time (de 0,1 à 50 ms) : une coloration, puis un peigne métallique. Les valeurs élevées peuvent siffler.</td></tr>
   <tr><td>Recovery : Speed, Limit</td><td>Le rattrapage de niveau garde la Dist aussi forte que le son direct. Speed : la vitesse à laquelle il suit, de 0,05 à 5 s (court = un compresseur rapide ; long = le punch reste et la queue gonfle). Limit : l'ampleur de la correction permise, de 0 à 24 dB (0 = aucune).</td></tr>
-  <tr><td>Out</td><td>Niveau de sortie.</td></tr>
+  <tr><td>Output : Tone, Out</td><td>Tone : passe-bas après les circuits. Out : niveau de sortie (le fader couché).</td></tr>
 </table>
 
 <h3>Filter FX</h3>
@@ -738,95 +758,110 @@ de Div (en valeurs de note du tempo de l'hôte) à Rate ou Time. Chacune garde s
 </table>
 
 <h3>Chorus</h3>
-<p>Huit voix courtes qui respirent ensemble, jamais synchrones. <span class="ui">Rate</span> (de 0,02 à 8 Hz), <span class="ui">Depth</span>,
-<span class="ui">Width</span> (étalement des voix), <span class="ui">FB</span> (d'un chorus propre à un flanger résonant),
-<span class="ui">Mix</span>, et <span class="ui">Band</span> sur les seules voix du chorus (le grave reste direct et centré).</p>
-
-<h3>Flange et Phaser</h3>
-<p>Le Flanger balaie un retard court ajouté au son direct (le « jet ») ; le Phaser balaie une chaîne de filtres passe-tout (des encoches plus fines, plus rondes).</p>
+<figure><img src="img/fx-chorus.webp" alt="Chorus"></figure>
+<p>Huit voix courtes qui respirent ensemble, jamais synchrones.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Rate / Div</td><td>Vitesse du balayage (de 0,02 à 10 Hz), ou en valeurs de note du tempo de l'hôte : cliquez sur l'étiquette pour passer de l'un à l'autre.</td></tr>
-  <tr><td>Shape</td><td>Sine, Random (une nouvelle profondeur à chaque cycle) ou Triangle.</td></tr>
-  <tr><td>Depth</td><td>L'amplitude du balayage (jusqu'à deux octaves de chaque côté). 0 : encoches immobiles.</td></tr>
-  <tr><td>Manual</td><td>Centre du balayage (Flange : de 0,1 à 10 ms de retard ; Phaser : de 40 Hz à 6,3 kHz).</td></tr>
-  <tr><td>FB</td><td>Encoches plus profondes ; négatif : l'autre couleur.</td></tr>
-  <tr><td>Stereo</td><td>Décalage du canal droit : 0 = mono, 1 = opposé.</td></tr>
-  <tr><td>Mix</td><td>0,5 = les encoches les plus profondes. Le niveau reste le même.</td></tr>
-  <tr><td>Band</td><td>Filtre l'effet seul : en dehors, le son reste direct.</td></tr>
-  <tr><td>TZ (Flange)</td><td>Through-zero : le son direct est retardé de 2 ms pour que le balayage passe avant et après lui (le jet du flanger à bande). Demande un Manual autour de 2 ms.</td></tr>
-  <tr><td>Stages (Phaser)</td><td>4, 8 ou 12 étages : 2, 4 ou 6 encoches.</td></tr>
+  <tr><td>Chorus, Mix</td><td>L'interrupteur ; du son direct au son traité.</td></tr>
+  <tr><td>MOTION : Rate, Depth</td><td>Ce qui fait bouger les voix : la vitesse (de 0,02 à 8 Hz, ou en Sync, ou en ms) et l'amplitude.</td></tr>
+  <tr><td>VOICES : Feedback, Width, Band</td><td>Ce qu'elles deviennent : d'un chorus propre à un flanger résonant ; l'étalement des voix ; Band sur les seules voix du chorus (le grave reste direct et centré).</td></tr>
 </table>
 
-<h3>Taps</h3>
-<figure><img src="img/fx-taps.webp" alt="Taps"></figure>
-<p>Quatre têtes de lecture sur une seule ligne de retard : un rythme en Sync ou en ms, un résonateur accordé en Key. Ses échos continuent dans les effets placés en dessous.</p>
+<h3>Flange et Phaser</h3>
+<figure><img src="img/fx-flange.webp" alt="Flange"></figure>
+<p>Le Flanger balaie un retard court ajouté au son direct (le « jet ») ; le Phaser balaie une chaîne de filtres passe-tout (des encoches plus fines, plus rondes). Leurs bandes : Mix, puis MOTION (le balayage), puis COMB pour le Flange, NOTCHES pour le Phaser (les encoches).</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Mode</td><td>Sync (Div du tempo), ms (Time), Key (le temps de base est une période de la note : chaque tête devient un peigne accordé). Div et Time partagent une case, que le mode choisit.</td></tr>
+  <tr><td>Mix</td><td>0,5 = les encoches les plus profondes. Le niveau reste le même.</td></tr>
+  <tr><td>MOTION : Rate</td><td>Vitesse du balayage (de 0,02 à 10 Hz), en Sync (une valeur de note du tempo de l'hôte : le potentiomètre Div prend sa place) ou en ms.</td></tr>
+  <tr><td>MOTION : Shape</td><td>Sine, Random (une nouvelle profondeur à chaque cycle) ou Triangle.</td></tr>
+  <tr><td>MOTION : Depth</td><td>L'amplitude du balayage (jusqu'à deux octaves de chaque côté). 0 : encoches immobiles.</td></tr>
+  <tr><td>MOTION : Stereo</td><td>Décalage du canal droit : 0 = mono, 1 = opposé.</td></tr>
+  <tr><td>COMB / NOTCHES : Manual</td><td>Centre du balayage (Flange : de 0,1 à 10 ms de retard ; Phaser : de 40 Hz à 6,3 kHz).</td></tr>
+  <tr><td>Feedback</td><td>Encoches plus profondes ; négatif : l'autre couleur.</td></tr>
+  <tr><td>TZ (Flange)</td><td>Through-zero : le son direct est retardé de 2 ms pour que le balayage passe avant et après lui (le jet du flanger à bande). Demande un Manual autour de 2 ms.</td></tr>
+  <tr><td>Stages (Phaser)</td><td>4, 8 ou 12 étages : 2, 4 ou 6 encoches.</td></tr>
+  <tr><td>Band</td><td>Filtre l'effet seul : en dehors, le son reste direct.</td></tr>
+</table>
+<figure><img src="img/fx-phaser.webp" alt="Phaser"></figure>
+
+<h3>Taps</h3>
+<figure><img src="img/fx-taps.webp" alt="Taps : le graphe des quatre taps"></figure>
+<p>Quatre têtes de lecture, chacune avec sa boucle : un rythme en Sync ou en ms, un résonateur accordé en Key. Ses échos continuent dans les effets placés en dessous. La page se lit dans le sens du signal : à gauche on entre dans l'effet (Taps, Mix, Duck), puis son temps (TIME) et sa boucle (LOOP) ; à droite le graphe des taps, et sous lui une case par tap.</p>
+<table>
+  <tr><th>Réglage</th><th>Rôle</th></tr>
+  <tr><td>Taps, Mix, Duck</td><td>Taps : l'interrupteur, en haut à gauche. Mix : du son direct aux seules têtes ; Duck baisse les têtes pendant qu'une note est tenue.</td></tr>
+  <tr><td>TIME : mode</td><td>Le mot en haut du cadre (Sync, ms, Key) : un clic passe au suivant, les trois points ouvrent la liste. Sync : la division du tempo (la pilule, une note en picto ; un clic ouvre la liste des divisions). ms : le temps en ms prend la place de la pilule. Key : le temps de base est une période de la note jouée, chaque tête devient un peigne accordé (la pilule pâlit).</td></tr>
   <tr><td>Glide</td><td>La façon dont les têtes atteignent un nouveau temps : d'un coup (Off), ou en glissant (les échos se tordent ; en Key, la résonance glisse).</td></tr>
-  <tr><td>Ratio 1-4</td><td>Chaque tête joue au temps de base divisé par son rapport. En Key, le rapport est la hauteur de la tête par rapport à la note.</td></tr>
-  <tr><td>Chord</td><td>Copie les rapports de V1-V4 dans les quatre têtes : en Key, les têtes font sonner votre accord.</td></tr>
-  <tr><td>Level, Pan 1-4</td><td>Par tête.</td></tr>
-  <tr><td>FB, Damp</td><td>Réinjection de chaque tête (de quelques échos à une longue résonance) ; assombrissement dans la boucle.</td></tr>
+  <tr><td>LOOP : Feedback, Damp</td><td>Réinjection de chaque tête (de quelques échos à une longue résonance) ; assombrissement à chaque passage dans la boucle.</td></tr>
   <tr><td>Band</td><td>Passe-haut et passe-bas sur les têtes entendues (12 dB/oct), hors de la réinjection. Off : intact.</td></tr>
-  <tr><td>Mix, Duck</td><td>Du son direct aux seules têtes ; Duck baisse les têtes pendant qu'une note est tenue.</td></tr>
+  <tr><td>Le graphe</td><td>Le temps de gauche à droite : le trait gris est la note jouée, le pointillé le temps de base (sa division écrite au-dessus), le bord droit deux fois ce temps ; la grille marque le 1/16 de la base. Chaque tap est une barre de sa couleur (1 cyan, 2 ambre, 3 violet, 4 vert), placée au temps de base divisé par son rapport, haute de son Level (30 dB de course), son numéro au-dessus. Les barres pâles sont les répétitions de sa boucle, qui décroissent avec Feedback. Une flèche près du numéro : le tap est au-delà du graphe. En Key, l'axe devient les demi-tons autour de la note (de -12 à +36) et chaque tap écrit sa hauteur.</td></tr>
+  <tr><td>Gestes du graphe</td><td>Tirez une barre de côté : son rapport (aimanté à la grille, au demi-ton en Key) ; de haut en bas : son Level. Maj : réglage fin et libre. Sous chaque barre, tirez le point de la petite échelle G-D : son pan. Double-clic : retour à la valeur par défaut.</td></tr>
+  <tr><td>Cases 1-4</td><td>Pour les réglages précis : « ÷ rapport » (le temps de base divisé par lui ; en Key, la hauteur par rapport à la note), le pan, le Level.</td></tr>
+  <tr><td>Chord</td><td>Copie les rapports de V1-V4 dans les quatre têtes : en Key, les têtes font sonner votre accord.</td></tr>
 </table>
 
 <h3>Lush</h3>
-<p>Un delay diffus qui se transforme en une queue luxuriante. <span class="ui">Decay</span> (temps du premier étage : court = une pièce dense, long = des
-vagues distinctes), <span class="ui">FB</span> (longueur de la queue), <span class="ui">Motion</span> (à quel point elle respire ; -1 = figée),
-<span class="ui">Material</span> (du bois mat au verre), <span class="ui">Out Band</span> (couleur de la sortie),
-<span class="ui">Pitch</span> (chaque passage se décale de cet intervalle : une cascade), <span class="ui">Shift</span> (chaque passage décale le spectre de
-quelques Hz), <span class="ui">Glide</span>, <span class="ui">Mix</span>.</p>
+<figure><img src="img/fx-lush.webp" alt="Lush"></figure>
+<p>Un delay diffus qui se transforme en une queue luxuriante.</p>
+<table>
+  <tr><th>Réglage</th><th>Rôle</th></tr>
+  <tr><td>Lush, Mix</td><td>L'interrupteur ; du son direct au son traité.</td></tr>
+  <tr><td>TIME : Decay, Glide</td><td>Le temps du premier étage (court = une pièce dense, long = des vagues distinctes), et son glissando quand il change.</td></tr>
+  <tr><td>LOOP : Feedback, Motion, Material</td><td>Ce qui revient : la longueur de la queue ; à quel point elle respire (-1 = figée) ; du bois mat au verre.</td></tr>
+  <tr><td>COLOR : Pitch, Shift, Band</td><td>Chaque passage se décale d'un intervalle (une cascade), ou décale le spectre de quelques Hz ; Band : la couleur de la queue.</td></tr>
+</table>
 
 <h3>Reverb</h3>
-<p><span class="ui">Mix</span>, <span class="ui">Decay</span>, <span class="ui">Room</span> (de petite et proche à vaste),
-<span class="ui">Diff</span> (0 : l'attaque reste nette ; 1 : entièrement lissée), <span class="ui">Band</span> dans la cuve,
-<span class="ui">Shimmer</span> (une copie transposée réinjectée : une cascade), <span class="ui">Shim Pitch</span> (+12 = l'octave supérieure classique),
-<span class="ui">Shim Damp</span> (ouvre les filtres de la cuve pour le seul shimmer), <span class="ui">Freeze</span> (tient la queue presque indéfiniment).</p>
+<figure><img src="img/fx-reverb.webp" alt="Reverb"></figure>
+<table>
+  <tr><th>Réglage</th><th>Rôle</th></tr>
+  <tr><td>Reverb, Mix</td><td>L'interrupteur ; du son direct au son traité.</td></tr>
+  <tr><td>SPACE : Diff, Room</td><td>La pré-diffusion (0 : l'attaque reste nette ; 1 : entièrement lissée), puis la taille de la cuve, de petite et proche à vaste.</td></tr>
+  <tr><td>TAIL : Decay, Band, Freeze</td><td>La queue : sa durée ; le filtre dans la cuve ; Freeze la tient presque indéfiniment.</td></tr>
+  <tr><td>SHIMMER : Shimmer, Pitch, Damp</td><td>Une copie transposée réinjectée dans la cuve (une cascade) ; son intervalle (+12 = l'octave supérieure classique) ; Damp ouvre les filtres de la cuve pour le seul shimmer.</td></tr>
+</table>
 
 <h3>Cloud</h3>
 <figure><img src="img/fx-cloud.webp" alt="Cloud"></figure>
-<p>Une réverbération spectrale, jusqu'à une minute de long sans devenir métallique.</p>
+<p>Une réverbération spectrale, jusqu'à une minute de long sans devenir métallique. Deux bandes : en haut Cloud, Mix, TAIL et SHIFT ; dessous, sur toute la largeur, ZONES et SPARKLE.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Decay, Damp</td><td>Durée (de 0,2 à 60 s) ; de combien les aigus s'éteignent plus vite.</td></tr>
-  <tr><td>Clarity</td><td>0 : un nuage bruité et diffus. 1 : chaque bande garde sa phase et chante.</td></tr>
-  <tr><td>Shift</td><td>Décale tout le nuage de quelques Hz : une couleur métallique.</td></tr>
-  <tr><td>Drift, Rate, mode</td><td>Laisse Shift dériver de lui-même (Sine ou Random).</td></tr>
-  <tr><td>Sparkle, Density, Length</td><td>Des étincelles allumées au hasard dans les bandes du nuage. Sparkle : leur éclat (0 = éteint). Density : leur nombre par seconde sur tout le spectre, de 1 à 2000 ; elles se répartissent à gauche et à droite. Length : la durée du fondu de chacune, de 10 à 1000 ms : court = des reflets, long = un scintillement qui s'attarde.</td></tr>
-  <tr><td>Mask</td><td>32 zones de fréquence (de 40 Hz à 16 kHz) : cliquez sur une case pour retirer cette zone du nuage. Clic sur l'étiquette Mask : toutes les zones reviennent.</td></tr>
-  <tr><td>Grain</td><td>Taille des tranches d'analyse : 93 ms est plus serré, plus long est plus lisse et plus tardif.</td></tr>
-  <tr><td>Band</td><td>Passe-haut et passe-bas sur le nuage entendu (12 dB/oct), hors de sa mémoire. Off : intact.</td></tr>
-  <tr><td>Freeze, Mix</td><td>Fige le nuage ; du son direct au son traité.</td></tr>
+  <tr><td>Cloud, Mix</td><td>L'interrupteur ; du son direct au son traité.</td></tr>
+  <tr><td>TAIL : Decay, Damp</td><td>Durée (de 0,2 à 60 s) ; de combien les aigus s'éteignent plus vite.</td></tr>
+  <tr><td>TAIL : Clarity</td><td>0 : un nuage bruité et diffus. 1 : chaque bande garde sa phase et chante.</td></tr>
+  <tr><td>TAIL : Grain</td><td>Taille des tranches d'analyse : 93 ms est plus serré, plus long est plus lisse et plus tardif.</td></tr>
+  <tr><td>TAIL : Freeze</td><td>Fige le nuage.</td></tr>
+  <tr><td>SHIFT : Shift</td><td>Décale tout le nuage de quelques Hz : une couleur métallique.</td></tr>
+  <tr><td>SHIFT : Drift, Rate, Sine / Random</td><td>Laisse Shift dériver de lui-même, en vagues douces ou au hasard ; Rate en Hz, en Sync ou en ms.</td></tr>
+  <tr><td>ZONES : Mask</td><td>32 zones de fréquence (de 40 Hz à 16 kHz) : cliquez sur une case pour retirer cette zone du nuage. Clic sur le mot Mask : toutes les zones reviennent.</td></tr>
+  <tr><td>ZONES : Band</td><td>Passe-haut et passe-bas sur le nuage entendu (12 dB/oct), hors de sa mémoire. Off : intact.</td></tr>
+  <tr><td>SPARKLE : Sparkle, Density, Length</td><td>Des étincelles allumées au hasard dans les bandes du nuage. Sparkle : leur éclat (0 = éteint). Density : leur nombre par seconde sur tout le spectre, de 1 à 2000 ; elles se répartissent à gauche et à droite. Length : la durée du fondu de chacune, de 10 à 1000 ms : court = des reflets, long = un scintillement qui s'attarde.</td></tr>
 </table>
 
 <h3>Delay</h3>
 <figure><img src="img/fx-delay.webp" alt="Delay"></figure>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Div / Time</td><td>Le temps suit le tempo de l'hôte, ou se règle en ms (de 1 à 2500) : cliquez sur l'étiquette pour passer de l'un à l'autre.</td></tr>
-  <tr><td>Rev</td><td>Les répétitions sont jouées à l'envers, par tranches aussi longues que le temps de retard.</td></tr>
-  <tr><td>FB, Mix, Width</td><td>Réinjection (les filtres de la boucle font mourir même le haut), du son direct au son traité, de droit au ping-pong.</td></tr>
-  <tr><td>Diff, Size, Motion, Decay</td><td>Floute les répétitions à travers quatre étages passe-tout : d'un écho net à un nuage ; la taille, le mouvement et la résonance du flou.</td></tr>
-  <tr><td>Pitch, Shift</td><td>Chaque répétition se décale d'un intervalle, ou décale son spectre de quelques Hz.</td></tr>
-  <tr><td>Glide</td><td>Off : un fondu enchaîné rapide vers un nouveau temps. Au-dessus : le temps glisse et les répétitions se tordent.</td></tr>
-  <tr><td>Band</td><td>Passe-haut et passe-bas sur les échos entendus (12 dB/oct) et dans la boucle : chaque répétition perd un peu plus. Off : intact.</td></tr>
-  <tr><td>Duck</td><td>Baisse les échos pendant qu'une note est tenue.</td></tr>
+  <tr><td>Delay, Mix, Duck</td><td>L'interrupteur ; du son direct au son traité ; Duck baisse les échos pendant qu'une note est tenue.</td></tr>
+  <tr><td>TIME : Sync / ms</td><td>La pilule : la division du tempo de l'hôte (une note en picto). En ms, le temps libre (de 1 à 2500 ms) prend sa place. Le mot en haut du cadre, ou ses trois points, change de mode.</td></tr>
+  <tr><td>TIME : Rev</td><td>Les répétitions sont jouées à l'envers, par tranches aussi longues que le temps de retard.</td></tr>
+  <tr><td>TIME : Glide</td><td>Off : un fondu enchaîné rapide vers un nouveau temps. Au-dessus : le temps glisse et les répétitions se tordent.</td></tr>
+  <tr><td>LOOP : Feedback, Width, Band</td><td>Réinjection (les filtres de la boucle font mourir même le haut) ; de droit au ping-pong ; Band : passe-haut et passe-bas sur les échos entendus (12 dB/oct) et dans la boucle, chaque répétition perd un peu plus (Off : intact).</td></tr>
+  <tr><td>COLOR : Pitch, Shift</td><td>Chaque répétition se décale d'un intervalle, ou décale son spectre de quelques Hz.</td></tr>
+  <tr><td>BLUR : Diff, Size, Motion, Decay</td><td>Floute les répétitions à travers quatre étages passe-tout : d'un écho net à un nuage ; la taille, le mouvement et la résonance du flou.</td></tr>
 </table>
 
 <h3>Prism</h3>
+<figure><img src="img/fx-prism.webp" alt="Prism"></figure>
 <p>Un delay spectral : le son est découpé en un millier de bandes environ, chacune avec son propre retard.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Div / Time</td><td>Temps de retard en valeurs de note du tempo, ou de 50 à 2500 ms (jamais moins de 48 ms environ : l'analyse spectrale a besoin de ce temps) : cliquez sur l'étiquette pour passer de l'un à l'autre. Time est modulable ; les échos suivent alors Glide.</td></tr>
-  <tr><td>Stretch</td><td>Étire chaque écho sur le spectre (le « piou ») : à +1, les aigus arrivent jusqu'à un temps de retard après les graves ; négatif : les graves arrivent en dernier.</td></tr>
-  <tr><td>Pitch</td><td>Chaque répétition est transposée, en s'additionnant d'écho en écho. Des centièmes donnent une lente dérive.</td></tr>
-  <tr><td>FB, Damp</td><td>Le nombre de répétitions ; les aigus s'estompent plus vite à chaque passage.</td></tr>
-  <tr><td>Rev, Glide, Mix</td><td>Échos à l'envers ; la façon dont le temps change ; du son direct au son traité (à puissance constante).</td></tr>
-  <tr><td>Duck</td><td>Baisse les échos tant qu'une note est tenue ; ils reviennent quand vous la relâchez. 0 = pas d'atténuation.</td></tr>
-  <tr><td>Band</td><td>Passe-haut et passe-bas sur les échos entendus (12 dB/oct), hors du retour : Damp assombrit chaque passage, eux sculptent l'écho entier. Off : rien ne change.</td></tr>
+  <tr><td>Prism, Mix, Duck</td><td>L'interrupteur ; du son direct au son traité (à puissance constante) ; Duck baisse les échos tant qu'une note est tenue, ils reviennent quand vous la relâchez (0 = pas d'atténuation).</td></tr>
+  <tr><td>TIME : Sync / ms</td><td>Le temps de retard en valeurs de note du tempo (la pilule), ou de 50 à 2500 ms (jamais moins de 48 ms environ : l'analyse spectrale a besoin de ce temps). Le mot en haut du cadre, ou ses trois points, change de mode. Le temps en ms est modulable ; les échos suivent alors Glide.</td></tr>
+  <tr><td>TIME : Rev, Glide</td><td>Échos à l'envers ; la façon dont le temps change.</td></tr>
+  <tr><td>LOOP : Feedback, Damp, Band</td><td>Le nombre de répétitions ; les aigus s'estompent plus vite à chaque passage ; Band : passe-haut et passe-bas sur les échos entendus (12 dB/oct), hors du retour -- Damp assombrit chaque passage, Band sculpte l'écho entier.</td></tr>
+  <tr><td>SPECTRUM : Stretch, Pitch</td><td>Chaque écho s'étire sur le spectre (le « piou ») : à +1, les aigus arrivent jusqu'à un temps de retard après les graves ; négatif : les graves arrivent en dernier. Pitch : chaque répétition est transposée, en s'additionnant d'écho en écho (des centièmes : une lente dérive).</td></tr>
 </table>
 
 <h3>EQ Fx A et B</h3>
@@ -835,7 +870,7 @@ quelques Hz), <span class="ui">Glide</span>, <span class="ui">Mix</span>.</p>
 
 <h3>Sidechain</h3>
 <figure><img src="img/fx-sidechain.webp" alt="Sidechain"></figure>
-<p>Le niveau plonge à chaque temps, selon une forme que vous dessinez.</p>
+<p>Le niveau plonge à chaque temps, selon une forme que vous dessinez. En haut à gauche, la marche et <span class="ui">Init</span> ; puis trois cadres : <strong>DIP</strong> (Depth, Div, Mode), <strong>INPUT</strong> dessous (Thresh, Attack, Release, Band, Monitor : le mode Input) et <strong>CURVE</strong> à droite (Snap, la banque, le graphe).</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
   <tr><td>Graphe</td><td>La plongée sur un cycle, du silence (en bas) au son intact (en haut). Clic : ajouter un point ; glisser ; l'anneau courbe un segment ; double-clic : supprimer. La ligne blanche montre où en est le cycle.</td></tr>
@@ -847,7 +882,7 @@ quelques Hz), <span class="ui">Glide</span>, <span class="ui">Mix</span>.</p>
   <tr><td>Thresh, Monitor</td><td>Mode Input : le niveau de déclenchement (la barre montre ce qu'entend le détecteur, ambre quand elle dépasse ; cliquez ou glissez dessus pour régler Thresh, double-clic pour la valeur par défaut) et l'écoute de l'entrée.</td></tr>
   <tr><td>Attack, Release</td><td>Mode Input, le détecteur seulement : la vitesse à laquelle il monte (de 0 à 100 ms ; 0 saisit chaque crête, plus long ignore les clics brefs) et retombe (de 5 ms à 1 s ; court : chaque frappe rapide lance la plongée, long : des frappes proches comptent pour une).</td></tr>
   <tr><td>Band</td><td>Mode Input : les fréquences qu'entend le détecteur ; resserrez-le pour ne lancer la plongée que sur la grosse caisse. Le son que vous écoutez ne change pas.</td></tr>
-  <tr><td>Init</td><td>Retour à la plongée de départ.</td></tr>
+  <tr><td>Init</td><td>Le bouton sous la marche : retour à la plongée de départ (la forme <em>Duck</em>).</td></tr>
 </table>
 
 <h3>Spatial</h3>
@@ -864,7 +899,7 @@ avant les effets.</p>
   <tr><td>M/S</td><td>Une copie brouillée du centre ajoutée à gauche et retranchée à droite : la somme mono garde l'original.</td></tr>
   <tr><td colspan="2"><strong>Width &amp; M/S motion</strong> : les trois réglages sous ce titre font bouger le brouillage de Width et de M/S, et rien d'autre.</td></tr>
   <tr><td>Drift</td><td>L'image de Width et de M/S dérive lentement, bande par bande : le son balaie doucement entre gauche et droite (bien sur les percussions et les sons courts). Les attaques restent nettes. 0 = immobile.</td></tr>
-  <tr><td>Rate</td><td>La vitesse de Drift, de 0,05 à 2 Hz. Rapide avec un grand Drift, cela commence à sonner comme un chorus.</td></tr>
+  <tr><td>Rate</td><td>La vitesse de Drift, de 0,05 à 2 Hz. Rapide avec un grand Drift, cela commence à sonner comme un chorus. Le mot Rate passe aussi en Sync ou en ms.</td></tr>
   <tr><td>Shape</td><td>Sine : des vagues douces et régulières. Random : chaque vague glisse vers une nouvelle valeur tirée au hasard.</td></tr>
 </table>
 <div class="note">Comma déclare toujours la même latence à l'hôte (10 ms). Allumer ou éteindre un effet, ou tourner n'importe quel réglage, ne la
@@ -872,21 +907,25 @@ change jamais : votre hôte n'a donc jamais à se recaler (pas de blanc).</div>
 
 <h3>Dynamics</h3>
 <figure><img src="img/fx-dynamics.webp" alt="Dynamics"></figure>
-<p>Un compresseur trois bandes, toujours près de la fin de la chaîne. Les seuils (de -60 à +12 dB) et les fréquences de séparation se règlent sur son graphe, qui montre le spectre
-entrant.</p>
+<p>Un compresseur trois bandes, toujours près de la fin de la chaîne. Chaque bande a deux côtés, sur la même mesure de son niveau :
+le côté DOWN baisse ce qui dépasse son seuil (trait ambre), le côté UP relève ce qui reste dessous (trait vert, dans la limite de Range).
+Les deux ensemble serrent la bande des deux côtés, à la manière d'un OTT. Les seuils (de -60 à +12 dB) et les fréquences de séparation se
+règlent sur le graphe, qui montre le spectre entrant ; un trait en pointillés marqué « off » est un côté éteint (son ratio à 1.00). La barre
+de chaque bande est son niveau ; les chevrons au-dessus disent ce qui se fait (ambre vers le bas, vert vers le haut, un à trois). Sous le
+graphe, chaque bande a sa marche, son nom et son gain, et son casque.</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
-  <tr><td>Ratio (Low, Mid, High)</td><td>1 = pas de compression, 20 = presque un limiteur.</td></tr>
+  <tr><td>Marche (par bande)</td><td>Éteinte (grise) : la bande passe intacte, sa colonne s'assombrit (BYPASS).</td></tr>
   <tr><td>Gain (par bande)</td><td>De -24 à +24 dB après compression.</td></tr>
-  <tr><td>Upward</td><td>La bande relève aussi ce qui reste sous son seuil (dans la limite de Range).</td></tr>
   <tr><td>Casque</td><td>Écouter cette bande seule (la part directe de Mix est coupée aussi).</td></tr>
-  <tr><td>Byp</td><td>La bande passe intacte.</td></tr>
-  <tr><td>Attack, Release</td><td>De 0,1 à 250 ms ; de 5 ms à 1,5 s.</td></tr>
-  <tr><td>Mix, Gain</td><td>Compression parallèle ; gain de sortie.</td></tr>
-  <tr><td>Range</td><td>Le maximum dont une bande Upward peut relever les passages faibles (de 0 à 30 dB).</td></tr>
-  <tr><td>Auto</td><td>Ramène le son compressé au niveau du son direct (&plusmn;12 dB).</td></tr>
-  <tr><td>Init</td><td>Tous les réglages reviennent à leur valeur par défaut. Son interrupteur reste.</td></tr>
+  <tr><td>ALL : Mix, Gain, Auto</td><td>Compression parallèle ; gain de sortie ; Auto ramène le son compressé au niveau du son direct (&plusmn;12 dB).</td></tr>
+  <tr><td>SPEED : Attack, Release</td><td>De 0,1 à 250 ms ; de 5 ms à 1,5 s.</td></tr>
+  <tr><td>FORCE : Down Ratio</td><td>La force du côté DOWN : off (1.00) = rien, 20 = presque un limiteur.</td></tr>
+  <tr><td>FORCE : Up Ratio</td><td>La force du côté UP : off (1.00) = rien.</td></tr>
+  <tr><td>Range</td><td>Le maximum dont le côté UP peut relever les passages faibles (de 0 à 30 dB).</td></tr>
+  <tr><td>Init</td><td>Tous les réglages reviennent à leur valeur par défaut (côté UP éteint). Son interrupteur reste.</td></tr>
 </table>
+<p>Un preset fait avant ce changement sonne pareil : une bande qui était « Upward » a gardé son seuil et son ratio côté UP, son côté DOWN est éteint.</p>
 
 <!-- ============================================================ -->
 <h2 id="out">12. Sortie : Master, Limiter, vumètre</h2>
@@ -908,12 +947,13 @@ entrant.</p>
 <h3>Le plus rapide : glisser-déposer</h3>
 <p>Faites glisser n'importe quel <strong>bouton Mod</strong> (le rail à gauche de l'onglet Modulation, ou les raccourcis Mod en bas à droite des autres
 onglets), une <strong>étiquette de macro</strong> (M1-M8) ou une <strong>étiquette XY</strong> sur un réglage. Pendant le glissement, survoler un onglet ou un bouton de
-page l'ouvre ; le réglage sous le curseur s'illumine. Au relâchement, une liaison est créée à 100 %.</p>
-<p>Un réglage modulé affiche un arc blanc (la portée de ses liaisons) et un point coloré par source. Pour changer la quantité, faites un clic droit sur le
+page l'ouvre ; le réglage sous le curseur s'illumine. Au relâchement, une liaison est créée à 100 %. Un réglage qui ne se module pas (les molettes du clavier, les seuils de Dynamics...) le dit au relâchement, et aucune liaison n'est créée.</p>
+<p>Un réglage modulé affiche un arc blanc (la portée de ses liaisons) et un point coloré par source. Pour changer la quantité, <strong>faites glisser l'arc blanc</strong> d'un potentiomètre, ou la fine bande blanche d'une boîte (sur son bord haut ; sur une boîte debout, son bord gauche)
+(vers le haut ou la droite : plus ; <kbd>Maj</kbd> : pas fins ; plusieurs liaisons : la plus forte), ou faites un clic droit sur le
 réglage : Amount &plusmn;10 %, Invert sign, Set amount..., Remove link. Survolez un bouton Mod, une étiquette de macro ou une étiquette XY pour voir tout ce qu'il fait bouger.</p>
 
 <h3>Les 32 sources</h3>
-<p>Cliquez sur un Mod du rail pour l'afficher ; la petite case au début de son bouton montre l'icône de son type et l'allume ou l'éteint. Clic droit : copier / coller une source, ou la copier
+<p>Cliquez sur un Mod du rail pour l'afficher ; la petite case au début de son bouton montre l'icône de son type et l'allume ou l'éteint. Ses trois points (en bas à droite du bouton), ou un clic droit : copier / coller une source, ou la copier
 vers toutes les autres. Le sélecteur de type, avec les mêmes icônes, choisit le type ; la page ne montre alors que les réglages de ce type.</p>
 <table>
   <tr><th>Type</th><th>Description</th></tr>
@@ -924,8 +964,7 @@ vers toutes les autres. Le sélecteur de type, avec les mêmes icônes, choisit 
   <tr><td>Env</td><td>Une enveloppe déclenchée par chaque note, dessinée sur son graphe (Smooth : la courbure de ses segments).</td></tr>
   <tr><td>Follow</td><td>Suit le niveau de l'entrée Sidechain (0 dans le silence, 1 à pleine échelle). <span class="ui">Gain</span> sur l'entrée avant sa mesure (de -24 à +24 dB), et <span class="ui">Band</span>, dont les deux bords sont un passe-haut et un passe-bas sur ce qui est mesuré seulement (par exemple : seulement la grosse caisse, seulement les charleys). Attack et Release sur son graphe ; Smooth : la courbure de sa valeur.</td></tr>
 </table>
-<p>Réglages communs : <span class="ui">Rate</span> (de 0,02 à 20 Hz) ou <span class="ui">Div</span> (valeurs de note du
-tempo de l'hôte) : cliquez sur l'étiquette pour passer de l'un à l'autre, chacun garde sa valeur. <span class="ui">Smooth</span>, <span class="ui">Retrig</span> (redémarre à chaque note), <span class="ui">Uni</span> (de 0 vers le haut au lieu
+<p>Réglages communs : <span class="ui">Rate</span> (de 0,02 à 20 Hz), en Hz, en Sync (valeurs de note du tempo de l'hôte) ou en ms : cliquez sur le mot, ou sur ses trois points ; chaque unité garde sa valeur. <span class="ui">Smooth</span>, <span class="ui">Retrig</span> (redémarre à chaque note), <span class="ui">Uni</span> (de 0 vers le haut au lieu
 d'autour de 0), <span class="ui">Trigger</span>. Une Env n'a pas de cycle : ses Uni, Rate et Div sont pâles. Un Follow n'est déclenché par rien : ses Retrig et Trigger sont pâles aussi. Rate, Smooth et Div se modulent eux-mêmes (une macro, un autre Mod) : une Div modulée
 avance dans les valeurs de note de la plus lente à la plus rapide, un wobble ne fait donc qu'accélérer.</p>
 <p><span class="ui">Trigger</span> dit ce qui relance cette source, en plus de Retrig. <em>Note</em> : seulement la note. <em>Mod 1</em> à <em>Mod 32</em> : chaque pas de ce Mod (chaque cycle pour une Curve, un Random ou un Chaos ; un Mod éteint, une Env ou un Follow ne relancent rien). Une Step, une Curve, un Random ou un Chaos reprend alors son motif au début. Une Env repart tant que la note est tenue, et la note la lance toujours : une impulsion de filtre à chaque pas d'une séquence Step, par exemple. Une source relancée à chaque pas ne joue que la part de son motif qui tient dans un pas : donnez-lui une vitesse en rapport. Un Mod qui se vise lui-même ne fait rien, et sa case pâlit.</p>
@@ -944,13 +983,13 @@ appartient à la macro : toutes ses liaisons suivent.</p>
 <h3>Macros</h3>
 <figure><img src="img/band-macros.webp" alt="Macros"></figure>
 <p>Huit potentiomètres, M1-M8. Faites glisser l'<strong>étiquette</strong> d'une macro sur des réglages pour la lier. Une macro prend le nom de sa première destination ;
-double-cliquez sur l'étiquette pour la renommer (un <kbd>|</kbd> force un retour à la ligne). Clic droit sur le potentiomètre : Bipolar, ou supprimer toutes ses liaisons.
+double-cliquez sur l'étiquette pour la renommer (un <kbd>|</kbd> force un retour à la ligne). Ses trois points (à droite du nom), ou un clic droit sur le potentiomètre : Bipolar, supprimer toutes ses liaisons, Rename.
 Double-clic sur le potentiomètre : retour au repos.</p>
 
 <h3>Pad XY</h3>
 <p>Sur l'onglet Modulation. Faites glisser le point : ses deux axes sont des sources. Le centre est le repos (rien n'y est modulé) ; double-cliquez pour
 recentrer. Les étiquettes <span class="ui">X</span> et <span class="ui">Y</span> se font glisser sur des réglages, prennent le nom de ce qu'elles pilotent,
-se renomment par double-clic, et une source déposée sur une étiquette module cet axe.</p>
+se renomment par double-clic ou par leurs trois points (<em>Rename...</em>), et une source déposée sur une étiquette module cet axe.</p>
 
 <h3>Raccourcis Mod</h3>
 <figure><img src="img/mod-shortcuts.webp" alt="Raccourcis Mod"></figure>
@@ -1007,14 +1046,14 @@ Depuis <em>DeFaUlT</em>, rien n'est repris.</p>
 
 <h3>L'onglet Presets</h3>
 <ul>
-  <li><strong>Dossiers</strong> : cliquez sur l'un d'eux pour afficher ses presets (et ceux de ses sous-dossiers). <span class="ui">+</span> crée un nouveau dossier ; clic droit sur un
-      dossier pour le renommer ou le supprimer (il part dans la Corbeille). Faites glisser un preset de la liste sur un dossier pour l'y déplacer.</li>
+  <li><strong>Dossiers</strong> : cliquez sur l'un d'eux pour afficher ses presets (et ceux de ses sous-dossiers). <span class="ui">+</span> crée un nouveau dossier ; les trois points d'un dossier, ou un clic droit
+      dessus, pour le renommer ou le supprimer (il part dans la Corbeille). Faites glisser un preset de la liste sur un dossier pour l'y déplacer.</li>
   <li><strong>Recherche</strong> : garde les presets dont le nom, l'auteur, les tags, la note ou le dossier contiennent tous les mots tapés. À son bout droit, le compteur : combien de presets la liste montre, sur toute la banque.</li>
   <li><strong>Category</strong>, <strong>Type</strong> et <strong>Color</strong> : filtres par tags (la nature du son, ce qu'il est dans cette nature, le caractère du son : Lead, Bell, Bright). Ils s'additionnent. Chacun montre combien de presets le portent (All : toute la banque). La liste <em>Filter</em> est le
       même filtre que Category.</li>
   <li><strong>La liste</strong> : Name, Date (la dernière modification du fichier), Author, Category, Type, Color, Fav (de 0 à 5 étoiles), Note. Cliquez sur une colonne pour trier ; glissez un en-tête pour déplacer sa colonne (l'ordre est retenu).</li>
   <li><strong>La fiche</strong> à droite : Folder (<span class="ui">Move...</span>), Author et Note (enregistrés quand vous appuyez sur Entrée ou quittez
-      le champ), Category, Type et Color <span class="ui">Tags...</span> (cochez des tags, ou tapez-en un nouveau ; clic droit sur un tag pour le renommer, ou le retirer, dans tous les presets).</li>
+      le champ), Category, Type et Color <span class="ui">Tags...</span> (cochez des tags, ou tapez-en un nouveau ; les trois points d'un tag, ou un clic droit, pour le renommer, ou le retirer, dans tous les presets).</li>
   <li><span class="ui">Load</span>, <span class="ui">Save</span> (dans le preset chargé), <span class="ui">Save As</span>, <span class="ui">Rename</span>,
       <span class="ui">Delete</span> (vers la Corbeille).</li>
 </ul>
@@ -1041,7 +1080,8 @@ Depuis <em>DeFaUlT</em>, rien n'est repris.</p>
 <ul>
   <li><strong>Dé doré</strong> : un tirage <em>jouable</em> -- des valeurs raisonnables, ou un autre élément de la même banque ou de la même catégorie.</li>
   <li><strong>Dé rose</strong> : n'importe où -- toute la plage, pour les accidents heureux.</li>
-  <li><strong>Dé argenté</strong> (tête de voix) : le moteur seul.</li>
+  <li><strong>La flèche de retour <span class="ui">↶</span></strong>, après le dé rose et le dé doré : retour à l'état d'avant le tirage, d'un clic. Elle reste grise tant qu'il n'y a rien à annuler.</li>
+  <li><strong>Trois points à côté d'un dé</strong> (les têtes de voix : un seul dé chacune) : les autres tirages -- n'importe où, le moteur seul -- et le retour.</li>
   <li><strong>Clic droit sur n'importe quel dé</strong> : retour à l'état d'avant le tirage.</li>
 </ul>
 <p>Vous les trouverez sur la liste de presets, les presets de rapports, chaque tête de voix, les moteurs Add, Chaos et Logic, les listes d'Impact, de Noise, de Sample
@@ -1055,17 +1095,20 @@ de modulation et le séquenceur Step.</p>
 <table class="col-libre">
   <tr><th>Geste</th><th>Où</th><th>Effet</th></tr>
   <tr><td>Double-clic</td><td>Tout potentiomètre ou toute case</td><td>Valeur par défaut</td></tr>
-  <tr><td>Triple-clic</td><td>Tout réglage de valeur</td><td>Taper une valeur</td></tr>
+  <tr><td>Triple-clic, ou clic sur le crayon</td><td>Tout réglage de valeur (le crayon au survol)</td><td>Taper une valeur</td></tr>
+  <tr><td>Clic sur les trois points <span class="ui">⋮</span></td><td>Numéro de voie, macro, XY, bouton Mod, graphes, dossier, tag</td><td>Le menu (le même que le clic droit)</td></tr>
   <tr><td>Clic droit</td><td>Tout réglage</td><td>Set value, liaisons de modulation</td></tr>
   <tr><td>Clic droit</td><td>Numéro de voie, bouton Mod</td><td>Copier / coller</td></tr>
+  <tr><td>Glisser l'arc ou la bande blanche</td><td>Potentiomètre ou boîte modulés</td><td>Quantité de la liaison</td></tr>
+  <tr><td>Clic sur la flèche <span class="ui">↶</span></td><td>Après les dés</td><td>Annuler le tirage</td></tr>
   <tr><td>Clic droit</td><td>Tout dé</td><td>Annuler le tirage</td></tr>
   <tr><td>Clic</td><td>Une liste de plus de six choix</td><td>Menu de tous les choix</td></tr>
   <tr><td>Clic</td><td>Une liste de six choix ou moins</td><td>Choix suivant</td></tr>
   <tr><td>Clic sur l'étiquette</td><td>Semi, Pitch, Cut, Ratio (là où c'est indiqué)</td><td>Mode Hz</td></tr>
-  <tr><td>Clic sur l'étiquette</td><td>Rate / Div d'un Mod</td><td>Hz ou valeur de note</td></tr>
+  <tr><td>Clic sur l'étiquette</td><td>Rate (Mods, effets, Motion, Mangle)</td><td>Hz, Sync ou ms</td></tr>
   <tr><td>Glisser une étiquette Mod / macro / XY</td><td>Sur un réglage</td><td>Créer une liaison</td></tr>
   <tr><td>Glisser un bouton du rail</td><td>Onglet FX, onglet EQ's/Filters</td><td>Réordonner les effets, les modules</td></tr>
-  <tr><td><kbd>Ctrl</kbd> + glisser</td><td>Chiffres de Ratio, graphes</td><td>Pas fins</td></tr>
+  <tr><td><kbd>Maj</kbd> + glisser</td><td>Potentiomètres, cases, chiffres de Ratio, graphes</td><td>Pas fins (dix fois plus lent)</td></tr>
   <tr><td>Glisser le coin</td><td>Fenêtre</td><td>Redimensionner</td></tr>
 </table>
 

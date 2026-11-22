@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonic 9 · HavFun Audio</title>
+<meta name="description" content="Sonic 9 is a free kick drum synthesizer for Windows (VST3 and standalone): click, sample, kick, sub and rumble layers, distortion, EQ, multiband and limiter.">
+<meta property="og:title" content="Sonic 9 · HavFun Audio">
+<meta property="og:description" content="Sonic 9 is a free kick drum synthesizer for Windows (VST3 and standalone): click, sample, kick, sub and rumble layers, distortion, EQ, multiband and limiter.">
+<meta property="og:image" content="images/sonic9/kick.webp">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>:root { --accent: #00E5FF; --fond: #0A1116; }</style>
+</head>
+<body>
+<header class="entete">
+  <a class="marque marque-texte" href="index.html"><strong>HavFun</strong> Audio</a>
+  <nav aria-label="Products"><a href="comma.html">Comma</a><a href="inner.html">Inner</a><a href="sonic9.html" aria-current="page">Sonic 9</a></nav>
+  
+</header>
+<main>
+
+<section class="haut">
+  <p class="slogan">Kick drum synthesizer · free</p>
+  <h1>Sonic 9<span class="sous-titre">One kick, all the way down</span></h1>
+  <div class="intro"><p><strong>Sonic 9</strong> builds a kick from five layers: click, sample, kick, sub and rumble. Then distortion, an eight-band EQ, a three-band compressor and a limiter, right in the plugin.</p>
+<p>Free, for Windows (VST3 and standalone).</p></div>
+  <div class="boutons"><span class="bouton inactif" aria-disabled="true">Download · coming soon</span></div>
+  <p class="petit">Windows 10 / 11 (64-bit) · VST3 plugin and standalone application</p>
+  <div class="carrousel auto"><div class="cadre"><figure class="vue active"><img src="images/sonic9/kick.webp" alt="Sonic 9, Kick page" width="1235" height="605" loading="eager"><figcaption><strong>Kick</strong> · click, sample, kick, sub, rumble, distortion and limiter</figcaption></figure>
+<figure class="vue"><img src="images/sonic9/sculpt.webp" alt="Sonic 9, Sculpt page" width="1235" height="605" loading="lazy"><figcaption><strong>Sculpt</strong> · the EQ and the multiband compressor</figcaption></figure><button type="button" class="fleche prec" aria-label="Previous">‹</button><button type="button" class="fleche suiv" aria-label="Next">›</button><span class="compteur">1 / 2</span></div></div>
+</section>
+
+<section class="bloc"><h2>Listen</h2>
+<div class="lecteur">
+  <div class="en-cours"><span class="titre-cours">909 Classic</span><audio controls preload="none" src="audio/sonic9-909-classic.ogg"></audio></div>
+  <ol class="liste"><li><button type="button" data-src="audio/sonic9-909-classic.ogg"><span class="num">01</span><span>909 Classic</span></button></li>
+<li><button type="button" data-src="audio/sonic9-hard-punch.ogg"><span class="num">02</span><span>Hard Punch</span></button></li>
+<li><button type="button" data-src="audio/sonic9-industrial.ogg"><span class="num">03</span><span>Industrial</span></button></li>
+<li><button type="button" data-src="audio/sonic9-long-sub.ogg"><span class="num">04</span><span>Long Sub</span></button></li>
+<li><button type="button" data-src="audio/sonic9-rumble-techno.ogg"><span class="num">05</span><span>Rumble Techno</span></button></li></ol>
+</div></section>
+<section class="bloc texte"><h2>User manual</h2><p>Read it online, in your language:</p><ul><li><a href="manual/sonic9/sonic9-manual-en.html">English</a></li><li><a href="manual/sonic9/sonic9-manual-fr.html">Français</a></li><li><a href="manual/sonic9/sonic9-manual-de.html">Deutsch</a></li><li><a href="manual/sonic9/sonic9-manual-it.html">Italiano</a></li><li><a href="manual/sonic9/sonic9-manual-es.html">Español</a></li></ul><p>It is also installed with Sonic 9: <strong>Menu &rarr; User Manual</strong>.</p></section>
+<script>
+document.querySelectorAll('.carrousel').forEach(function (c) {
+  var vues = c.querySelectorAll('.vue'), minis = c.querySelectorAll('.miniatures button');
+  var compteur = c.querySelector('.compteur'), i = 0, minuteur = null;
+  function montrer(n) {
+    vues[i].classList.remove('active'); if (minis[i]) minis[i].classList.remove('active');
+    i = (n + vues.length) % vues.length;
+    vues[i].classList.add('active'); compteur.textContent = (i + 1) + ' / ' + vues.length;
+    if (minis[i]) { minis[i].classList.add('active'); minis[i].parentNode.scrollTo({left: minis[i].offsetLeft - minis[i].parentNode.clientWidth / 2 + minis[i].clientWidth / 2, behavior: 'smooth'}); }
+  }
+  c.querySelector('.prec').onclick = function () { montrer(i - 1); };
+  c.querySelector('.suiv').onclick = function () { montrer(i + 1); };
+  minis.forEach(function (b, n) { b.onclick = function () { montrer(n); }; });
+  if (minis[0]) minis[0].classList.add('active');
+  if (c.classList.contains('auto') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var lancer = function () { clearInterval(minuteur); minuteur = setInterval(function () { montrer(i + 1); }, 4000); };
+    c.onmouseenter = function () { clearInterval(minuteur); };
+    c.onmouseleave = lancer;
+    lancer();
+  }
+});
+document.querySelectorAll('.lecteur').forEach(function (l) {
+  var audio = l.querySelector('audio'), titre = l.querySelector('.titre-cours'), boutons = l.querySelectorAll('.liste button'), i = 0;
+  function jouer(n) {
+    boutons[i].classList.remove('active'); i = n; boutons[i].classList.add('active');
+    audio.src = boutons[i].dataset.src; titre.textContent = boutons[i].lastChild.textContent; audio.play();
+  }
+  boutons[0].classList.add('active');
+  boutons.forEach(function (b, n) { b.onclick = function () { jouer(n); }; });
+  audio.onended = function () { if (i + 1 < boutons.length) jouer(i + 1); };
+});
+</script>
+
+</main>
+<footer class="pied">
+  <div>© 2026 HavFun Audio · <a href="mailto:contact@havfunaudio.com">contact@havfunaudio.com</a></div>
+  <div><a href="comma.html">Comma</a><a href="inner.html">Inner</a><a href="sonic9.html">Sonic 9</a><a href="legal.html">Legal notice</a><a href="eula.html">Comma license</a></div>
+</footer>
+</body>
+</html>

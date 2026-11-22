@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inner · HavFun Audio</title>
+<meta name="description" content="Inner is a spectral synthesizer for Windows, in development: FFT wavetables, a spectrum you sculpt with the mouse, and a sequencer that evolves on its own.">
+<meta property="og:title" content="Inner · HavFun Audio">
+<meta property="og:description" content="Inner is a spectral synthesizer for Windows, in development: FFT wavetables, a spectrum you sculpt with the mouse, and a sequencer that evolves on its own.">
+<meta property="og:image" content="images/inner/oscillator-spectral.webp">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>:root { --accent: #00E5FF; --fond: #0A1116; }</style>
+</head>
+<body>
+<header class="entete">
+  <a class="marque marque-texte" href="index.html"><strong>HavFun</strong> Audio</a>
+  <nav aria-label="Products"><a href="comma.html">Comma</a><a href="inner.html" aria-current="page">Inner</a><a href="sonic9.html">Sonic 9</a></nav>
+  
+</header>
+<main>
+
+<section class="haut">
+  <p class="slogan">Spectral synthesizer · coming soon</p>
+  <h1>Inner<span class="sous-titre">The sound from the inside</span></h1>
+  <div class="intro"><p><strong>Inner</strong> builds its sound from spectra: wavetables made of harmonics, partials you can stretch, scatter and sculpt right on the graph. Its sequence plays eight sounds with a chance on every step, so it keeps evolving on its own.</p>
+<p>It is still in the workshop. Write to us to hear when it is out.</p></div>
+  <div class="boutons"><span class="bouton inactif">Coming soon</span><a class="bouton plein" href="mailto:contact@havfunaudio.com?subject=Inner%20release">Tell me when it is out</a></div>
+  <p class="petit"></p>
+  <div class="carrousel auto"><div class="cadre"><figure class="vue active"><img src="images/inner/oscillator-spectral.webp" alt="Inner, Oscillator page" width="1242" height="733" loading="eager"><figcaption><strong>Oscillator</strong> · the Spectral engine and its six bumps, Space Drone settings</figcaption></figure>
+<figure class="vue"><img src="images/inner/oscillator-shards.webp" alt="Inner, Oscillator page" width="1242" height="733" loading="lazy"><figcaption><strong>Oscillator</strong> · the Shards engine, Shard Rain settings</figcaption></figure>
+<figure class="vue"><img src="images/inner/bump-window.webp" alt="Inner, Bump page" width="1242" height="733" loading="lazy"><figcaption><strong>Bump</strong> · the window of one bump: shape, envelope, chaos and swarm</figcaption></figure>
+<figure class="vue"><img src="images/inner/sequencer.webp" alt="Inner, Sequencer page" width="1242" height="733" loading="lazy"><figcaption><strong>Sequencer</strong> · eight sounds, thirty-two steps, a chance on every step</figcaption></figure>
+<figure class="vue"><img src="images/inner/fx-warmth.webp" alt="Inner, Warmth page" width="1242" height="733" loading="lazy"><figcaption><strong>Warmth</strong> · the drive of every voice, Chaos Grind settings</figcaption></figure>
+<figure class="vue"><img src="images/inner/fx-motion.webp" alt="Inner, Motion page" width="1242" height="733" loading="lazy"><figcaption><strong>Motion</strong> · chorus, flanger and phaser in three layers, Pump Pad settings</figcaption></figure>
+<figure class="vue"><img src="images/inner/fx-dynamics.webp" alt="Inner, Dynamics page" width="1242" height="733" loading="lazy"><figcaption><strong>Dynamics</strong> · three-band compression, upward and downward</figcaption></figure><button type="button" class="fleche prec" aria-label="Previous">‹</button><button type="button" class="fleche suiv" aria-label="Next">›</button><span class="compteur">1 / 7</span></div><div class="miniatures"><button type="button" aria-label="Oscillator"><img src="images/inner/oscillator-spectral.webp" alt="" loading="lazy" width="1242" height="733"><span>Oscillator</span></button><button type="button" aria-label="Oscillator"><img src="images/inner/oscillator-shards.webp" alt="" loading="lazy" width="1242" height="733"><span>Oscillator</span></button><button type="button" aria-label="Bump"><img src="images/inner/bump-window.webp" alt="" loading="lazy" width="1242" height="733"><span>Bump</span></button><button type="button" aria-label="Sequencer"><img src="images/inner/sequencer.webp" alt="" loading="lazy" width="1242" height="733"><span>Sequencer</span></button><button type="button" aria-label="Warmth"><img src="images/inner/fx-warmth.webp" alt="" loading="lazy" width="1242" height="733"><span>Warmth</span></button><button type="button" aria-label="Motion"><img src="images/inner/fx-motion.webp" alt="" loading="lazy" width="1242" height="733"><span>Motion</span></button><button type="button" aria-label="Dynamics"><img src="images/inner/fx-dynamics.webp" alt="" loading="lazy" width="1242" height="733"><span>Dynamics</span></button></div></div>
+</section>
+<section class="bloc"><h2>What's inside</h2><div class="grille"><article class="carte"><h3>Spectral wavetables</h3><p>Each table is made of spectra, not samples: three oscillators, five engines (Cycle, Spectral, Shards, Loop, Pulse).</p></article>
+<article class="carte"><h3>Sculpt on the graph</h3><p>Six bumps and thirty-two bars shape the partials, with their own chaos and swarm, right on the spectrum.</p></article>
+<article class="carte"><h3>A sequence that lives</h3><p>Thirty-two steps, eight sounds, a probability on every step, and Mutate to let the pattern drift.</p></article></div></section>
+
+<section class="bloc texte"><h2>User manual</h2><p>Read it online, in your language:</p><ul><li><a href="manual/inner/inner-manual-en.html">English</a></li><li><a href="manual/inner/inner-manual-fr.html">Français</a></li><li><a href="manual/inner/inner-manual-de.html">Deutsch</a></li><li><a href="manual/inner/inner-manual-it.html">Italiano</a></li><li><a href="manual/inner/inner-manual-es.html">Español</a></li></ul><p>It is also installed with Inner: <strong>Menu &rarr; User Manual</strong>.</p></section>
+<script>
+document.querySelectorAll('.carrousel').forEach(function (c) {
+  var vues = c.querySelectorAll('.vue'), minis = c.querySelectorAll('.miniatures button');
+  var compteur = c.querySelector('.compteur'), i = 0, minuteur = null;
+  function montrer(n) {
+    vues[i].classList.remove('active'); if (minis[i]) minis[i].classList.remove('active');
+    i = (n + vues.length) % vues.length;
+    vues[i].classList.add('active'); compteur.textContent = (i + 1) + ' / ' + vues.length;
+    if (minis[i]) { minis[i].classList.add('active'); minis[i].parentNode.scrollTo({left: minis[i].offsetLeft - minis[i].parentNode.clientWidth / 2 + minis[i].clientWidth / 2, behavior: 'smooth'}); }
+  }
+  c.querySelector('.prec').onclick = function () { montrer(i - 1); };
+  c.querySelector('.suiv').onclick = function () { montrer(i + 1); };
+  minis.forEach(function (b, n) { b.onclick = function () { montrer(n); }; });
+  if (minis[0]) minis[0].classList.add('active');
+  if (c.classList.contains('auto') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var lancer = function () { clearInterval(minuteur); minuteur = setInterval(function () { montrer(i + 1); }, 4000); };
+    c.onmouseenter = function () { clearInterval(minuteur); };
+    c.onmouseleave = lancer;
+    lancer();
+  }
+});
+document.querySelectorAll('.lecteur').forEach(function (l) {
+  var audio = l.querySelector('audio'), titre = l.querySelector('.titre-cours'), boutons = l.querySelectorAll('.liste button'), i = 0;
+  function jouer(n) {
+    boutons[i].classList.remove('active'); i = n; boutons[i].classList.add('active');
+    audio.src = boutons[i].dataset.src; titre.textContent = boutons[i].lastChild.textContent; audio.play();
+  }
+  boutons[0].classList.add('active');
+  boutons.forEach(function (b, n) { b.onclick = function () { jouer(n); }; });
+  audio.onended = function () { if (i + 1 < boutons.length) jouer(i + 1); };
+});
+</script>
+
+</main>
+<footer class="pied">
+  <div>© 2026 HavFun Audio · <a href="mailto:contact@havfunaudio.com">contact@havfunaudio.com</a></div>
+  <div><a href="comma.html">Comma</a><a href="inner.html">Inner</a><a href="sonic9.html">Sonic 9</a><a href="legal.html">Legal notice</a><a href="eula.html">Comma license</a></div>
+</footer>
+</body>
+</html>

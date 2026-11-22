@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuale di Sonic 9</title>
+<link rel="stylesheet" href="manuel.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+  <div class="brand">SONIC 9</div>
+  <p class="langs"><a href="sonic9-manual-en.html">English</a> <a href="sonic9-manual-fr.html">Français</a> <a href="sonic9-manual-de.html">Deutsch</a> <a href="sonic9-manual-it.html">Italiano</a> <a href="sonic9-manual-es.html">Español</a></p>
+  <ol>
+    <li><a href="#welcome">1. Benvenuto</a></li>
+    <li><a href="#install">2. Installazione</a></li>
+    <li><a href="#quick">3. Primi passi</a></li>
+    <li><a href="#window">4. La finestra</a></li>
+    <li><a href="#controls">5. Usare i controlli</a></li>
+    <li><a href="#kick-tab">6. La scheda KICK</a>
+      <ol>
+        <li><a href="#click">Click</a></li><li><a href="#sample">Sample</a></li><li><a href="#kick">Kick</a></li>
+        <li><a href="#sub">Sub</a></li><li><a href="#rumble">Rumble</a></li><li><a href="#dist">Distortion</a></li>
+      </ol></li>
+    <li><a href="#sculpt-tab">7. La scheda SCULPT</a>
+      <ol><li><a href="#eq">EQ</a></li><li><a href="#mb">Multiband</a></li></ol></li>
+    <li><a href="#out">8. Limiter, misuratore, Trigger</a></li>
+    <li><a href="#presets">9. Preset e banchi</a></li>
+    <li><a href="#ref">10. Riferimento rapido</a></li>
+  </ol>
+</nav>
+
+<main>
+<h1>Sonic 9</h1>
+<p class="subtitle">Manuale d'uso &middot; versione 0.1.5 &middot; Windows, VST3 e standalone</p>
+
+<!-- ============================================================ -->
+<h2 id="welcome">1. Benvenuto</h2>
+<p>Sonic 9 è un <strong>generatore di kick</strong> nello spirito della 909. Quattro sorgenti -- un clic, un sample, il corpo della 909 e un sub
+808 -- vengono mescolate, poi un <strong>rumble</strong> rotola dietro di loro, una distorsione e un EQ le colorano, un compressore a tre bande le tiene insieme
+e un limiter fissa il picco finale. Tutto è mono, fatto per stare sotto una traccia techno.</p>
+<p>Il sub non ha un oscillatore suo: legge la fase del corpo del kick, quindi i due non battono mai tra loro.</p>
+<p class="note">Passa il mouse su un controllo qualsiasi per vedere cosa fa: il pulsante <span class="ui">?</span> nella barra superiore attiva o disattiva questi fumetti d'aiuto.</p>
+
+<!-- ============================================================ -->
+<h2 id="install">2. Installazione</h2>
+<p>Avvia il programma di installazione e segui le sue pagine. Installa:</p>
+<ul>
+  <li>il plugin <strong>VST3</strong> in <code>C:\Program Files\Common Files\VST3</code>;</li>
+  <li>l'applicazione <strong>standalone</strong> <code>Sonic 9.exe</code> e questo manuale in <code>C:\Program Files\HavFun Company\Sonic 9</code>, con un collegamento nel menu Start;</li>
+  <li>i tuoi <strong>file</strong> stanno in <code>Documents\Sonic9</code>: preset, preset di EQ, la disposizione della finestra e le tue impostazioni. Il programma di installazione non li sostituisce mai.</li>
+</ul>
+<p>Nell'ultima pagina, il programma di installazione propone di avviare Sonic 9 e di mostrare questo manuale. Più tardi, <span class="ui">Menu</span> &gt; <em>User Manual</em> lo riapre.</p>
+
+<!-- ============================================================ -->
+<h2 id="quick">3. Primi passi</h2>
+<ol>
+  <li>Apri Sonic 9 nel tuo host e suona una nota, o clicca <span class="ui">TRIGGER</span>: senti il kick.</li>
+  <li>Nella sezione <strong>KICK</strong>, gira <em>Start Note</em> (il punch), <em>End Note</em> (la nota della coda) e <em>Decay</em>.</li>
+  <li>Accendi il <strong>Sub</strong> e il <strong>Rumble</strong> per dare peso; gira <em>Duck</em> per tenere pulito il punch.</li>
+  <li>Aggiungi la <strong>Distortion</strong> e scegli dove si trova (<em>Pos</em>).</li>
+  <li>Apri la scheda <span class="ui">SCULPT</span> per modellarlo con l'EQ e il Multiband; il <strong>Limiter</strong> fissa il livello finale.</li>
+  <li>Salva il tuo kick con la barra dei preset (clic sul nome: <em>Save As</em>).</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="window">4. La finestra</h2>
+<figure><img src="img/tab-kick.webp" alt="La scheda KICK"><figcaption>La scheda KICK.</figcaption></figure>
+<figure><img src="img/topbar.webp" alt="La barra superiore"></figure>
+<ul>
+  <li><strong>La barra superiore</strong>: il nome del preset e le sue frecce; le schede <span class="ui">KICK</span> (le sorgenti e il loro colore) e
+  <span class="ui">SCULPT</span> (EQ e Multiband); <span class="ui">Theme</span>; <span class="ui">?</span> (fumetti d'aiuto); <span class="ui">Menu</span>.</li>
+  <li><span class="ui">Theme</span>: il colore d'accento e lo sfondo (TR Grey, Black, mimetiche, zebrature, TR Silver). Tema, sfondo
+  e dimensione della finestra appartengono al tuo computer, non ai preset.</li>
+  <li><span class="ui">Menu</span>: la dimensione della finestra (dal 60 % al 200 %; puoi anche trascinare l'angolo), la cartella dei banchi e questo manuale.</li>
+  <li>A destra, su entrambe le schede: il <strong>Limiter</strong>, il misuratore e <span class="ui">TRIGGER</span>.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="controls">5. Usare i controlli</h2>
+<table>
+  <tr><th>Gesto</th><th>Effetto</th></tr>
+  <tr><td>Trascinare</td><td>Cambia una manopola o una casella (la casella mostra il nome a sinistra, il valore a destra, e illumina la sua scala fino al valore). Anche una lista cambia trascinando.</td></tr>
+  <tr><td><kbd>Maiusc</kbd> + trascinare</td><td>Regolazione fine (dieci volte più fine), senza salti quando lo premi o lo rilasci.</td></tr>
+  <tr><td>Doppio clic</td><td>Torna al valore predefinito.</td></tr>
+  <tr><td>Triplo clic</td><td>Torna al valore predefinito <em>e</em> permette di digitare un valore con la tastiera.</td></tr>
+  <tr><td>Rotella</td><td>Cambia il valore sotto il mouse.</td></tr>
+  <tr><td>Il nome di una sezione</td><td>Il suo interruttore: cliccalo per accendere o spegnere la sezione.</td></tr>
+  <tr><td><span class="ui">S</span></td><td>Solo: sentire solo quella sorgente (Click, Sample, Kick, Sub), la coda del Rumble da sola, o ciò che toglie il Limiter. I solo servono all'ascolto: non vengono salvati.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="kick-tab">6. La scheda KICK</h2>
+<p>Il percorso del segnale: Click + Sample + Kick + Sub &rarr; Rumble &rarr; Multiband &rarr; Limiter. La Distortion si trova prima del Rumble, dopo
+di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o dopo il Multiband.</p>
+
+<h3 id="click">Click</h3>
+<figure><img src="img/click.webp" alt="Click" style="max-width:190px"></figure>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Type</td><td>Tick (il colpo secco della 909), Noise (una raffica filtrata) o Blip (un seno breve).</td></tr>
+  <tr><td>Tone</td><td>Il colore del clic: in basso è sordo, in alto è brillante.</td></tr>
+  <tr><td>Length, Level</td><td>Quanto dura il clic; il suo livello.</td></tr>
+</table>
+
+<h3 id="sample">Sample</h3>
+<figure><img src="img/sample.webp" alt="Sample" style="max-width:190px"></figure>
+<p>Un transiente tuo: clicca <span class="ui">Load...</span> o trascina un file audio sulla sezione.</p>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Level, Pitch</td><td>Il suo livello; lo traspone, in semitoni.</td></tr>
+  <tr><td>Start</td><td>Dove comincia a suonare (salta il suo inizio).</td></tr>
+  <tr><td>Decay</td><td>Lo sfuma. Al massimo, suona fino alla fine.</td></tr>
+  <tr><td>Tone</td><td>Un passa-basso: più in basso è più scuro.</td></tr>
+</table>
+
+<h3 id="kick">Kick</h3>
+<figure><img src="img/kick.webp" alt="Kick"></figure>
+<p>Il corpo della 909: un seno la cui altezza scende.</p>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Kick Level</td><td>Il livello del corpo.</td></tr>
+  <tr><td>Start Note, End Note</td><td>L'altezza da cui parte il kick (il punch) e quella su cui atterra (la nota della coda). Clic sul nome: hertz o note (agganciate al semitono).</td></tr>
+  <tr><td>Sweep Time, Sweep Curve</td><td>Quanto ci mette l'altezza a scendere; la sua forma (in basso: una retta; in alto: scende veloce, poi si assesta).</td></tr>
+  <tr><td>Hold, Decay</td><td>Quanto resta il kick a pieno livello; quanto ci mette a spegnersi.</td></tr>
+  <tr><td>Saturate</td><td>Arrotonda il seno verso un triangolo saturo: più armoniche, più presenza.</td></tr>
+  <tr><td>Key Track</td><td>L'altezza segue la nota suonata (C1 = come impostato). Spento: ogni nota suona lo stesso kick.</td></tr>
+</table>
+
+<h3 id="sub">Sub</h3>
+<figure><img src="img/sub.webp" alt="Sub" style="max-width:190px"></figure>
+<p>Un seno 808 agganciato al kick (legge la fase del corpo: nessun battimento).</p>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>-1 Oct</td><td>Il sub suona un'ottava sotto.</td></tr>
+  <tr><td>Level</td><td>Il suo livello.</td></tr>
+  <tr><td>Attack</td><td>Quanto ci mette a entrare: il punch resta al kick.</td></tr>
+  <tr><td>Hold, Decay</td><td>Quanto resta a pieno livello; quanto ci mette a spegnersi.</td></tr>
+  <tr><td>Drive</td><td>Aggiunge armoniche (si sentono su piccoli altoparlanti).</td></tr>
+</table>
+
+<h3 id="rumble">Rumble</h3>
+<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:190px"></figure>
+<p>La coda grave che rotola dietro il kick.</p>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Level</td><td>Il suo livello.</td></tr>
+  <tr><td>Time, Feedback</td><td>Il tempo di delay (corto: stretto; lungo: un rotolare più lento); quanto continua a rotolare.</td></tr>
+  <tr><td>Tone, Drive</td><td>Un passa-basso dentro il rumble (più in basso è più profondo); saturazione dentro il suo loop.</td></tr>
+  <tr><td>Duck</td><td>Tiene basso il rumble mentre suona il kick, così il punch resta pulito.</td></tr>
+</table>
+
+<h3 id="dist">Distortion</h3>
+<figure><img src="img/distortion.webp" alt="Distortion"></figure>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Type</td><td>La curva: Soft, Tube, Tape (il modello di Comma), Hard o Fold.</td></tr>
+  <tr><td>Pos</td><td>Dove si trova: prima del Rumble, dopo di esso o dopo il Multiband.</td></tr>
+  <tr><td>Drive</td><td>Quanto forte il suono colpisce la curva.</td></tr>
+  <tr><td>Dynamics</td><td>Sopra 0: più drive sull'attacco; sotto 0: più sulla coda.</td></tr>
+  <tr><td>Tone, Mix, Output</td><td>Un passa-basso dopo; secco / distorto; il livello dopo.</td></tr>
+  <tr><td>Character, Voicing</td><td>Solo Tape: il ginocchio del clipper (da morbido a duro); quanto dei suoi filtri (0: la curva da sola, 1: il modello completo).</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="sculpt-tab">7. La scheda SCULPT</h2>
+<figure><img src="img/tab-sculpt.webp" alt="La scheda SCULPT"></figure>
+
+<h3 id="eq">EQ</h3>
+<figure><img src="img/eq.webp" alt="EQ"></figure>
+<p>Otto bande su un grafico, con lo spettro dietro. Una banda neutra viene saltata: non costa nulla e non cambia nulla.</p>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Il grafico</td><td>Trascina un punto numerato: frequenza e guadagno. Doppio clic su un punto: banda accesa / spenta. Clic destro: il suo tipo. L'occhio (in alto a destra) nasconde livelli (spettro, curva, griglia, etichette); i punti restano.</td></tr>
+  <tr><td>Position</td><td>Dove si trova l'EQ: subito prima o dopo la Distortion, o prima o dopo il Multiband.</td></tr>
+  <tr><td>EQ n On, S</td><td>La banda mostrata sotto il grafico: il suo interruttore e il suo solo.</td></tr>
+  <tr><td>Type, Freq, Gain, Q</td><td>Bell, shelf, High / Low Pass o Notch; la sua frequenza, il guadagno (Bell e shelf) e la larghezza (alto: stretta).</td></tr>
+  <tr><td>Preset di EQ</td><td>La piccola barra dei preset sopra il grafico: curve di EQ (di fabbrica <em>Basic</em>, e le tue).</td></tr>
+</table>
+
+<h3 id="mb">Multiband</h3>
+<figure><img src="img/multiband.webp" alt="Multiband"></figure>
+<p>Tre compressori, uno per banda (LOW, MID, HIGH). Trascina nel suo grafico: le due linee verticali sono i crossover (la loro frequenza in
+basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mostrano la riduzione di guadagno.</p>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Thr, Ratio, Gain (per banda)</td><td>Dove comincia la compressione; quanto forte comprime al di sopra; il livello della banda dopo la compressione.</td></tr>
+  <tr><td>Attack, Release</td><td>Quanto rapidamente i tre compressori reagiscono e rilasciano.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="out">8. Limiter, misuratore, Trigger</h2>
+<figure><img src="img/limiter.webp" alt="Limiter" style="max-width:190px"></figure>
+<table>
+  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><td>Drive</td><td>Spinge il suono nel limiter: più forte, più denso.</td></tr>
+  <tr><td>Ceiling</td><td>Il picco più alto che esce.</td></tr>
+  <tr><td>Release</td><td>Quanto rapidamente il limiter rilascia.</td></tr>
+  <tr><td>Velocity</td><td>Quanto la velocity cambia il livello (0: ogni colpo a pieno livello).</td></tr>
+</table>
+<figure><img src="img/meter.webp" alt="Misuratore e Trigger" style="max-width:190px"></figure>
+<p>Il misuratore mostra il livello d'uscita (OUT) e la riduzione di guadagno del limiter (GR). <span class="ui">TRIGGER</span> suona il kick senza tastiera.</p>
+
+<!-- ============================================================ -->
+<h2 id="presets">9. Preset e banchi</h2>
+<p>Clicca il nome del preset per il menu: famiglie a sinistra, preset al centro, azioni a destra (Save, Save As, Rename, Delete,
+Init...). Le frecce li scorrono. Un <strong>*</strong> dopo il nome significa che il suono (o il sample) è cambiato da quando è stato caricato o
+salvato. I preset eliminati vanno nel cestino, dopo una conferma.</p>
+<p>I banchi stanno in <code>Documents\Sonic9</code>: <code>Presets</code> (il suono completo, di fabbrica <em>Factory</em>) e <code>EqPresets</code>
+(l'EQ, di fabbrica <em>Basic</em>). <span class="ui">Menu</span> &gt; Bank Folder sceglie un'altra cartella.</p>
+
+<!-- ============================================================ -->
+<h2 id="ref">10. Riferimento rapido</h2>
+<table>
+  <tr><th>Gesto</th><th>Dove</th><th>Effetto</th></tr>
+  <tr><td>Trascinare</td><td>Manopole, caselle, liste</td><td>Cambiare il valore</td></tr>
+  <tr><td><kbd>Maiusc</kbd> + trascinare</td><td>Ogni controllo</td><td>Regolazione fine</td></tr>
+  <tr><td>Doppio clic</td><td>Ogni controllo</td><td>Valore predefinito</td></tr>
+  <tr><td>Triplo clic</td><td>Ogni controllo</td><td>Predefinito, poi digitare un valore</td></tr>
+  <tr><td>Clic</td><td>Il nome di una sezione</td><td>Sezione accesa / spenta</td></tr>
+  <tr><td>Clic</td><td><span class="ui">S</span></td><td>Solo (solo per l'ascolto)</td></tr>
+  <tr><td>Trascinare un punto</td><td>Grafico dell'EQ</td><td>Frequenza e guadagno</td></tr>
+  <tr><td>Doppio clic / clic destro su un punto</td><td>Grafico dell'EQ</td><td>Banda accesa / spenta; il suo tipo</td></tr>
+  <tr><td>Trascinare</td><td>Grafico del Multiband</td><td>Crossover e soglie</td></tr>
+  <tr><td>Rilasciare un file</td><td>Sezione Sample</td><td>Caricare il sample</td></tr>
+</table>
+</main>
+</div>
+</body>
+</html>

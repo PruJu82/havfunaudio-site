@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Inner</title>
+<link rel="stylesheet" href="manuel.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+  <div class="brand">INNER</div>
+  <p class="langs"><a href="inner-manual-en.html">English</a> <a href="inner-manual-fr.html">Français</a> <a href="inner-manual-de.html">Deutsch</a> <a href="inner-manual-it.html">Italiano</a> <a href="inner-manual-es.html">Español</a></p>
+  <ol>
+    <li><a href="#welcome">1. Bienvenida</a></li>
+    <li><a href="#install">2. Instalación</a></li>
+    <li><a href="#quick">3. Primeros pasos</a></li>
+    <li><a href="#window">4. La ventana</a></li>
+    <li><a href="#controls">5. Uso de los controles</a></li>
+    <li><a href="#osc">6. Los osciladores</a>
+      <ol>
+        <li><a href="#ribbon">La cinta</a></li><li><a href="#head">La cabecera</a></li>
+        <li><a href="#eng-cycle">Cycle</a></li><li><a href="#eng-spectral">Spectral</a></li><li><a href="#eng-shards">Shards</a></li>
+        <li><a href="#eng-loop">Loop</a></li><li><a href="#eng-pulse">Pulse</a></li>
+        <li><a href="#between">PM, Ring, Cross, Mask</a></li>
+      </ol></li>
+    <li><a href="#sculpt">7. El escultor</a></li>
+    <li><a href="#amp">8. Amp, Pitch y Global</a></li>
+    <li><a href="#filters">9. Filtros y enrutamiento</a></li>
+    <li><a href="#fx">10. La barra de efectos (FX)</a></li>
+    <li><a href="#mods">11. Mods y macros</a></li>
+    <li><a href="#seq">12. El secuenciador</a></li>
+    <li><a href="#presets">13. Presets y bancos</a></li>
+    <li><a href="#dice">14. Dados y Mutate</a></li>
+    <li><a href="#out">15. Salida, HQ, FX Off</a></li>
+    <li><a href="#ref">16. Referencia rápida</a></li>
+  </ol>
+</nav>
+
+<main>
+<h1>Inner</h1>
+<p class="subtitle">Manual de usuario &middot; versión 0.1.5 &middot; Windows, VST3 y standalone</p>
+
+<!-- ============================================================ -->
+<h2 id="welcome">1. Bienvenida</h2>
+<p>Inner es un <strong>sintetizador de tablas de ondas espectral</strong>, hecho para el techno industrial y para sonidos que se mueven solos. Sus
+tablas no se guardan como audio: cada una son 64 frames de <em>espectros</em> (1023 armónicos cada uno). Una voz reconstruye su forma de onda a partir del
+espectro, así que el sonido nunca tiene aliasing, y cada armónico se puede moldear por separado.</p>
+<p>Tres osciladores, cada uno con su propio <strong>motor</strong> (Cycle, Spectral, Shards, Loop, Pulse), pasan por cuatro slots de filtro,
+un suboscilador y una envolvente de amplitud, y luego por una barra de efectos que puedes reordenar. Doce moduladores, ocho macros y un
+secuenciador de 32 pasos con ocho sonidos le dan vida. Y el gran gráfico de arriba no es solo una pantalla: en él moldeas el sonido.</p>
+<p class="note">Pasa el ratón por cualquier control para ver qué hace: el botón <span class="ui">?</span> de la barra superior activa o desactiva estas burbujas de ayuda.</p>
+
+<!-- ============================================================ -->
+<h2 id="install">2. Instalación</h2>
+<p>Ejecuta el instalador y sigue sus páginas. Instala:</p>
+<ul>
+  <li>el plugin <strong>VST3</strong> en <code>C:\Program Files\Common Files\VST3</code>, donde los hosts lo buscan;</li>
+  <li>la aplicación <strong>standalone</strong> <code>Inner.exe</code> y este manual en <code>C:\Program Files\HavFun Company\Inner</code>, con un acceso directo en el menú Inicio (y en el escritorio si lo pides);</li>
+  <li>tus <strong>propios archivos</strong> están en <code>Documents\Inner</code>: presets, bancos, tablas, la disposición de la ventana. El instalador nunca los reemplaza, y la desinstalación los deja en su sitio.</li>
+</ul>
+<p>En su última página, el instalador ofrece abrir Inner y mostrar este manual. Más tarde, <span class="ui">Menu</span> &gt; <em>User Manual...</em> lo vuelve a abrir.</p>
+
+<!-- ============================================================ -->
+<h2 id="quick">3. Primeros pasos</h2>
+<ol>
+  <li>Abre Inner en tu host (o lanza el standalone) y toca unas notas: oyes el sonido <em>Init</em>, un oscilador a través de un filtro paso bajo.</li>
+  <li>Haz clic en las flechas <span class="ui">&lt;</span> <span class="ui">&gt;</span> junto al nombre del preset para oír otros presets, o en el nombre para abrir la lista.</li>
+  <li>En el gráfico, arrastra una <strong>campana</strong> de color (el escultor) hacia arriba, hacia abajo o de lado: los armónicos la siguen.</li>
+  <li>En la cinta bajo el gráfico, enciende los osciladores 2 y 3 (clic en su número) y prueba otro motor (clic en el nombre del motor).</li>
+  <li>Abre la pestaña <span class="ui">FX</span> y enciende un Delay o un Cloud; arrastra su botón a lo largo de la barra para cambiar su lugar.</li>
+  <li>Haz clic en el <strong>dado</strong> de la barra superior: todo el sonido varía en torno a sí mismo. La flecha atrás (Undo) devuelve lo que tenías.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="window">4. La ventana</h2>
+<figure><img src="img/overview.webp" alt="La ventana de Inner"><figcaption>La ventana, en la página del oscilador 1.</figcaption></figure>
+<table>
+  <tr><th>Zona</th><th>Qué contiene</th></tr>
+  <tr><td>Barra superior</td><td>El nombre del preset y sus flechas, Undo, <span class="ui">?</span> (burbujas de ayuda), Redo, el dado global y sus tres puntos; las pestañas <span class="ui">MAIN</span> <span class="ui">FILTERS</span> <span class="ui">FX</span> <span class="ui">MODS</span> <span class="ui">SEQ</span> <span class="ui">PRESETS</span>; <span class="ui">FX OFF</span>, <span class="ui">Routing</span>, <span class="ui">HQ</span> y <span class="ui">Menu</span>.</td></tr>
+  <tr><td>El gráfico</td><td>El espectro del oscilador elegido: sus parciales, las campanas y barras del escultor, las curvas de los filtros y, al fondo, el espectro real de la salida. En las páginas FX, el gráfico del efecto mostrado. Encima, la tira de los doce <strong>Mods</strong> (arrastra un número sobre un control para modularlo).</td></tr>
+  <tr><td>La cinta</td><td>Bajo el gráfico: una pestaña por oscilador, luego AMP y GLOBAL (ver 6 y 8).</td></tr>
+  <tr><td>La página</td><td>Bajo la cinta: los ajustes de lo que está elegido -- un oscilador, AMP, GLOBAL; o la página de la pestaña (FILTERS, FX, MODS...).</td></tr>
+  <tr><td>Columna derecha</td><td>El medidor de salida, su modo (Peak, RMS, LUFS), la carga de CPU y <span class="ui">OUT</span>, el nivel de salida (ver 15).</td></tr>
+  <tr><td>Banda inferior</td><td>El teclado, o las ocho macros, o los pasos del secuenciador: los tres iconos de la izquierda eligen. <span class="ui">HOLD</span> mantiene las notas del teclado.</td></tr>
+</table>
+<p><span class="ui">Menu</span>: el tamaño de la ventana (60 % a 200 %; también puedes arrastrar la esquina), el tema de color, la carpeta de bancos, el modo Solo
+(aditivo o exclusivo) y este manual. El <strong>ojo</strong> del gráfico (arriba a la derecha de cada gráfico grande) oculta o muestra sus capas: espectro,
+rejilla, etiquetas...</p>
+
+<!-- ============================================================ -->
+<h2 id="controls">5. Uso de los controles</h2>
+<table>
+  <tr><th>Gesto</th><th>Efecto</th></tr>
+  <tr><td>Arrastrar</td><td>Cambia un potenciómetro, un fader o una caja. Una lista también cambia arrastrando: hacia abajo o a la derecha = la opción siguiente.</td></tr>
+  <tr><td><kbd>Mayús</kbd> + arrastrar</td><td>Ajuste fino (diez veces más fino), en todos los controles, sin salto al pulsarla o soltarla.</td></tr>
+  <tr><td>Doble clic</td><td>Vuelve al valor por defecto.</td></tr>
+  <tr><td>Triple clic</td><td>Vuelve al valor por defecto <em>y</em> permite escribir un valor con el teclado.</td></tr>
+  <tr><td>Rueda</td><td>Cambia el valor bajo el ratón.</td></tr>
+  <tr><td>Tres puntos <span class="ui">⋮</span></td><td>Junto a un nombre, un dado o en una esquina de un gráfico: un clic abre el menú de lo que hay ahí -- el mismo que el clic derecho. Lo que funciona se ve: el clic derecho es un atajo, nunca el único camino.</td></tr>
+  <tr><td>Una palabra en el color de acento</td><td>Se puede pulsar: por ejemplo <em>Hz / Sync / ms</em> en un Rate (la velocidad en hercios, como valor de nota del tempo o como duración).</td></tr>
+  <tr><td>Clic derecho en un control</td><td>Escribir un valor, enlazar un Mod o una macro, ajustar o quitar la cantidad de un enlace.</td></tr>
+</table>
+<p><strong>La modulación se ve</strong>: un control modulado muestra un arco (en un potenciómetro) o una banda (en una caja), en verde para una macro y menta
+para un Mod. Arrastra el arco para cambiar cuánto se mueve. Casi todo se puede modular; un control que no puede lo dice.</p>
+
+<!-- ============================================================ -->
+<h2 id="osc">6. Los osciladores</h2>
+
+<h3 id="ribbon">La cinta</h3>
+<figure><img src="img/ribbon.webp" alt="La cinta"></figure>
+<p>Cada oscilador tiene una pestaña: su <strong>número</strong> (clic: encender o apagar; el auricular debajo es su <em>solo</em>), una imagen
+en directo de su forma de onda (clic: mostrar su página; la tira estrecha de su borde derecho es la <em>Position</em> en la tabla: arrástrala), su motor
+(clic: cambiarlo), <em>Pitch</em> y <em>Fine</em> (arrástralos) y su fader <em>Level</em>. Clic derecho en el número, o sus tres puntos:
+<em>Copy OSC n to</em> otro oscilador.</p>
+<p>Un oscilador en solo silencia a los demás, como un solo en una mesa de mezclas: también dejan de modularlo. <span class="ui">Menu</span> &gt; Solo elige
+si pueden estar activos varios solos a la vez.</p>
+
+<h3 id="head">La cabecera de un oscilador</h3>
+<p>A la izquierda de la página, lo que comparten todos los motores, en marcos de color:</p>
+<table>
+  <tr><th>Control</th><th>Efecto</th></tr>
+  <tr><td>Table</td><td>La tabla de ondas (clic: el menú de tablas, por familias; <em>Load WAV</em> importa tu propio sonido en una tabla User). Las flechas las recorren.</td></tr>
+  <tr><td>Res</td><td>Cuántos armónicos o parciales suenan: de 32 a 512, o Full. Ante todo un color: menos armónicos, un sonido más oscuro.</td></tr>
+  <tr><td>Pitch, Drift, Rate</td><td>Afinación en semitonos; Drift: la afinación que se mueve sola (en cents), con su forma (seno, triángulo, aleatoria) y su velocidad -- de una deriva lenta a un vibrato.</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick</td><td>Hasta 8 copias, desafinadas y repartidas en el campo estéreo; Thick engorda el sonido en todos los motores.</td></tr>
+  <tr><td>Pan, Route</td><td>Balance; y adónde va el oscilador: Filter 1-4, Out, Mod Only (solo modula) o Dry (directo a la salida, sin filtros ni efectos).</td></tr>
+  <tr><td>Level</td><td>El fader del oscilador. Abajo del todo: silencio (-inf).</td></tr>
+  <tr><td>Env</td><td>La envolvente propia del oscilador (apagada por defecto). Su icono la enciende; su pequeña curva la abre en grande.</td></tr>
+</table>
+
+<h3 id="eng-cycle">Cycle</h3>
+<figure><img src="img/engine-cycle.webp" alt="El motor Cycle"></figure>
+<p>La tabla de ondas clásica: un ciclo por periodo, reconstruido a partir del espectro. Sus herramientas, cada una en 0 = la tabla tal cual:</p>
+<table>
+  <tr><th>Control</th><th>Efecto</th></tr>
+  <tr><td>Punch</td><td>-1: suave (las fases se reparten); +1: afilado (todos los armónicos en fase). El nivel se mantiene.</td></tr>
+  <tr><td>Bend, Squash</td><td>Doblan la fase del ciclo; comprimen cada una de sus mitades.</td></tr>
+  <tr><td>Octave</td><td>+: se añade la tabla una octava más arriba; -: los medios armónicos, como un pedal de octava.</td></tr>
+  <tr><td>Harm Shift, Formant</td><td>Desplazan los armónicos hacia arriba en la serie; Formant reproduce el ciclo más rápido dentro de su periodo (un hard sync).</td></tr>
+  <tr><td>Anchor</td><td>Mantiene en su sitio los primeros armónicos mientras Harm Shift y Formant mueven el resto: se abre un hueco encima de ellos.</td></tr>
+</table>
+
+<h3 id="eng-spectral">Spectral</h3>
+<figure><img src="img/engine-spectral.webp" alt="El motor Spectral"></figure>
+<p>Cada parcial es un seno libre. Puedes estirarlos, hacerlos batir, dispersarlos hasta que la afinación desaparezca.</p>
+<table>
+  <tr><th>Control</th><th>Efecto</th></tr>
+  <tr><td>Partials, Stretch</td><td>Cuántos parciales; Stretch los separa (por encima de 1: metálico, como una campana).</td></tr>
+  <tr><td>Key Track, Carrier</td><td>Key Track 0: el mismo espectro en todas las teclas (sin afinación). Carrier: el nivel de los propios parciales (sus compañeros se quedan).</td></tr>
+  <tr><td>Roughness, Cluster, Spread</td><td>Un compañero junto a cada parcial: de batidos lentos a un sonido rugoso; Cluster añade copias separadas por Spread (cents), a izquierda y derecha.</td></tr>
+  <tr><td>Scatter, Ghost, Dissonance</td><td>Scatter desplaza cada parcial una cantidad fija (rompe de verdad la afinación); Ghost añade parciales inarmónicos; Dissonance maneja todos estos a la vez.</td></tr>
+</table>
+
+<h3 id="eng-shards">Shards</h3>
+<figure><img src="img/engine-shards.webp" alt="El motor Shards"></figure>
+<p>Una portadora que nunca oyes, cortada en breves <em>esquirlas</em> de espectro: granos en el dominio de la frecuencia. La tabla colorea su materia.</p>
+<table>
+  <tr><th>Control</th><th>Efecto</th></tr>
+  <tr><td>READ: Scan, Spray</td><td>Dónde se leen las esquirlas en la tabla, y cuánto varía.</td></tr>
+  <tr><td>BAND: Band, Width, Spray</td><td>Qué banda de armónicos conserva una esquirla, su anchura, su variación.</td></tr>
+  <tr><td>TIME: Density, Sync, Length, Shape</td><td>Cuántas esquirlas por segundo (libre o al tempo), cuánto dura cada una, su envolvente.</td></tr>
+  <tr><td>SPREAD: Pitch, Scale, Stereo</td><td>Dispersión de la afinación, cuantizada a una escala o libre; anchura estéreo.</td></tr>
+</table>
+
+<h3 id="eng-loop">Loop</h3>
+<figure><img src="img/engine-loop.webp" alt="El motor Loop"></figure>
+<p>Una ráfaga (un soplo y el clic del ciclo de la tabla, luego <em>Air</em>, un soplo continuo) entra en un bucle de retardo afinado a la nota,
+con un efecto dentro del bucle: <em>Drive</em>, <em>Spiral</em> (un desplazador de frecuencia), <em>Cross</em> (dos retardos cruzados), <em>Metal</em>
+(filtros paso todo) o <em>Crush</em>. Feedback fija cuánto resuena (de 30 ms a 4 s), Tone su brillo; el potenciómetro Amount toma el nombre del
+efecto.</p>
+
+<h3 id="eng-pulse">Pulse</h3>
+<figure><img src="img/engine-pulse.webp" alt="El motor Pulse"></figure>
+<p>Un secuenciador muy rápido dentro del oscilador: 8 o 16 pasos por periodo de la nota (reloj <em>Note</em>) o por compás (reloj <em>Tempo</em>).
+Cada paso toca un evento: un impulso, una ráfaga de ruido, un parcial, un tono FM o un ciclo de la tabla (tipo <em>Table</em>, con Position y
+Spread). En la rejilla, arriba está el nivel de cada paso y abajo su probabilidad; cada fila tiene su dado. <em>Mutate</em> hace evolucionar el patrón
+(0: congelado). <em>PATTERN</em> carga y guarda patrones. La rejilla ilumina los pasos a medida que suenan.</p>
+
+<h3 id="between">PM, Ring, Cross, Mask</h3>
+<p>Bajo el motor, cuatro marcos. La luz de cada marco indica si actúa; plegado, solo muestra el ajuste que lo enciende.</p>
+<table>
+  <tr><th>Marco</th><th>Efecto</th></tr>
+  <tr><td>PM</td><td>Modulación de fase por un seno o por otro oscilador; funciona en todos los motores.</td></tr>
+  <tr><td>RING</td><td>Modulación en anillo por otro oscilador, o por sí mismo (<em>Self</em>, con una relación).</td></tr>
+  <tr><td>CROSS</td><td>Mezcla el espectro del oscilador con el de una tabla (su propia posición, u otra tabla): las amplitudes se encuentran, la energía se mantiene.</td></tr>
+  <tr><td>MASK</td><td>Conserva o quita armónicos: Band, Odd, Even, Peaks, Residual. Sus bordes se arrastran en el gráfico, arriba.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="sculpt">7. El escultor</h2>
+<figure><img src="img/bump-window.webp" alt="El escultor y la ventana de una campana"><figcaption>Campana 1 abierta: su ventana se sitúa debajo, nunca encima de la campana.</figcaption></figure>
+<p>El corazón de Inner: moldeas el espectro con el ratón. Seis <strong>campanas</strong> (curvas de Gauss, en octavas) y 32 <strong>barras</strong>
+(tercios de octava, &plusmn;24 dB) forman una curva de ganancia en hercios -- como formantes. Actúa en todos los motores. Los botones <span class="ui">SCULPT</span>,
+<span class="ui">BUMPS</span>, <span class="ui">BARS</span> del gráfico eligen lo que editas.</p>
+<table>
+  <tr><th>Control</th><th>Efecto</th></tr>
+  <tr><td>Una campana en el gráfico</td><td>Arrastrar: frecuencia y nivel. Clic: su ventana (debajo), con Width, Edge (flancos más empinados), Hole (un hueco en lugar de una campana), su propia envolvente, Chaos y Swarm (copias), solo, encendido / apagado.</td></tr>
+  <tr><td>Las seis tarjetas</td><td>Cada tarjeta es una campana; su luz indica que está encendida. Clic: abrir su ventana.</td></tr>
+  <tr><td>Focus, Tilt, Life, Offset</td><td>Estrechar o ensanchar todas las campanas; inclinar las barras; el desorden de todas las campanas (Life); mover todas las campanas juntas (&plusmn;4 octavas).</td></tr>
+  <tr><td>Amount</td><td>Cuánto de la curva esculpida oyes.</td></tr>
+  <tr><td>KEEP LVL</td><td>Mantiene el nivel del oscilador esculpas lo que esculpas (hasta +18 dB).</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="amp">8. Amp, Pitch y Global</h2>
+<figure><img src="img/amp.webp" alt="AMP y PITCH"></figure>
+<p>Al final de la cinta: <strong>GLOBAL</strong> (clic en su nombre para desplegarlo), la afinación maestra y cuatro cajitas: AMP, VOICES, SUB, VOICE (Poly / Mono).</p>
+<ul>
+  <li><strong>AMP</strong>: la envolvente de amplitud, dibujada: arrastra sus puntos; A, D, S, R y C (su curva) están debajo. <span class="ui">SYNC</span> fija sus tiempos como valores de nota del tempo.</li>
+  <li><strong>PITCH</strong>: una envolvente de afinación con tres ajustes: Amount, Time, Curve.</li>
+</ul>
+<figure><img src="img/global.webp" alt="GLOBAL: Sub, Voice, Out"></figure>
+<ul>
+  <li><strong>SUB</strong>: un suboscilador (mono), su onda, octava, nivel y ruta; <em>Low Note</em> hace que solo lo toque la nota más grave mantenida.</li>
+  <li><strong>VOICE</strong>: Poly o Mono, el número de voces, Glide, Velocity, Master Pitch y el rango del bend.</li>
+  <li><strong>OUT</strong>: Mono Below (los graves en mono), Width y Output.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="filters">9. Filtros y enrutamiento</h2>
+<figure><img src="img/filters.webp" alt="FILTERS"></figure>
+<p>Cuatro <strong>slots</strong> de filtro. Cada uno es un filtro (paso bajo, paso banda, paso alto, notch), un filtro peine o un desplazador de frecuencia, con su propia
+envolvente (Env &gt; Cutoff) y su Mix. Su curva aparece en el gráfico, con un tirador: de lado = frecuencia, altura = resonancia. Un slot apagado
+deja pasar el sonido. <em>Filters Open</em> abre todos los filtros a la vez.</p>
+<figure><img src="img/routing.webp" alt="Routing"></figure>
+<p><span class="ui">Routing</span> (barra superior) muestra la matriz: cada oscilador y el sub van a un slot, a Out o a Dry; cada slot va a un
+slot superior o a Out. Nunca un bucle. El sonido Init: oscilador 1 &rarr; Filter 1 (paso bajo) &rarr; Out.</p>
+
+<!-- ============================================================ -->
+<h2 id="fx">10. La barra de efectos (FX)</h2>
+<figure><img src="img/fx-delay.webp" alt="La pestaña FX, Delay"></figure>
+<p>La pestaña <span class="ui">FX</span> lista los efectos en el orden del sonido. Haz clic en un botón para mostrar su página; su icono lo enciende o lo apaga.
+<strong>Arrastra un botón a lo largo de la barra para cambiar el orden</strong>; Warmth y Disperser llevan un candado: actúan dentro de cada voz, antes que los
+demás. El gráfico muestra el efecto: su curva, o el espectro antes (gris) y después (color).</p>
+<table>
+  <tr><th>Efecto</th><th>Qué hace</th></tr>
+  <tr><td>WARMTH</td><td>Saturación en cada voz, en hasta tres bandas, cada una con su circuito (de Boost y Tape a Fuzz y Fold), Drive y Chaos.</td></tr>
+  <tr><td>DISP (Disperser)</td><td>Una cadena de filtros paso todo en cada voz: el sonido se emborrona, como un láser o un muelle.</td></tr>
+  <tr><td>EQ 1, EQ 2</td><td>Ecualizadores de ocho bandas, dibujados en el gráfico; Cut y Res mueven toda la curva. El auricular de una banda permite oír solo esa banda.</td></tr>
+  <tr><td>FLT FX</td><td>Un filtro que se mueve a lo largo de la barra: hasta ocho puntos en serie, Drive, Spread (izquierda / derecha), Mix, su propia envolvente (con las notas o al tempo); modos Points, Comb o Shifter.</td></tr>
+  <tr><td>MOTION</td><td>Chorus, Flanger y Phaser, en tres capas: cada capa tiene su tipo.</td></tr>
+  <tr><td>SC (Sidechain)</td><td>El nivel baja siguiendo una curva que dibujas: al tempo, en cada nota o desde la entrada sidechain.</td></tr>
+  <tr><td>DYN (Dynamics)</td><td>Compresor de tres bandas, hacia abajo y hacia arriba (como OTT), con sus familias ALL, SPEED, FORCE; y LIMIT, el limitador al final de todo.</td></tr>
+  <tr><td>DELAY</td><td>Tres delays en serie, cada uno con su modo: Classic, Collide, Attune (resonadores afinados a las notas); ping-pong, difusión, pitch y desplazamiento de frecuencia en el bucle.</td></tr>
+  <tr><td>CLOUD</td><td>Una reverb espectral: una nube de granos de espectro.</td></tr>
+  <tr><td>ROOM</td><td>Una reverb suave, de una sala pequeña a un gran salón; Freeze mantiene la cola.</td></tr>
+  <tr><td>BLUR</td><td>Un emborronado espectral detrás del sonido directo: Smear, Cloud, Tilt, Feedback, Bloom, Duck.</td></tr>
+  <tr><td>DIST</td><td>La saturación de Warmth, sobre la mezcla de todas las voces: las notas se rozan entre sí.</td></tr>
+  <tr><td>LOFI</td><td>Degradación espectral: bins quitados, aplastados, retenidos, revueltos.</td></tr>
+  <tr><td>CHOP</td><td>Una puerta al tempo: Pattern, Tear (bandas), Bounce, Stutter.</td></tr>
+  <tr><td>BINS</td><td>Un secuenciador por pasos sobre 16 bandas de frecuencia: dibuja la rejilla en el gráfico.</td></tr>
+</table>
+<figure><img src="img/fx-dynamics.webp" alt="DYN"></figure>
+
+<!-- ============================================================ -->
+<h2 id="mods">11. Mods y macros</h2>
+<figure><img src="img/mods.webp" alt="MODS"></figure>
+<p>Doce <strong>Mods</strong>, cada uno de un tipo: <em>Curve</em> (una forma que dibujas, en bucle), <em>Random</em>, <em>Chaos</em>, <em>Step</em> o
+<em>Env</em> (una envolvente). Su <em>Trigger</em>: Note, Seq (cada paso del secuenciador que suena) u otro Mod.</p>
+<ul>
+  <li><strong>Para enlazar</strong>: arrastra el número de un Mod (la tira sobre el gráfico) sobre un potenciómetro, una caja o una campana del gráfico. La página MODS muestra
+  sus enlaces; un clic derecho en un control ajusta la cantidad o quita el enlace.</li>
+  <li>Clic en un número: la página MODS se abre en ese Mod.</li>
+  <li><strong>Macros</strong> (banda inferior, el segundo icono): ocho potenciómetros; enlázalos como un Mod. Los tres puntos de una macro (o un clic derecho): Bipolar,
+  Rename..., quitar sus enlaces. Un Mod puede mover una macro.</li>
+</ul>
+<figure><img src="img/band-macros.webp" alt="Las macros"></figure>
+
+<!-- ============================================================ -->
+<h2 id="seq">12. El secuenciador</h2>
+<figure><img src="img/sequencer.webp" alt="SEQ"></figure>
+<p>32 pasos y ocho <strong>sonidos</strong>, las letras de la A a la H. Un paso toca una letra; cada letra es un sonido completo, así que la secuencia cambia
+de timbre de un paso a otro. Filas: On, Sound, Note, Velocity, Probability, Ratchet, Gate, Morph.</p>
+<ul>
+  <li>Una letra <strong>roja</strong> sigue tus gestos: lo que cambias en los potenciómetros se le añade. Una letra bajo un <strong>candado</strong>
+  se queda como está. Haz clic en su punto para cambiar.</li>
+  <li><span class="ui">Gen</span> genera nuevas letras rojas, <span class="ui">Mut</span> las varía; el nivel de cada letra se ajusta automáticamente.</li>
+  <li>La escala (27 escalas) mantiene las notas afinadas; <em>One voice</em> toca cada paso con los potenciómetros, y Morph se convierte en Glide.</li>
+  <li><strong>Marks</strong>: hasta ocho instantáneas de toda la secuencia, para volver a ellas.</li>
+  <li>La secuencia puede convertirse en una <strong>tabla</strong>: el botón junto a los estilos la escribe en una tabla User de un oscilador.</li>
+</ul>
+<p>La banda inferior (tercer icono) muestra los pasos y las tarjetitas bajo cada página; su tirador despliega el secuenciador.</p>
+<figure><img src="img/band-steps.webp" alt="Los pasos en la banda inferior"></figure>
+
+<!-- ============================================================ -->
+<h2 id="presets">13. Presets y bancos</h2>
+<figure><img src="img/presets.webp" alt="PRESETS"></figure>
+<p>La pestaña <span class="ui">PRESETS</span>: las carpetas, las categorías, tipos y colores para filtrar, el campo de búsqueda, la lista y, a la derecha,
+el preset seleccionado (autor, categoría, nota) con Load, Save, Save As, Rename, Delete y Rescan. Un <strong>*</strong> delante del nombre en la barra
+superior indica que el sonido ha cambiado desde que se cargó. <em>Init</em> es el sonido de partida.</p>
+<p>Los bancos más pequeños tienen el mismo menú de tres columnas: curvas de EQ, filtros, curvas de sidechain, curvas de Mod, patrones de secuencia, sonidos, patrones de Pulse,
+tablas. <span class="ui">Menu</span> &gt; Bank Folder elige dónde se guardan (<code>Documents\Inner</code> por defecto).</p>
+
+<!-- ============================================================ -->
+<h2 id="dice">14. Dados y Mutate</h2>
+<ul>
+  <li>El <strong>dado global</strong> (barra superior) muta todo el sonido en torno a sí mismo, al mismo nivel: afinación, salida, rutas, envolventes,
+  EQ y modos de delay se mantienen; los filtros se mueven solo un poco. Sus puntos indican la fuerza: 1 Subtle, 2 Medium, 3 Wild, 4 Extreme -- sus tres puntos,
+  o un clic derecho, para elegirla.</li>
+  <li>Cada <strong>módulo</strong> tiene su propio dado (en su esquina), que solo lo muta a él.</li>
+  <li><strong>Undo</strong> (Ctrl+Z) vuelve a antes de la tirada; Redo (Ctrl+Mayús+Z).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="out">15. Salida, HQ, FX Off</h2>
+<figure><img src="img/output.webp" alt="La columna de salida" style="max-width:120px"></figure>
+<ul>
+  <li>El <strong>medidor</strong>: Peak (el pico real, retenido; clic para reiniciar), RMS o LUFS -- la caja de debajo elige. Debajo, la carga de CPU y
+  <span class="ui">OUT</span>, el nivel de salida. Un limitador de seguridad siempre redondea lo que pasaría de 0 dBFS.</li>
+  <li><span class="ui">HQ</span>: menos aliasing (distorsiones, PM, el limitador de seguridad): <em>Off</em>, <em>Render</em> (solo cuando el host renderiza
+  offline) o <em>Always</em>. Cuesta algo de CPU.</li>
+  <li><span class="ui">FX OFF</span>: todos los efectos apagados a la vez, para comparar.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ref">16. Referencia rápida</h2>
+<table>
+  <tr><th>Gesto</th><th>Dónde</th><th>Efecto</th></tr>
+  <tr><td>Arrastrar</td><td>Potenciómetros, faders, cajas, listas</td><td>Cambiar el valor</td></tr>
+  <tr><td><kbd>Mayús</kbd> + arrastrar</td><td>Todos los controles</td><td>Ajuste fino</td></tr>
+  <tr><td>Doble clic</td><td>Todos los controles</td><td>Valor por defecto</td></tr>
+  <tr><td>Triple clic</td><td>Todos los controles</td><td>Valor por defecto, luego escribir un valor</td></tr>
+  <tr><td>Clic en los tres puntos <span class="ui">⋮</span></td><td>Nombres, dados, gráficos, macros, Marks</td><td>El menú (el mismo que el clic derecho)</td></tr>
+  <tr><td>Arrastrar un número de Mod</td><td>Sobre un control o una campana</td><td>Enlazar el Mod</td></tr>
+  <tr><td>Arrastrar un arco</td><td>Un control modulado</td><td>La cantidad del enlace</td></tr>
+  <tr><td>Clic en una campana</td><td>El gráfico</td><td>Su ventana</td></tr>
+  <tr><td>Arrastrar un botón FX</td><td>La barra FX</td><td>Cambiar el orden</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Z</kbd></td><td>En cualquier sitio</td><td>Undo / Redo</td></tr>
+</table>
+
+<h3>Consejos</h3>
+<ul>
+  <li>Un oscilador, un slot o un efecto apagado no cuesta nada. Vigila el indicador de CPU.</li>
+  <li>Spectral con muchos parciales, Roughness y Cluster es el motor más costoso; baja <em>Res</em> o <em>Partials</em> si hace falta.</li>
+  <li>Ajusta tus niveles con el medidor en LUFS, y compara con <span class="ui">FX OFF</span>.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

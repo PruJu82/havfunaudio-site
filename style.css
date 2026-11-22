@@ -44,9 +44,21 @@ h3 { font-size: 1.1rem; font-weight: 600; color: var(--accent); }
   padding: 20px 0; flex-wrap: wrap;
 }
 .marque img { width: 152px; }
+/* La marque de la maison, en texte : « HavFun » en blanc, « Company » doux */
+.marque-texte { color: var(--doux); text-decoration: none; font-size: 1.15rem; letter-spacing: 0.02em; white-space: nowrap; }
+.marque-texte strong { color: #fff; font-weight: 700; }
+.marque-texte:hover strong { color: var(--accent); }
 nav { display: flex; gap: 20px; flex-wrap: wrap; }
 nav a { color: var(--doux); text-decoration: none; font-size: 0.95rem; }
 nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+/* Les pages de Comma : leur propre rangee sous l'en-tete */
+.sous-nav {
+  flex-basis: 100%; justify-content: center; gap: 6px; padding-top: 4px;
+}
+.sous-nav a {
+  padding: 4px 14px; border: 1px solid transparent; border-radius: 999px; font-size: 0.9rem;
+}
+.sous-nav a[aria-current="page"] { border-color: var(--bord); background: var(--surface); }
 .pied {
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   border-top: 1px solid var(--bord); margin-top: 80px; padding: 24px 0 40px;
@@ -87,8 +99,10 @@ figcaption { color: var(--doux); font-size: 0.9rem; margin-top: 10px; text-align
 
 /* Les diaporamas : en haut il defile seul, en bas on le mene a la main (fleches, miniatures) */
 .carrousel { width: 100%; min-width: 0; }
-.carrousel .cadre { position: relative; aspect-ratio: 940 / 668; }
-.carrousel .vue { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+/* Les vues empilees dans la meme case : le cadre prend la hauteur de la plus haute (une legende sur deux lignes, au
+   telephone, ne deborde plus sur les miniatures) */
+.carrousel .cadre { position: relative; display: grid; }
+.carrousel .vue { grid-area: 1 / 1; min-width: 0; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
 .carrousel .vue.active { opacity: 1; pointer-events: auto; }
 .carrousel .vue img { width: 100%; border-radius: var(--rayon); border: 1px solid var(--bord); }
 .carrousel.auto .vue img { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 229, 255, 0.08); }
@@ -145,6 +159,32 @@ figcaption { color: var(--doux); font-size: 0.9rem; margin-top: 10px; text-align
 .prix ul { list-style: none; padding: 0; margin: 0 0 28px; color: var(--doux); }
 .prix li { margin: 4px 0; }
 
+/* --- La maison : une carte par produit --- */
+.marque-produit { width: min(240px, 60%); margin: 0 auto 22px; }
+.sous-titre { display: block; font-size: 0.55em; font-weight: 600; color: var(--doux); margin-top: 0.35em; }
+.produits { display: grid; gap: 24px; padding-top: 16px; }
+.produit {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 28px;
+  background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 22px;
+  color: var(--texte); text-decoration: none; transition: border-color 0.2s, background 0.2s;
+}
+.produit:hover { border-color: var(--accent); background: rgba(0, 229, 255, 0.06); }
+.produit img { width: 100%; border-radius: 6px; border: 1px solid var(--bord); }
+.produit h2 { margin: 6px 0 8px; }
+.produit p { color: var(--doux); margin: 0 0 14px; }
+.produit .suite { color: var(--accent); font-weight: 600; }
+/* Le bandeau d'annonce de l'accueil (testeurs Mac) : un lien en pastille, au-dessus du slogan. */
+.annonce {
+  display: inline-block; margin: 0 0 28px; padding: 6px 16px; border-radius: 999px;
+  background: rgba(0, 229, 255, 0.12); border: 1px solid var(--accent); color: var(--accent);
+  font-size: 0.9rem; text-decoration: none;
+}
+.annonce:hover { background: rgba(0, 229, 255, 0.22); }
+.etat {
+  display: inline-block; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--accent);
+  color: var(--accent); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+}
+
 /* --- Pages de texte (FAQ, licence, mentions) --- */
 .texte { max-width: 760px; }
 .texte p { color: var(--doux); }
@@ -163,4 +203,5 @@ details p { margin: 10px 0 0; }
   body { font-size: 16px; }
   .haut { padding-top: 24px; }
   .entete { justify-content: center; }
+  .produit { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
 }
