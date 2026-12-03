@@ -89,10 +89,10 @@ window covers the interface until you activate. Reinstalling does not restart th
   <li>Buy Comma: <span class="ui">Menu</span> &rarr; <span class="ui">License...</span> &rarr; <span class="ui">Buy Comma</span> opens the store.</li>
   <li>You receive a license key by email. Paste it into the license window and press <span class="ui">Activate</span>.
       An internet connection is needed once.</li>
-  <li>A key works on <strong>3 computers</strong>. <span class="ui">Deactivate</span> frees this computer, to use the key on another one.</li>
+  <li>A key works on <strong>3 computers</strong>. <span class="ui">Deactivate</span> removes the license from this computer. To move the key to a new computer, write to <a href="mailto:contact@havfunaudio.com">contact@havfunaudio.com</a> with your key: we free an activation.</li>
 </ol>
 <p>After activation Comma works offline. It checks the key with the store now and then; being offline changes nothing. Only the key
-and an anonymous fingerprint of the computer are sent, nothing else. The license window shows the state: days left in the trial, or
+is sent, nothing else. The license window shows the state: days left in the trial, or
 "Activated on this computer" with the key partly masked.</p>
 <p><strong>Credits.</strong> Comma is built with JUCE. The interface font is Inter by Rasmus Andersson, SIL Open Font License 1.1; the licence texts are installed beside Comma (<span class="ui">Inter-OFL.txt</span>, <span class="ui">THIRD-PARTY-NOTICES.txt</span>).</p>
 
@@ -125,7 +125,7 @@ and an anonymous fingerprint of the computer are sent, nothing else. The license
   <li><span class="ui">?</span>: turns the hints on or off.</li>
   <li>The <strong>preset list</strong>, its arrows and its two dice.</li>
   <li>The <strong>ratio presets</strong>: chords for the eight voices, with their own dice. Beside them, <strong>Mutate</strong> and its strength (see The dice).</li>
-  <li><span class="ui">Menu</span>: colour theme, window size, license; in the standalone application, its tempo.</li>
+  <li><span class="ui">Menu</span>: colour theme, window size, the guided tour (<em>Take the Tour...</em>), this manual (<em>User Manual...</em>), license; in the standalone application, its tempo.</li>
   <li>The <strong>voice heads</strong>: ratio, detune, pan, engine, mute, solo, dice and a live spectrum for each voice. The column scrolls to V8.</li>
   <li>The <strong>voice body</strong>: the page chosen in 2, for each voice.</li>
   <li>The <strong>Global / Sub</strong> frame: pitch, velocity, gain into the effects, voice faders, master envelope, glide; or the Sub oscillator.</li>
@@ -154,7 +154,7 @@ In a host, the host's tempo leads.</p>
   <tr><td>Three dots <span class="ui">⋮</span></td><td>Upright, next to a name (voice number, macro, XY label, Mod button, folder, tag) or in the top-right corner of a graph (envelopes, EQ, filters, Spectron): a click opens the menu of what is there, the same as the right-click. What works can be seen: the right-click stays a shortcut, never the only way.</td></tr>
   <tr><td>Right-click</td><td>The control's menu: <em>Set value...</em>, and for each modulation link reaching it: Amount +10 %, Amount -10 %, Invert sign, Set amount..., Remove link.</td></tr>
   <tr><td>Hover</td><td>A bubble shows the value. With <span class="ui">?</span> on, a hint explains the control.</td></tr>
-  <tr><td>SYNC (envelope graphs)</td><td>Top left of every envelope graph except pitch: Attack, Decay and Release become note values of the tempo (from 0 to 4 bars, triplets and dotted). Each time takes the nearest value, read at 120 BPM (0.5 s = a quarter note), so dragging a point slides from one value to the next; the figures then read note values. A mod source on Attack or Decay still moves them, value by value. Off: back to the times in seconds, unchanged.</td></tr>
+  <tr><td>SYNC (envelope graphs)</td><td>Top left of every envelope graph except pitch and Follow: Attack, Decay and Release become note values of the tempo (from 0 to 4 bars, triplets and dotted). Each time takes the nearest value, read at 120 BPM (0.5 s = a quarter note), so dragging a point slides from one value to the next; the figures then read note values. A mod source on Attack or Decay still moves them, value by value. Off: back to the times in seconds, unchanged.</td></tr>
 </table>
 <p>Two kinds of bubbles: the <strong>hint</strong> (what a control is for) shows only when <span class="ui">?</span> is lit; the
 <strong>information</strong> (a value, or what a mod source is moving right now) always shows on hover.</p>
@@ -168,7 +168,6 @@ says the current state, by its colour or by its text. The value behind a label t
   <tr><th>Label</th><th>A click...</th></tr>
   <tr><td>Voice number (1...8), in the voice head and above the voice faders</td><td>Mutes the voice. The number greys, and the voice's engine, spectrum and page go pale; you can still adjust them.</td></tr>
   <tr><td><span class="ui">Sub</span> (above its fader)</td><td>Switches the Sub on or off (greyed when off).</td></tr>
-  <tr><td>Frame titles <span class="ui">ATTACK</span>, <span class="ui">WARP 1</span>, <span class="ui">WARP 2</span></td><td>Switch that block off or on (pale title when off). Warp keeps its mode.</td></tr>
   <tr><td><span class="ui">Ratio</span> / <span class="ui">Hz</span> (voice head)</td><td>The voice follows the keyboard at a ratio, or plays a fixed frequency.</td></tr>
   <tr><td><span class="ui">Semi</span> (Wave A and B, Logic A and B), <span class="ui">Pitch</span> (Impact, Noise band), <span class="ui">Cut</span> (Attack filter), <span class="ui">Ratio</span> (Mangle Mod and Rate)</td><td>Switches to Hz mode: the label becomes <span class="ui">Hz</span> and the box gives a frequency. Click <span class="ui">Hz</span> to come back.</td></tr>
   <tr><td><span class="ui">Rate</span> (Chorus, Flange, Phaser, Cloud, Spatial, Drift and Bloom in Motion, Disperse in Mangle, the Mods)</td><td>Three units for one speed: <em>Hz</em>; <em>Sync</em>, a note value of the host tempo, which takes the place of the value; <em>ms</em>, the length of one cycle (type "500" or "2.5 s"). A click goes to the next unit; the three dots, just after the word, open the list <em>Hz / Sync / ms</em>. Each unit keeps its value.</td></tr>
@@ -195,7 +194,7 @@ copy menus.</p>
   <tr><td>Voice number</td><td>Click to mute the voice (it greys, and its engine, spectrum and page go pale). Its three dots (to its right), or a right-click: <em>Copy</em> this voice's sound, <em>Paste</em> it on another voice, <em>Copy to the other voices</em>, <em>Undo paste</em>. The ratio, detune, level, pan, mute and solo are not copied. An Impact Exciter that would point at the voice it lands on returns to Hit.</td></tr>
   <tr><td>Headphones</td><td>Solo this voice. A soloed voice plays even if it is muted.</td></tr>
   <tr><td>Engine box</td><td>The engine of the voice: Add, Impact, Chaos, Logic, Shard, Wave, Sample, Noise or Empty. Click: the list of engines (a second click closes it); drag: step through them.</td></tr>
-  <tr><td>Die</td><td>The gold die rolls a playable texture for the voice (dissonance circuit, Pluck, PM, Spectron with its curve, and its two Warps). Its three dots, beside it: roll the <em>engine only</em> (never Empty), roll <em>everything</em> over its whole range, or go back (the texture, or the engine it had). Right-click the die: back to what it was.</td></tr>
+  <tr><td>Die</td><td>The gold die rolls a playable texture for the voice (dissonance circuit, Pluck, PM, Spectron with its curve, its two Warps and Mangle). Its three dots, beside it: roll the <em>engine only</em> (never Empty), roll <em>everything</em> over its whole range, or go back (the texture, or the engine it had). Right-click the die: back to what it was.</td></tr>
   <tr><td>Ratio</td><td>Pitch of the voice as a multiple of the note: 1 = the note, 2 = an octave up, 1.5 = a fifth (0.1 to 8). Drag a digit up or down to change it (<kbd>Shift</kbd>: fine steps), click to type a value. Drop a mod source here to modulate the pitch of this voice only, in semitones. Click the <span class="ui">Ratio</span> label, or right-click the box, for a <strong>fixed frequency</strong> (10 to 999.9 Hz): the voice ignores the keyboard, for a drone, a kick or a tom. Pitch, detune and the pitch envelope still move it. The three dots, just after the word, open the same choice.</td></tr>
   <tr><td>ct (V Detune)</td><td>Detunes the voice from its ratio, whatever its engine (up to 2 semitones either way). A few cents against the other voices: they beat and the chord breathes. Click the unit (<span class="ui">ct</span>, in the accent colour), or right-click: detune in <strong>Hz</strong> instead (up to 20 Hz either way), the same beat on every note, where cents beat faster up the keyboard.</td></tr>
   <tr><td>Pan</td><td>Pan of the voice. Double-click: centre. The <span class="ui">Stereo</span> setting of Spatial widens or narrows all the voices at once.</td></tr>
@@ -220,7 +219,7 @@ changes the notes of the chord, never the sound. The list also contains built-in
 <!-- ============================================================ -->
 <h2 id="engines">7. The engines</h2>
 <p>The <span class="ui">Engine</span> page shows each voice's engine box. Every engine has a <span class="ui">Vol</span> (its level in the
-voice) and a <span class="ui">KeyT</span> (key tracking: at 100 the engine follows the note; at 0 it stays near C4 whatever you play, a fixed
+voice) and a <span class="ui">KeyT</span> (key tracking: at 100 the engine follows the note; at 0 it stays near C3 whatever you play, a fixed
 pitch or texture; in between it follows less). Several pitch controls have a <strong>Hz mode</strong>: click the label
 (<span class="ui">Semi</span>, <span class="ui">Pitch</span> or <span class="ui">Cut</span>) to set a fixed frequency instead, click it again to go back.
 In Hz mode the mouse wheel gives fine steps.</p>
@@ -354,7 +353,7 @@ up to 256 frames), in sub-folders if you like, then click a table graph &rarr; <
   <tr><td>Spray</td><td>Grain: random offset of each grain (0 = clean, 100 % = anywhere in the file).</td></tr>
   <tr><td>Grain, Density</td><td>Grain: length of each grain (ms) and grains per second.</td></tr>
   <tr><td>Length, Fade</td><td>One-shot (in place of Scan and Spray): how much plays, and the fade at its end.</td></tr>
-  <tr><td>Pitch, KeyT</td><td>On C4 the file plays at its own pitch. KeyT 0: it keeps the pitch of the file.</td></tr>
+  <tr><td>Pitch, KeyT</td><td>On C3 the file plays at its own pitch. KeyT 0: it keeps the pitch of the file.</td></tr>
   <tr><td>Detune</td><td>Random detune of each grain (a chorus, then a swarm). One-shot: left and right drift apart.</td></tr>
   <tr><td>Reverse</td><td>Share of grains played backwards. One-shot: above 50 % the segment plays backwards.</td></tr>
   <tr><td>Width</td><td>Spreads the grains (or the two one-shot readings) across the stereo field.</td></tr>
@@ -396,10 +395,10 @@ PM exists for Add, Wave, Logic and Shard; a page that does not apply to an engin
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>File list</td><td>The one-shot files. <em>Off</em>: the layer is silent. Gold die: another file; pink: Start, Length, Fade and Pitch.</td></tr>
-  <tr><td>Graph</td><td>The file, and in cyan what plays at C4. Drag sideways: Start.</td></tr>
+  <tr><td>Graph</td><td>The file, and in cyan what plays at C3. Drag sideways: Start.</td></tr>
   <tr><td>Start, Length, Fade</td><td>Where the playback starts, how much plays, the fade at its end.</td></tr>
   <tr><td>Route</td><td><em>Post</em>: added after the voice envelope, without its effects -- the click stays whole even on a slow attack. <em>Pre</em>: mixed with the engine before its effects and Warps -- it takes the colour and the envelope of the voice. The Punch page shapes the Post layer too.</td></tr>
-  <tr><td>Pitch, KeyT</td><td>On C4 the file plays at its own pitch; KeyT 0 keeps it there.</td></tr>
+  <tr><td>Pitch, KeyT</td><td>On C3 the file plays at its own pitch; KeyT 0 keeps it there.</td></tr>
   <tr><td>Gain, Vol</td><td>Gain to match the file by ear (0 dB = the file as recorded), then the level of the layer.</td></tr>
   <tr><td>Filter, Cut, Res</td><td>Off, LP, BP or HP on the layer; cutoff in semitones from the voice (Hz mode on the label). A narrow BP turns a click into a ping.</td></tr>
 </table>
@@ -437,7 +436,7 @@ PM exists for Add, Wave, Logic and Shard; a page that does not apply to an engin
 <figure><img src="img/page-warp.webp" alt="Warp page"></figure>
 <p>Two warp slots per voice, after its engine; Warp 2 follows Warp 1. The tabs <span class="ui">Warp 1</span> and
 <span class="ui">Warp 2</span> on the left show one slot at a time (each voice remembers its own); the dot of a tab lights when its slot is
-not Off. Click the title WARP 1 / WARP 2 to switch a slot on or off (its settings are kept).</p>
+not Off. Set its Mode to Off to switch a slot off.</p>
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>Graph</td><td>The curve of the warp: input sideways, output up and down.</td></tr>
@@ -449,7 +448,7 @@ not Off. Click the title WARP 1 / WARP 2 to switch a slot on or off (its setting
   <tr><td>Depth</td><td>0: no band, the whole sound is warped. Up to 96 dB: only the band is warped.</td></tr>
   <tr><td>Out</td><td>Outside the band: <em>Keep</em> the voice as it was, or <em>Cut</em> it (with Amount 100 %, only the warped band is heard).</td></tr>
   <tr><td>Dice</td><td>Each slot has its own pair. Gold: a playable warp (a real mode, tamed Amount and Shape, a band on a harmonic, Keep). Pink: every mode, source and band setting, Off and Cut included. The arrow, or a right-click: back to that slot before the roll. The gold die of the voice head rolls both slots.</td></tr>
-  <tr><td>Init</td><td>Puts every Warp setting of this voice back to its default: both slots, whichever is showing. Their on / off stay.</td></tr>
+  <tr><td>Init</td><td>Puts every Warp setting of this voice back to its default: both slots, whichever is showing.</td></tr>
 </table>
 
 <h3 id="pg-mangle">Mangle</h3>
@@ -563,7 +562,7 @@ Drive; Disperse Freq, Sweep, Rate and Mix; Stutter Chance and Speed; Rate Ratio,
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>Envelope graph</td><td>Drag the points: Attack and Release sideways (time), the end of Decay sideways and up/down (Sustain), the plateau up/down. Wheel, right-click or the three dots (top right): the curve of the segments, copy / paste the envelope. <kbd>Shift</kbd>: fine steps. The figures read A / D / S / R / curve. Drop a mod source on Attack or Decay to modulate it. The Attack point also moves up and down: the <em>Peak</em> the attack reaches (1 = full). Below the Sustain, the envelope rises again to it after the attack. It shapes the envelope only; the Punch page tames the hit inside the sound itself.</td></tr>
-  <tr><td>Link</td><td>The linked envelopes move together: change one, the others follow. Linking a voice gives it the envelope of those already linked.</td></tr>
+  <tr><td>Link</td><td>The linked envelopes move together: change one, the others follow. Linking a voice gives it the envelope of those already linked. Only the shape is shared: each voice keeps its own SYNC.</td></tr>
   <tr><td>Free / Retrig</td><td>When the start phases of the partials are set: only once the sound has died (Free) or at every note (Retrig) -- also on overlapping notes, without a click.</td></tr>
   <tr><td>Ph Align</td><td>0 = the phases as they were, 1 = exactly the Ph Curve target.</td></tr>
   <tr><td>Ph Curve</td><td>Shape of the start phases: 0 = all aligned (a sharp click), &plusmn;1 = spread over the period.</td></tr>
@@ -602,6 +601,7 @@ Drive; Disperse Freq, Sweep, Rate and Mix; Stutter Chance and Speed; Rate Ratio,
   <tr><td>Legato</td><td>On: a note played while another is held only changes the pitch; the envelopes do not restart.</td></tr>
   <tr><td>Always / Legato only</td><td>When the glide slides: every note, or only a note played while another is held.</td></tr>
   <tr><td>Glide</td><td>Each new note slides from the previous pitch in this time (up to 2 s). Off: it jumps.</td></tr>
+  <tr><td>Key, From</td><td>Lowers the level as you play higher, up to 12 dB per octave above the note of From. It acts before the effects: high notes also saturate less. Key Off: nothing changes.</td></tr>
 </table>
 
 <h3>Sub</h3>
@@ -612,7 +612,7 @@ Drive; Disperse Freq, Sweep, Rate and Mix; Stutter Chance and Speed; Rate Ratio,
   <tr><td>On</td><td>Switches the Sub on or off (clicking its fader's name does the same).</td></tr>
   <tr><td>Wave (graph)</td><td>Sine, Triangle, Pulse or Sawtooth. Drag the graph sideways to change it.</td></tr>
   <tr><td>Oct, Semi, Fine</td><td>Octave under the note (0 to -3), transposition (&plusmn;48 semitones on top of Oct), fine tuning in cents.</td></tr>
-  <tr><td>KeyT</td><td>100: follows the note. 0: stays near C4.</td></tr>
+  <tr><td>KeyT</td><td>100: follows the note. 0: stays near C3.</td></tr>
   <tr><td>Vol</td><td>Level of the Sub.</td></tr>
   <tr><td>Warmth</td><td>Switches the Sub's circuit on: a drive, then a 24 dB/oct low-pass. Neutral until you turn a setting.</td></tr>
   <tr><td>Drive, LP, Res</td><td>Saturation (no effect on Pulse), low-pass 30 Hz to 20 kHz, resonance.</td></tr>
@@ -622,8 +622,8 @@ Drive; Disperse Freq, Sweep, Rate and Mix; Stutter Chance and Speed; Rate Ratio,
 <!-- ============================================================ -->
 <h2 id="eqf">10. EQ's/Filters</h2>
 <figure><img src="img/eq-filters.webp" alt="EQ's/Filters tab"></figure>
-<p>Four EQs (A-D), four filters (F1-F4), Modal and Warmth. The rail on the left shows a page; the switch on each rail button turns
-that stage on or off (switching on also opens its page). Off: nothing is computed.</p>
+<p>Four EQs (A-D), four filters (F1-F4), Modal and Warmth. Three panels show together, in an area that scrolls: one EQ, one filter (or Modal), and Warmth. The rail on the left chooses which EQ and which filter; the switch on each rail button turns
+that stage on or off (switching on also shows it). Off: nothing is computed.</p>
 <p><strong>Drag a rail button up or down to change the order</strong> (the six-dot grip at the end of the button is a reminder): the sound goes through these ten modules in the order of the list,
 wherever they are routed (one order for the voices, the groups, Voices and All). The default order is EQ A-D, F1-F4, Warmth, Modal. The order
 is saved with the preset.</p>
@@ -697,6 +697,8 @@ and <span class="ui">Init</span> (every setting back to default; its on/off and 
 or off (switching on also opens the page). <strong>Drag a button up or down to change the order</strong> (the six-dot grip at the end of the buttons that move is a reminder): the sound goes through the
 effects in the order of the list. Two special places: at the top of the list, Dist comes before the Warmth; at the bottom,
 Sidechain comes after Spatial, just before Dynamics.</p>
+<p><strong>FX Route</strong> (top of the tab): what enters the effects. All: everything. Voices: all but the Sub. A voice or a group: only that. The rest skips the Crush, the EQ's/Filters routed to All or Voices and the FX, and joins before Dynamics.</p>
+<p><strong>The dice of the FX tab.</strong> Gold: two or three time and space effects (Reverb, Delay, Chorus, Flange, Phaser, Prism, Cloud, Lush, Taps, Disperse), the others off. Pink: every effect, Dist and Crush included, each on one time in two, over its whole range. Right-click a die: back.</p>
 <p><span class="ui">FX On / FX Off</span> mutes all the effects together, to compare with and without (Spatial, Dynamics and the Limiter
 keep working). It is not saved with the preset.</p>
 <p>Under the pages, the <strong>output monitor</strong>: the spectrum of what comes out of Comma (with the Limiter's ceiling, which you can
@@ -720,7 +722,7 @@ The frame has the same place and size for all eight: from one effect to the next
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>Bitcrush</td><td>On / off.</td></tr>
   <tr><td>Bits</td><td>Bit depth, 16 down to 1.</td></tr>
-  <tr><td>Down Sample</td><td>Holds each sample for this many samples (1 to 50, fractions allowed): aliasing, a lo-fi ring.</td></tr>
+  <tr><td>Down</td><td>Holds each sample for this many samples (1 to 50, fractions allowed): aliasing, a lo-fi ring.</td></tr>
   <tr><td>Mix</td><td>Dry to fully crushed.</td></tr>
   <tr><td>Band, Res</td><td>High-pass and low-pass on the crushed sound, before Mix: close them together for a band-pass. Off at the ends. Res: the resonance of both edges, gentle to very narrow.</td></tr>
   <tr><td>Bit table</td><td>The 16 bits, strongest on the left: click a cell to force that bit to zero (drag to paint).</td></tr>
@@ -745,7 +747,7 @@ The frame has the same place and size for all eight: from one effect to the next
 
 <h3>Filter FX</h3>
 <figure><img src="img/fx-filterfx.webp" alt="Filter FX"></figure>
-<p>The same filter as F1-F4, placed in the rail. Its envelope is F1's, with its own <span class="ui">Amount</span>.</p>
+<p>The same filter as F1-F4, placed in the rail. It has its own envelope, with its <span class="ui">Amount</span>.</p>
 
 <h3>Disperse</h3>
 <p>A long chain of all-pass filters tuned to one frequency: every transient is stretched into a "piou".</p>
@@ -897,7 +899,7 @@ before the effects.</p>
   <tr><td>Low Byp</td><td>Below this frequency the voices come back to the centre.</td></tr>
   <tr><td>Width</td><td>Each side drifts towards its own scrambled copy: very wide at 100 %; the mono sum gets thinner.</td></tr>
   <tr><td>M/S</td><td>A scrambled copy of the centre added left and taken away right: the mono sum keeps the original.</td></tr>
-  <tr><td colspan="2"><strong>Width &amp; M/S motion</strong>: the three settings under this title move the scrambling of Width and M/S, and nothing else.</td></tr>
+  <tr><td colspan="2"><strong>MOTION</strong>: the three settings in this frame move the scrambling of Width and M/S, and nothing else.</td></tr>
   <tr><td>Drift</td><td>The image of Width and M/S slowly drifts, band by band: the sound sweeps gently between left and right (good on percussion and short sounds). Attacks stay clean. 0 = still.</td></tr>
   <tr><td>Rate</td><td>How fast Drift moves, 0.05 to 2 Hz. Fast with a big Drift starts to sound like a chorus. The word Rate also switches to Sync or ms.</td></tr>
   <tr><td>Shape</td><td>Sine: smooth, regular waves. Random: each wave glides to a new value drawn at random.</td></tr>
@@ -946,7 +948,7 @@ being done (amber down, green up, one to three). Under the graph, each band has 
 <h3>The fastest way: drag and drop</h3>
 <p>Drag any <strong>Mod button</strong> (the rail on the left of the Modulation tab, or the Mod shortcuts at the bottom right of the other
 tabs), a <strong>macro label</strong> (M1-M8) or an <strong>XY label</strong> onto a control. While you drag, hovering a tab or a page
-button opens it; the control under the cursor lights up. On release a link is made at 100 %. A control that cannot be modulated (the keyboard wheels, the Dynamics thresholds...) says so on release, and no link is made.</p>
+button opens it; the control under the cursor lights up. On release a link is made at 100 %. A control that cannot be modulated (the keyboard wheels, the Dynamics thresholds...) says so on release, and no link is made. A macro cannot modulate another macro.</p>
 <p>A modulated control shows a white arc (the reach of its links) and a coloured dot per source. To change the amount, <strong>drag the white arc</strong> of a knob, or the thin white band of a box (along its top edge; on an upright box, its left edge)
 (up or right: more; <kbd>Shift</kbd>: fine steps; several links: the strongest), or right-click the
 control: Amount &plusmn;10 %, Invert sign, Set amount..., Remove link. Hover a Mod button, macro or XY label to see everything it moves.</p>
@@ -1003,7 +1005,7 @@ control. A shortcut that is in use lights up; hover it to read its links.</p>
 shown). The <strong>pitch wheel</strong> springs back to the centre; the <strong>mod wheel</strong> stays where you leave it (it follows
 CC1 of your MIDI keyboard; route it with the source <em>Mod Wheel</em>). The two small boxes set the bend range up and down (in
 semitones).</p>
-<p>The keyboard opens on C1 and slides from C0 to C8 (C2 = MIDI note 48, 130.81 Hz, as in Bitwig). Drag past its left or right edge to slide it, the further the faster; the mouse wheel slides it too. The arrows at both ends light up when there are more notes that way: click one to jump an octave. On the computer keyboard, A plays C2, W C#2, S D2... up to K, C3. <span class="ui">Vel 78</span>: while lit, every key of the on-screen keyboard plays at 78.7 % velocity (Bitwig's default), wherever you click; off, the higher you click on a key, the softer it plays. A MIDI controller keeps its own velocity.</p>
+<p>The keyboard opens on C1 and slides from C0 to C8 (C2 = MIDI note 48, 130.81 Hz, as in Bitwig). Drag past its left or right edge to slide it, the further the faster; the mouse wheel slides it too. The arrows at both ends light up when there are more notes that way: click one to jump an octave. On the computer keyboard, A plays C2, W C#2, S D2... up to K, C3, then O, L, P and ; up to E3. <span class="ui">Vel 78</span>: while lit, every key of the on-screen keyboard plays at 78.7 % velocity (Bitwig's default), wherever you click; off, the higher you click on a key, the softer it plays. A MIDI controller keeps its own velocity.</p>
 <p>The upright <span class="ui">Hold</span> button holds the note: while it is lit, key releases (from the on-screen keyboard or from MIDI) wait, and apply
 when it goes off; a key still down keeps sounding. The <strong>sustain pedal</strong> (CC64) does the same while it is pressed, and
 lights Hold. Hold stays on when you switch to M or C: the notes keep sounding, and K stays lit.</p>
@@ -1015,7 +1017,7 @@ lights Hold. Hold stays on when you switch to M or C: the notes keep sounding, a
 <p>Eight steps. Click a step's number to switch it on or off, its degree to choose I to VII of the scale, and below it to choose the chord
 (Major, Minor, Dim, Aug, Sus2, Sus4, 6, m6, 7, Maj7, m7, m7b5, dim7, 9, m9, Maj9, add9, or a ratio preset). With
 <span class="ui">Prog</span> on, each note you play takes the next active step: moved by its degree, played with its chord. Saved with the
-preset.</p>
+preset. The menu of a chord also holds <em>Prog</em>: ready-made progressions, and yours (Save, Save As...), which fill the steps from this one on; <em>Clear Step</em> empties the step.</p>
 
 <h3>Scale</h3>
 <p><span class="ui">Scale</span> at the top: choose a root (C to B) and a scale (Off, Major, Minor, Harmonic Minor, Dorian, Phrygian, Lydian,
@@ -1067,11 +1069,13 @@ From <em>DeFaUlT</em>, nothing is carried over.</p>
   <tr><td>CurvePresets, SpectronPresets, SidechainPresets</td><td>Mod curves, Spectron curves, Sidechain shapes.</td></tr>
   <tr><td>Wavetables</td><td>Tables for Wave and Shard (and the tables made by Capture).</td></tr>
   <tr><td>Samples</td><td>WAV files for Sample, Noise (Sample mode) and Attack, and what Rec records.</td></tr>
+  <tr><td>Recipes</td><td>The recipes of the engines (Impact, Noise, Sample).</td></tr>
+  <tr><td>ProgressionPresets</td><td>Chord progressions.</td></tr>
 </table>
 <p>The <span class="ui">Bank folder</span> button (Presets tab) moves the whole bank elsewhere (a cloud drive, an external disk), goes back to
 <code>Documents\Comma</code>, or shows it in the Explorer. It can also add extra Wavetables and Samples folders. A preset stores the
 <em>names</em> of its tables and samples: share those files with the preset.</p>
-<p>Not saved with presets (kept on this computer): theme, window size, hints, meter mode, FX On/Off, Hold, Vel 78, the standalone tempo.</p>
+<p>Not saved with presets (kept on this computer): theme, window size, hints, meter mode, Vel 78, the standalone tempo. FX On/Off and Hold are not kept at all: each time Comma loads, FX is On and Hold is off.</p>
 
 <!-- ============================================================ -->
 <h2 id="dice">16. The dice</h2>
@@ -1085,8 +1089,8 @@ From <em>DeFaUlT</em>, nothing is carried over.</p>
 </ul>
 <p>You will find them on the preset list, the ratio presets, each voice head, the Add, Chaos and Logic engines, the Impact, Noise, Sample
 and Attack lists, Spectron, each Warp slot, each Mangle block, every EQ and filter bank, the Sidechain shapes, the mod curves and the
-Step sequencer.</p>
-<p><strong>Mutate</strong> is the dice's gentle cousin: instead of rolling a new sound, it moves every continuous setting of the patch a little around its current value. The box beside it sets how far: <em>Subtle</em>, <em>Medium</em> or <em>Wild</em>. Below them, an <strong>orientation</strong>: <em>Electrize</em> (cyber, techno, new wave) mutates like Medium, then pushes the sound in that direction. Lists, switches, engines, routings, ratios, pitches, output levels and the two velocity settings never move; the master envelope moves in Wild only. And a setting left at zero or at either end of its course stays there -- what you switched off stays off. Click again to drift further; right-click: back to the values before the last mutation. The change happens during a short silence (about 75 ms), so a held note does not jump.</p>
+Step sequencer; and the FX tab has its own pair (see The effects).</p>
+<p><strong>Mutate</strong> is the dice's gentle cousin: instead of rolling a new sound, it moves every continuous setting of the patch a little around its current value. The box beside it sets how far: <em>Subtle</em>, <em>Medium</em> or <em>Wild</em>. Below them, an <strong>orientation</strong>: <em>Electrize</em> (cyber, techno, new wave) mutates like Medium, then pushes the sound in that direction. Lists, switches, engines, routings, ratios, pitches, output levels, the Limiter, the macros, the XY pad, the bend range and the two velocity settings never move; the master envelope moves in Wild only. And a setting left at zero or at either end of its course stays there -- what you switched off stays off. Click again to drift further; right-click: back to the values before the last mutation. The change happens during a short silence (about 75 ms), so a held note does not jump.</p>
 
 <!-- ============================================================ -->
 <h2 id="ref">17. Quick reference</h2>

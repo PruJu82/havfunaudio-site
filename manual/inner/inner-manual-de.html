@@ -77,12 +77,14 @@ einen Sub-Oszillator und eine Amplitudenhüllkurve, dann durch eine Leiste von E
 <figure><img src="img/overview.webp" alt="Das Fenster von Inner"><figcaption>Das Fenster, auf der Seite von Oszillator 1.</figcaption></figure>
 <table>
   <tr><th>Bereich</th><th>Was er enthält</th></tr>
-  <tr><td>Obere Leiste</td><td>Der Presetname und seine Pfeile, Undo, <span class="ui">?</span> (Hilfeblasen), Redo, der globale Würfel und seine drei Punkte; die Tabs <span class="ui">MAIN</span> <span class="ui">FILTERS</span> <span class="ui">FX</span> <span class="ui">MODS</span> <span class="ui">SEQ</span> <span class="ui">PRESETS</span>; <span class="ui">FX OFF</span>, <span class="ui">Routing</span>, <span class="ui">HQ</span> und <span class="ui">Menu</span>.</td></tr>
+  <tr><td>Obere Leiste</td><td>Der Presetname und seine Pfeile, Undo, <span class="ui">?</span> (Hilfeblasen), Redo, der globale Würfel und seine drei Punkte; die Tabs <span class="ui">MAIN</span> <span class="ui">FILTERS</span> <span class="ui">FX</span> <span class="ui">MODS</span> <span class="ui">SEQ</span> <span class="ui">PRESETS</span>; <span class="ui">PANIC</span>, <span class="ui">FX OFF</span>, <span class="ui">Routing</span>, <span class="ui">HQ</span> und <span class="ui">Menu</span>.</td></tr>
   <tr><td>Der Graph</td><td>Das Spektrum des gewählten Oszillators: seine Teiltöne, die Hügel und Balken des Bildhauers, die Kurven der Filter, und im Hintergrund das echte Spektrum des Ausgangs. Auf den FX-Seiten der Graph des angezeigten Effekts. Darüber die Leiste der zwölf <strong>Mods</strong> (ziehen Sie eine Nummer auf einen Regler, um ihn zu modulieren).</td></tr>
   <tr><td>Das Band</td><td>Unter dem Graphen: ein Tab pro Oszillator, dann AMP und GLOBAL (siehe 6 und 8).</td></tr>
   <tr><td>Die Seite</td><td>Unter dem Band: die Einstellungen dessen, was gewählt ist -- ein Oszillator, AMP, GLOBAL; oder die Seite des Tabs (FILTERS, FX, MODS...).</td></tr>
   <tr><td>Rechte Spalte</td><td>Der Ausgangspegelmesser, sein Modus (Peak, RMS, LUFS), die CPU-Last und <span class="ui">OUT</span>, der Ausgangspegel (siehe 15).</td></tr>
-  <tr><td>Untere Leiste</td><td>Die Tastatur, oder die acht Makros, oder die Schritte des Sequencers: Die drei Symbole links wählen. <span class="ui">HOLD</span> hält die Noten der Tastatur.</td></tr>
+  <tr><td>Untere Leiste</td><td>Die Tastatur, oder die acht Makros, oder die Schritte des Sequencers: Die drei Symbole links wählen. <span class="ui">HOLD</span> hält die Noten der Tastatur; ein Klick auf eine gehaltene Note entfernt sie. Seine drei Punkte: <em>Hold</em> oder
+  <em>Drone</em> (der gehaltene Akkord klingt unter der Sequenz weiter) und die Lautstärke des Drones. Die drei Punkte der Tastatur: die Velocity eines
+  Klicks (je nach Stelle auf der Taste, weiter unten lauter, oder fest); eine Taste leuchtet je nach Stärke ihrer Note.</td></tr>
 </table>
 <p><span class="ui">Menu</span>: die Fenstergröße (60 % bis 200 %; Sie können auch an der Ecke ziehen), das Farbthema, der Bankordner, der Solo-Modus
 (additiv oder exklusiv) und dieses Handbuch. Das <strong>Auge</strong> des Graphen (oben rechts in jedem großen Graphen) blendet seine Ebenen aus oder ein: Spektrum,
@@ -97,6 +99,7 @@ Raster, Beschriftungen...</p>
   <tr><td>Doppelklick</td><td>Zurück zum Standardwert.</td></tr>
   <tr><td>Dreifachklick</td><td>Zurück zum Standardwert <em>und</em> einen Wert über die Tastatur eingeben.</td></tr>
   <tr><td>Mausrad</td><td>Ändert den Wert unter der Maus.</td></tr>
+  <tr><td><kbd>Umschalt</kbd> + Mausrad</td><td>Feineinstellung mit dem Mausrad, überall (auch in den Graphen).</td></tr>
   <tr><td>Drei Punkte <span class="ui">⋮</span></td><td>Neben einem Namen, einem Würfel oder in einer Ecke eines Graphen: Ein Klick öffnet das Menü dessen, was dort ist -- dasselbe wie beim Rechtsklick. Was funktioniert, ist sichtbar: Der Rechtsklick ist eine Abkürzung, nie der einzige Weg.</td></tr>
   <tr><td>Ein Wort in der Akzentfarbe</td><td>Lässt sich anklicken: zum Beispiel <em>Hz / Sync / ms</em> bei einer Rate (die Geschwindigkeit in Hertz, als Notenwert des Tempos oder als Dauer).</td></tr>
   <tr><td>Rechtsklick auf einen Regler</td><td>Einen Wert eingeben, einen Mod oder ein Makro verbinden, die Stärke einer Verbindung einstellen oder sie entfernen.</td></tr>
@@ -110,10 +113,11 @@ mintgrün für einen Mod. Ziehen Sie den Bogen, um zu ändern, wie stark er sich
 <h3 id="ribbon">Das Band</h3>
 <figure><img src="img/ribbon.webp" alt="Das Band"></figure>
 <p>Jeder Oszillator hat einen Tab: seine <strong>Nummer</strong> (Klick: ein oder aus; der Kopfhörer darunter ist sein <em>Solo</em>), ein lebendiges
-Bild seiner Wellenform (Klick: seine Seite anzeigen; der schmale Streifen an ihrem rechten Rand ist die <em>Position</em> in der Table: ziehen Sie ihn), seine Engine
+Bild seiner Wellenform (Klick: diesen Oszillator wählen; beim gewählten öffnet ein Klick das Menü der Tables; Ziehen bewegt die
+<em>Position</em> in der Table, in % in ihrer Ecke angezeigt), seine Engine
 (Klick: wechseln), <em>Pitch</em> und <em>Fine</em> (ziehen) und sein <em>Level</em>-Fader. Rechtsklick auf die Nummer oder ihre drei Punkte:
 <em>Copy OSC n to</em> einen anderen Oszillator.</p>
-<p>Ein Oszillator im Solo schaltet die anderen stumm, wie ein Solo am Mischpult: Sie modulieren ihn dann auch nicht mehr. <span class="ui">Menu</span> &gt; Solo legt fest,
+<p>Ein Oszillator im Solo schaltet die anderen stumm, wie ein Solo am Mischpult. Ein Oszillator, der als Quelle einer PM oder eines Rings gewählt ist, moduliert lautlos weiter, auch wenn er aus oder durch ein Solo stummgeschaltet ist. <span class="ui">Menu</span> &gt; Solo legt fest,
 ob mehrere Solos gleichzeitig aktiv sein können.</p>
 
 <h3 id="head">Der Kopf eines Oszillators</h3>
@@ -122,8 +126,8 @@ ob mehrere Solos gleichzeitig aktiv sein können.</p>
   <tr><th>Regler</th><th>Wirkung</th></tr>
   <tr><td>Table</td><td>Die Wavetable (Klick: das Menü der Tables, nach Familien; <em>Load WAV</em> importiert Ihren eigenen Klang in eine User-Table). Die Pfeile blättern durch sie.</td></tr>
   <tr><td>Res</td><td>Wie viele Harmonische oder Teiltöne gespielt werden: 32 bis 512, oder Full. Vor allem eine Farbe: weniger Harmonische, ein dunklerer Klang.</td></tr>
-  <tr><td>Pitch, Drift, Rate</td><td>Tonhöhe in Halbtönen; Drift: die Tonhöhe bewegt sich von selbst (in Cent), mit ihrer Form (Sinus, Dreieck, Zufall) und Geschwindigkeit -- von langsamem Abdriften bis zum Vibrato.</td></tr>
-  <tr><td>Unison, Detune, Spread, Thick</td><td>Bis zu 8 Kopien, verstimmt und im Stereofeld verteilt; Thick macht den Klang in jeder Engine dicker.</td></tr>
+  <tr><td>Pitch, Drift, Rate</td><td>Tonhöhe in Halbtönen (Pfeile: 0,5 Halbtöne pro Klick); Drift: die Tonhöhe bewegt sich von selbst (in Cent), mit ihrer Form (Sinus, Dreieck, Zufall) und Geschwindigkeit -- von langsamem Abdriften bis zum Vibrato.</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick</td><td>Bis zu 8 Kopien, verstimmt und im Stereofeld verteilt; Thick macht den Klang dicker (Cycle, Spectral, Shards).</td></tr>
   <tr><td>Pan, Route</td><td>Balance; und wohin der Oszillator geht: Filter 1-4, Out, Mod Only (er moduliert nur) oder Dry (direkt zum Ausgang, ohne Filter und Effekte).</td></tr>
   <tr><td>Level</td><td>Der Fader des Oszillators. Ganz unten: Stille (-inf).</td></tr>
   <tr><td>Env</td><td>Die eigene Hüllkurve des Oszillators (standardmäßig aus). Ihr Symbol schaltet sie ein; ihre kleine Kurve öffnet sie in voller Größe.</td></tr>
@@ -178,10 +182,11 @@ Spread). Im Raster ist oben der Pegel jedes Schritts und unten seine Wahrscheinl
 sich entwickeln (0: eingefroren). <em>PATTERN</em> lädt und speichert Muster. Das Raster lässt die Schritte aufleuchten, während sie spielen.</p>
 
 <h3 id="between">PM, Ring, Cross, Mask</h3>
-<p>Unter der Engine vier Rahmen. Das Licht jedes Rahmens zeigt, ob er wirkt; eingeklappt zeigt er nur die Einstellung, die ihn einschaltet.</p>
+<p>Rechts auf der Seite ein Rahmen mit vier Tabs. Das Licht jedes Tabs zeigt, ob er wirkt. Mit einem anderen Oszillator als Quelle von PM oder RING stellen zwei Felder
+(<em>O2 Pitch</em>, <em>O2 Fine</em>...) die Tonhöhe dieses Oszillators ein. In der Engine Pulse bleibt nur RING.</p>
 <table>
   <tr><th>Rahmen</th><th>Wirkung</th></tr>
-  <tr><td>PM</td><td>Phasenmodulation durch einen Sinus oder durch einen anderen Oszillator; wirkt in jeder Engine.</td></tr>
+  <tr><td>PM</td><td>Phasenmodulation durch einen Sinus oder durch einen anderen Oszillator; wirkt in jeder Engine außer Pulse.</td></tr>
   <tr><td>RING</td><td>Ringmodulation durch einen anderen Oszillator oder durch sich selbst (<em>Self</em>, mit einem Verhältnis).</td></tr>
   <tr><td>CROSS</td><td>Mischt das Spektrum des Oszillators mit dem einer Table (seine eigene Position oder eine andere Table): Die Amplituden treffen sich, die Energie bleibt.</td></tr>
   <tr><td>MASK</td><td>Behält oder entfernt Harmonische: Band, Odd, Even, Peaks, Residual. Seine Ränder werden oben auf dem Graphen gezogen.</td></tr>
@@ -191,12 +196,11 @@ sich entwickeln (0: eingefroren). <em>PATTERN</em> lädt und speichert Muster. D
 <h2 id="sculpt">7. Der Bildhauer</h2>
 <figure><img src="img/bump-window.webp" alt="Der Bildhauer und ein Hügelfenster"><figcaption>Hügel 1 offen: Sein Fenster sitzt darunter, nie über dem Hügel.</figcaption></figure>
 <p>Das Herz von Inner: Sie formen das Spektrum mit der Maus. Sechs <strong>Hügel</strong> (Glockenkurven, in Oktaven) und 32 <strong>Balken</strong>
-(Terzbänder, &plusmn;24 dB) ergeben eine Verstärkungskurve in Hertz -- wie Formanten. Sie wirkt in jeder Engine. Die Schaltflächen <span class="ui">SCULPT</span>,
+(Terzbänder, &plusmn;24 dB) ergeben eine Verstärkungskurve in Hertz -- wie Formanten. Sie wirkt in jeder Engine außer Pulse. Die Schaltflächen <span class="ui">SCULPT</span>,
 <span class="ui">BUMPS</span>, <span class="ui">BARS</span> auf dem Graphen wählen, was Sie bearbeiten.</p>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
   <tr><td>Ein Hügel auf dem Graphen</td><td>Ziehen: Frequenz und Pegel. Klick: sein Fenster (darunter), mit Width, Edge (steilere Flanken), Hole (eine Senke statt eines Hügels), seiner eigenen Hüllkurve, Chaos und Swarm (Kopien), Solo, Ein / Aus.</td></tr>
-  <tr><td>Die sechs Karten</td><td>Jede Karte ist ein Hügel; ihr Licht zeigt, dass er an ist. Klick: sein Fenster öffnen.</td></tr>
   <tr><td>Focus, Tilt, Life, Offset</td><td>Alle Hügel schmaler oder breiter machen; die Balken neigen; die Unordnung aller Hügel (Life); alle Hügel zusammen verschieben (&plusmn;4 Oktaven).</td></tr>
   <tr><td>Amount</td><td>Wie viel von der geformten Kurve Sie hören.</td></tr>
   <tr><td>KEEP LVL</td><td>Hält den Pegel des Oszillators, was Sie auch formen (bis zu +18 dB).</td></tr>
@@ -225,7 +229,7 @@ Hüllkurve (Env &gt; Cutoff) und seinem Mix. Seine Kurve erscheint auf dem Graph
 lässt den Klang durch. <em>Filters Open</em> öffnet alle Filter zusammen.</p>
 <figure><img src="img/routing.webp" alt="Routing"></figure>
 <p><span class="ui">Routing</span> (obere Leiste) zeigt die Matrix: Jeder Oszillator und der Sub gehen zu einem Slot, zu Out oder zu Dry; jeder Slot geht zu einem
-höheren Slot oder zu Out. Nie eine Schleife. Der Init-Klang: Oszillator 1 &rarr; Filter 1 (Tiefpass) &rarr; Out.</p>
+höheren Slot, zu Out oder zu Dry. Nie eine Schleife. Der Init-Klang: Oszillator 1 &rarr; Filter 1 (Tiefpass) &rarr; Out.</p>
 
 <!-- ============================================================ -->
 <h2 id="fx">10. Die FX-Leiste</h2>
@@ -235,18 +239,21 @@ höheren Slot oder zu Out. Nie eine Schleife. Der Init-Klang: Oszillator 1 &rarr
 anderen. Der Graph zeigt den Effekt: seine Kurve oder das Spektrum vorher (grau) und nachher (Farbe).</p>
 <table>
   <tr><th>Effekt</th><th>Wirkung</th></tr>
-  <tr><td>WARMTH</td><td>Sättigung in jeder Stimme, in bis zu drei Bändern, jedes mit seiner Schaltung (von Boost und Tape bis Fuzz und Fold), Drive und Chaos.</td></tr>
+  <tr><td>WARMTH</td><td>Sättigung in jeder Stimme, in bis zu drei Bändern, jedes mit seiner Schaltung (von Boost und Tube bis Fuzz und Fold, dazu die
+  Stück für Stück emulierten Schaltungen: Full Tube, Broken OD, Broken DS, Fuzz E), Drive, Chaos und Lautstärke (am Fuß
+  des Bandes, im Graphen). <span class="ui">Level</span>, unten: die Lautstärke des ganzen Warmth, wie der Lautstärkeregler eines Pedals. <span class="ui">Velcro</span> ahmt ein Fuzz mit leeren Batterien nach: bei niedrigem Drive (0 bis 6 dB) verstummt eine gehaltene Note nach einer halben Sekunde. Das ist gewollt; mehr Drive hält sie am Klingen (auch in Dist).</td></tr>
   <tr><td>DISP (Disperser)</td><td>Eine Kette von Allpassfiltern in jeder Stimme: Der Klang verschmiert, wie ein Laser oder eine Feder.</td></tr>
   <tr><td>EQ 1, EQ 2</td><td>Equalizer mit acht Bändern, auf dem Graphen gezeichnet; Cut und Res verschieben die ganze Kurve. Der Kopfhörer eines Bandes lässt nur dieses hören.</td></tr>
   <tr><td>FLT FX</td><td>Ein Filter, der sich entlang der Leiste bewegt: bis zu acht Punkte in Reihe, Drive, Spread (links / rechts), Mix, seine eigene Hüllkurve (auf den Noten oder im Tempo); Modi Points, Comb oder Shifter.</td></tr>
-  <tr><td>MOTION</td><td>Chorus, Flanger und Phaser, in drei Schichten: Jede Schicht hat ihren Typ.</td></tr>
+  <tr><td>MOTION</td><td>Chorus, Flanger und Phaser, in drei Schichten (1 speist 2, 2 speist 3). Beginnen Sie links mit <strong>TYPE</strong>: die drei Schichten übereinander, jede in ihrer Farbe. Die linke Hälfte einer Schicht schaltet sie ein oder aus, die rechte zeigt ihre Einstellungen; wählen Sie dann ihren Typ nach Namen. Alles rechts davon, auch Mix, gehört zur gezeigten Schicht und nimmt ihre Farbe an.</td></tr>
   <tr><td>SC (Sidechain)</td><td>Der Pegel sinkt nach einer Kurve, die Sie zeichnen: im Tempo, auf jeder Note oder vom Sidechain-Eingang.</td></tr>
   <tr><td>DYN (Dynamics)</td><td>Dreiband-Kompressor, nach unten und nach oben (wie OTT), mit seinen Familien ALL, SPEED, FORCE; und LIMIT, der Limiter ganz am Ende.</td></tr>
-  <tr><td>DELAY</td><td>Drei Delays in Reihe, jedes mit seinem Modus: Classic, Collide, Attune (auf die Noten gestimmte Resonatoren); Ping-Pong, Diffusion, Pitch und Frequency Shift in der Schleife.</td></tr>
+  <tr><td>DELAY</td><td>Drei Delays in Reihe, jedes mit seinem Modus: Classic, Collide, Attune (auf die Noten gestimmte Resonatoren). <strong>TYPE</strong>, links, wählt das Delay, wie in MOTION; sein Modus wird in COLOR nach Namen gewählt, und Mix und Duck sind die des gezeigten Delays; Ping-Pong, Diffusion, Pitch und Frequency Shift in der Schleife.</td></tr>
   <tr><td>CLOUD</td><td>Ein spektraler Hall: eine Wolke aus Grains des Spektrums.</td></tr>
   <tr><td>ROOM</td><td>Ein weicher Hall, vom kleinen Raum bis zum Saal; Freeze hält die Fahne.</td></tr>
   <tr><td>BLUR</td><td>Ein spektrales Verschmieren hinter dem direkten Klang: Smear, Cloud, Tilt, Feedback, Bloom, Duck.</td></tr>
-  <tr><td>DIST</td><td>Die Sättigung von Warmth, auf der Mischung aller Stimmen: Die Noten reiben sich aneinander.</td></tr>
+  <tr><td>DIST</td><td>Die Sättigung von Warmth, auf der Mischung aller Stimmen: Die Noten reiben sich aneinander. Fast dieselben Schaltungen: Glue und Full Oct dazu, ohne Broken OD. Dieselbe Lautstärke pro Band und derselbe
+  <span class="ui">Level</span> für die ganze DIST.</td></tr>
   <tr><td>LOFI</td><td>Spektrale Verschlechterung: Bins entfernt, zerquetscht, gehalten, vermischt.</td></tr>
   <tr><td>CHOP</td><td>Ein Gate im Tempo: Pattern, Tear (Bänder), Bounce, Stutter.</td></tr>
   <tr><td>BINS</td><td>Ein Step-Sequencer auf 16 Frequenzbändern: Zeichnen Sie das Raster auf den Graphen.</td></tr>
@@ -257,7 +264,7 @@ anderen. Der Graph zeigt den Effekt: seine Kurve oder das Spektrum vorher (grau)
 <h2 id="mods">11. Mods und Makros</h2>
 <figure><img src="img/mods.webp" alt="MODS"></figure>
 <p>Zwölf <strong>Mods</strong>, jeder von einem Typ: <em>Curve</em> (eine gezeichnete Form, in Schleife), <em>Random</em>, <em>Chaos</em>, <em>Step</em> oder
-<em>Env</em> (eine Hüllkurve). Ihr <em>Trigger</em>: Note, Seq (jeder Schritt des Sequencers, der spielt) oder ein anderer Mod.</p>
+<em>Env</em> (eine Hüllkurve). Ihr <em>Trigger</em>: Note, Seq (jeder Schritt des Sequencers, der spielt) oder ein anderer Mod. Im Tempo kann ein Mod bis zu 64 Takte dauern.</p>
 <ul>
   <li><strong>Verbinden</strong>: Ziehen Sie die Nummer eines Mods (die Leiste über dem Graphen) auf einen Drehregler, ein Feld oder einen Hügel des Graphen. Die Seite MODS zeigt
   seine Verbindungen; ein Rechtsklick auf einen Regler stellt die Stärke ein oder entfernt die Verbindung.</li>
@@ -275,8 +282,15 @@ von Schritt zu Schritt die Klangfarbe. Zeilen: On, Sound, Note, Velocity, Probab
 <ul>
   <li>Ein <strong>roter</strong> Buchstabe folgt Ihren Gesten: Was Sie an den Reglern ändern, wird ihm hinzugefügt. Ein Buchstabe unter einem <strong>Schloss</strong>
   bleibt, wie er ist. Klicken Sie auf seinen Punkt, um umzuschalten.</li>
-  <li><span class="ui">Gen</span> erzeugt neue rote Buchstaben, <span class="ui">Mut</span> variiert sie; der Pegel jedes Buchstabens wird automatisch eingestellt.</li>
+  <li><span class="ui">Gen</span> erzeugt neue rote Buchstaben, den Buchstaben A eingeschlossen, <span class="ui">Mut</span> variiert sie; der Pegel
+  jedes Buchstabens wird automatisch eingestellt. Die Stile: <em>Techno</em> (A auf allen vier Zählzeiten), <em>Industrial</em> (gebrochene Schläge, neben den
+  Zählzeiten), <em>Hypnotic</em>, <em>Drone</em>, <em>Texture</em>, <em>Percussion</em>.</li>
+  <li>Die <strong>Karte</strong> eines Buchstabens: Ein Klick auf den <strong>Buchstaben</strong> schaltet ihn aus (seine Schritte verstummen, die Sequenz bleibt geschrieben);
+  der <strong>Kopfhörer</strong> schaltet ihn solo; seine <strong>Zeichnung</strong>, in ihrem Rahmen mit dem Lautsprecher, lässt ihn hören (bei gestoppter Sequenz).</li>
+  <li>Eine gehaltene Taste startet die Sequenz, wenn ein Preset den Sequencer einschaltet. In <em>Drone</em> (die drei Punkte von HOLD) klingt der gehaltene
+  Akkord unter der Sequenz.</li>
   <li>Die Skala (27 Skalen) hält die Noten in Stimmung; <em>One voice</em> spielt jeden Schritt mit den Reglern, und Morph wird zu Glide.</li>
+  <li>Jede Zeile kann ihre eigene <strong>Länge</strong> haben: Ziehen Sie den Griff an ihrem Ende; sie läuft für sich in Schleife, während die anderen weiterlaufen. Doppelklick: wieder die Länge der Sequenz.</li>
   <li><strong>Marks</strong>: bis zu acht Momentaufnahmen der ganzen Sequenz, zu denen Sie zurückkehren können.</li>
   <li>Die Sequenz kann eine <strong>Table</strong> werden: Die Schaltfläche neben den Stilen schreibt sie in eine User-Table eines Oszillators.</li>
 </ul>
@@ -295,10 +309,11 @@ Tables. <span class="ui">Menu</span> &gt; Bank Folder wählt, wo sie liegen (sta
 <!-- ============================================================ -->
 <h2 id="dice">14. Würfel und Mutate</h2>
 <ul>
-  <li>Der <strong>globale Würfel</strong> (obere Leiste) mutiert den ganzen Klang um sich selbst, bei gleichem Pegel: Tonhöhe, Ausgang, Routes, Hüllkurven,
-  EQs und Delay-Modi bleiben; die Filter bewegen sich nur wenig. Seine Punkte zeigen die Stärke: 1 Subtle, 2 Medium, 3 Wild, 4 Extreme -- seine drei Punkte
+  <li>Der <strong>globale Würfel</strong> (obere Leiste) mutiert den ganzen Klang um sich selbst, bei gleichem Pegel: Tonhöhe, Ausgang, Routes, Hüllkurven, Sequencer,
+  EQs, DYN, SC und Delay-Modi bleiben; die Filter bewegen sich nur wenig. Seine Punkte zeigen die Stärke: 1 Subtle, 2 Medium, 3 Wild, 4 Extreme -- seine drei Punkte
   oder ein Rechtsklick, um sie zu wählen.</li>
-  <li>Jedes <strong>Modul</strong> hat seinen eigenen Würfel (in seiner Ecke), der nur es selbst mutiert.</li>
+  <li>Jedes <strong>Modul</strong> hat seinen eigenen Würfel (in seiner Ecke; außer DYN), der nur es selbst mutiert.</li>
+  <li>Während er sucht, <strong>dreht</strong> sich der Würfel: Er probiert acht Würfe und behält den ersten, der bei gleicher Lautstärke bleibt. Schafft es keiner, ändert sich der Klang nicht: noch einmal würfeln.</li>
   <li><strong>Undo</strong> (Strg+Z) geht zurück zu vor dem Wurf; Redo (Strg+Umschalt+Z).</li>
 </ul>
 
@@ -311,6 +326,8 @@ Tables. <span class="ui">Menu</span> &gt; Bank Folder wählt, wo sie liegen (sta
   <li><span class="ui">HQ</span>: weniger Aliasing (Verzerrungen, PM, der Sicherheitslimiter): <em>Off</em>, <em>Render</em> (nur wenn der Host offline
   rendert) oder <em>Always</em>. Es kostet etwas CPU.</li>
   <li><span class="ui">FX OFF</span>: alle Effekte zusammen aus, zum Vergleichen.</li>
+  <li><span class="ui">PANIC</span>: Alles stoppt -- alle Noten (auch die von HOLD oder dem Drone gehaltenen), HOLD, die Sequenz, die
+  von selbst läuft, die Ausklänge der Effekte; der Klang kommt sauber zurück.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -326,6 +343,9 @@ Tables. <span class="ui">Menu</span> &gt; Bank Folder wählt, wo sie liegen (sta
   <tr><td>Einen Bogen ziehen</td><td>Ein modulierter Regler</td><td>Die Stärke der Verbindung</td></tr>
   <tr><td>Klick auf einen Hügel</td><td>Der Graph</td><td>Sein Fenster</td></tr>
   <tr><td>Eine FX-Schaltfläche ziehen</td><td>Die FX-Leiste</td><td>Reihenfolge ändern</td></tr>
+  <tr><td>Mausrad</td><td>Ein Buckel im Graphen</td><td>Seine Breite</td></tr>
+  <tr><td>Doppelklick</td><td>Ein Buckel, ein EQ-Band, der DISP-Graph</td><td>Ein / aus</td></tr>
+  <tr><td>Doppelklick auf einen Punkt / seinen Ring ziehen</td><td>Die Kurven von SC und Mods</td><td>Punkt entfernen / krümmen</td></tr>
   <tr><td><kbd>Strg</kbd>+<kbd>Z</kbd> / <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Z</kbd></td><td>Überall</td><td>Undo / Redo</td></tr>
 </table>
 

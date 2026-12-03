@@ -77,12 +77,14 @@ a sub oscillator and an amplitude envelope, then through a rail of effects you c
 <figure><img src="img/overview.webp" alt="The Inner window"><figcaption>The window, on the page of oscillator 1.</figcaption></figure>
 <table>
   <tr><th>Area</th><th>What it holds</th></tr>
-  <tr><td>Top bar</td><td>The preset name and its arrows, Undo, <span class="ui">?</span> (help bubbles), Redo, the global die and its three dots; the tabs <span class="ui">MAIN</span> <span class="ui">FILTERS</span> <span class="ui">FX</span> <span class="ui">MODS</span> <span class="ui">SEQ</span> <span class="ui">PRESETS</span>; <span class="ui">FX OFF</span>, <span class="ui">Routing</span>, <span class="ui">HQ</span> and <span class="ui">Menu</span>.</td></tr>
+  <tr><td>Top bar</td><td>The preset name and its arrows, Undo, <span class="ui">?</span> (help bubbles), Redo, the global die and its three dots; the tabs <span class="ui">MAIN</span> <span class="ui">FILTERS</span> <span class="ui">FX</span> <span class="ui">MODS</span> <span class="ui">SEQ</span> <span class="ui">PRESETS</span>; <span class="ui">PANIC</span>, <span class="ui">FX OFF</span>, <span class="ui">Routing</span>, <span class="ui">HQ</span> and <span class="ui">Menu</span>.</td></tr>
   <tr><td>The graph</td><td>The spectrum of the chosen oscillator: its partials, the bumps and bars of the sculptor, the curves of the filters, and in the background the real spectrum of the output. On the FX pages, the graph of the effect shown. Above it, the strip of the twelve <strong>Mods</strong> (drag a number onto a control to modulate it).</td></tr>
   <tr><td>The ribbon</td><td>Under the graph: one tab per oscillator, then AMP and GLOBAL (see 6 and 8).</td></tr>
   <tr><td>The page</td><td>Under the ribbon: the settings of what is chosen -- an oscillator, AMP, GLOBAL; or the page of the tab (FILTERS, FX, MODS...).</td></tr>
   <tr><td>Right column</td><td>The output meter, its mode (Peak, RMS, LUFS), the CPU load and <span class="ui">OUT</span>, the output level (see 15).</td></tr>
-  <tr><td>Bottom band</td><td>The keyboard, or the eight macros, or the steps of the sequencer: the three icons on the left choose. <span class="ui">HOLD</span> holds the notes of the keyboard.</td></tr>
+  <tr><td>Bottom band</td><td>The keyboard, or the eight macros, or the steps of the sequencer: the three icons on the left choose. <span class="ui">HOLD</span> holds the notes of the keyboard; click a held note to remove it. Its three dots: <em>Hold</em> or
+  <em>Drone</em> (the held chord keeps sounding under the sequence) and the volume of the drone. The keyboard's three dots: the velocity of a
+  click (by where you hit the key, lower is louder, or fixed); a key lights up according to the strength of its note.</td></tr>
 </table>
 <p><span class="ui">Menu</span>: the window size (60 % to 200 %; you can also drag the corner), the colour theme, the bank folder, the Solo
 mode (additive or exclusive) and this manual. The graph's <strong>eye</strong> (top right of each big graph) hides or shows its layers: spectrum,
@@ -97,6 +99,7 @@ grid, labels...</p>
   <tr><td>Double-click</td><td>Back to the default value.</td></tr>
   <tr><td>Triple-click</td><td>Back to the default <em>and</em> type a value with the keyboard.</td></tr>
   <tr><td>Wheel</td><td>Changes the value under the mouse.</td></tr>
+  <tr><td><kbd>Shift</kbd> + wheel</td><td>Fine adjustment with the wheel, everywhere (graphs included).</td></tr>
   <tr><td>Three dots <span class="ui">⋮</span></td><td>Next to a name, a die or in a corner of a graph: a click opens the menu of what is there -- the same as a right-click. What works can be seen: the right-click is a shortcut, never the only way.</td></tr>
   <tr><td>A word in the accent colour</td><td>Can be clicked: for example <em>Hz / Sync / ms</em> on a Rate (the speed in hertz, as a note value of the tempo, or as a duration).</td></tr>
   <tr><td>Right-click on a control</td><td>Type a value, link a Mod or a macro, set or remove the amount of a link.</td></tr>
@@ -110,10 +113,11 @@ for a Mod. Drag the arc to change how much it moves. Almost everything can be mo
 <h3 id="ribbon">The ribbon</h3>
 <figure><img src="img/ribbon.webp" alt="The ribbon"></figure>
 <p>Each oscillator has a tab: its <strong>number</strong> (click to switch it on or off; the headphone under it is its <em>solo</em>), a live
-picture of its waveform (click it to show its page; the narrow strip on its right edge is the table <em>Position</em>: drag it), its engine
+picture of its waveform (click it to choose this oscillator; on the chosen one, a click opens the menu of tables; drag across it to sweep the table
+<em>Position</em>, shown in % in its corner), its engine
 (click to change it), <em>Pitch</em> and <em>Fine</em> (drag them), and its <em>Level</em> fader. Right-click the number, or its three dots:
 <em>Copy OSC n to</em> another oscillator.</p>
-<p>A soloed oscillator silences the others, like a solo on a mixing desk: they also stop modulating it. <span class="ui">Menu</span> &gt; Solo chooses
+<p>A soloed oscillator silences the others, like a solo on a mixing desk. An oscillator chosen as the source of a PM or a Ring keeps modulating, in silence, even when it is off or silenced by a solo. <span class="ui">Menu</span> &gt; Solo chooses
 whether several solos can be on together.</p>
 
 <h3 id="head">The head of an oscillator</h3>
@@ -122,8 +126,8 @@ whether several solos can be on together.</p>
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>Table</td><td>The wavetable (click: the menu of tables, by family; <em>Load WAV</em> imports your own sound into a User table). The arrows step through them.</td></tr>
   <tr><td>Res</td><td>How many harmonics or partials are played: 32 to 512, or Full. A colour first: fewer harmonics, a darker sound.</td></tr>
-  <tr><td>Pitch, Drift, Rate</td><td>Pitch in semitones; Drift: the pitch moving by itself (in cents), with its shape (sine, triangle, random) and speed -- from a slow drift to a vibrato.</td></tr>
-  <tr><td>Unison, Detune, Spread, Thick</td><td>Up to 8 copies, detuned and spread in the stereo field; Thick thickens the sound in every engine.</td></tr>
+  <tr><td>Pitch, Drift, Rate</td><td>Pitch in semitones (its arrows: half a semitone per click); Drift: the pitch moving by itself (in cents), with its shape (sine, triangle, random) and speed -- from a slow drift to a vibrato.</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick</td><td>Up to 8 copies, detuned and spread in the stereo field; Thick thickens the sound (Cycle, Spectral, Shards).</td></tr>
   <tr><td>Pan, Route</td><td>Balance; and where the oscillator goes: Filter 1-4, Out, Mod Only (it only modulates), or Dry (straight to the output, without filters or effects).</td></tr>
   <tr><td>Level</td><td>The fader of the oscillator. At the very bottom: silence (-inf).</td></tr>
   <tr><td>Env</td><td>The oscillator's own envelope (off by default). Its icon switches it on; its small curve opens it in full.</td></tr>
@@ -178,10 +182,11 @@ Spread). In the grid, the top is the level of each step and the bottom its chanc
 evolve (0: frozen). <em>PATTERN</em> loads and saves patterns. The grid lights the steps as they play.</p>
 
 <h3 id="between">PM, Ring, Cross, Mask</h3>
-<p>Under the engine, four frames. Each frame's light shows whether it acts; folded, it shows only the setting that switches it on.</p>
+<p>At the right of the page, one frame with four tabs. The light of each tab shows whether it acts. With another oscillator as the source of PM or RING, two boxes
+(<em>O2 Pitch</em>, <em>O2 Fine</em>...) set the pitch of that oscillator. In the Pulse engine, only RING stays.</p>
 <table>
   <tr><th>Frame</th><th>What it does</th></tr>
-  <tr><td>PM</td><td>Phase modulation by a sine or by another oscillator; works in every engine.</td></tr>
+  <tr><td>PM</td><td>Phase modulation by a sine or by another oscillator; works in every engine except Pulse.</td></tr>
   <tr><td>RING</td><td>Ring modulation by another oscillator, or by itself (<em>Self</em>, with a ratio).</td></tr>
   <tr><td>CROSS</td><td>Mixes the spectrum of the oscillator with that of a table (its own position, or another table): the amplitudes meet, the energy stays.</td></tr>
   <tr><td>MASK</td><td>Keeps or removes harmonics: Band, Odd, Even, Peaks, Residual. Its edges are dragged on the graph, at the top.</td></tr>
@@ -191,12 +196,11 @@ evolve (0: frozen). <em>PATTERN</em> loads and saves patterns. The grid lights t
 <h2 id="sculpt">7. The sculptor</h2>
 <figure><img src="img/bump-window.webp" alt="The sculptor and a bump window"><figcaption>Bump 1 open: its window sits below, never over the bump.</figcaption></figure>
 <p>The heart of Inner: you shape the spectrum with the mouse. Six <strong>bumps</strong> (bell curves, in octaves) and 32 <strong>bars</strong>
-(third-octave, &plusmn;24 dB) make a gain curve in hertz -- like formants. It acts in every engine. The buttons <span class="ui">SCULPT</span>,
+(third-octave, &plusmn;24 dB) make a gain curve in hertz -- like formants. It acts in every engine except Pulse. The buttons <span class="ui">SCULPT</span>,
 <span class="ui">BUMPS</span>, <span class="ui">BARS</span> on the graph choose what you edit.</p>
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>A bump on the graph</td><td>Drag: frequency and level. Click it: its window (below), with Width, Edge (steeper sides), Hole (a dip instead of a bump), its own envelope, Chaos and Swarm (copies), solo, on / off.</td></tr>
-  <tr><td>The six cards</td><td>Each card is a bump; its light shows it on. Click to open its window.</td></tr>
   <tr><td>Focus, Tilt, Life, Offset</td><td>Narrow or widen all the bumps; tilt the bars; the disorder of all the bumps (Life); move all the bumps together (&plusmn;4 octaves).</td></tr>
   <tr><td>Amount</td><td>How much of the sculpted curve you hear.</td></tr>
   <tr><td>KEEP LVL</td><td>Keeps the level of the oscillator whatever you sculpt (up to +18 dB).</td></tr>
@@ -225,7 +229,7 @@ envelope (Env &gt; Cutoff) and its Mix. Its curve appears on the graph, with a h
 off lets the sound through. <em>Filters Open</em> opens all the filters together.</p>
 <figure><img src="img/routing.webp" alt="Routing"></figure>
 <p><span class="ui">Routing</span> (top bar) shows the matrix: each oscillator and the sub go to a slot, to Out or to Dry; each slot goes to a
-higher slot or to Out. Never a loop. The Init sound: oscillator 1 &rarr; Filter 1 (low-pass) &rarr; Out.</p>
+higher slot, to Out or to Dry. Never a loop. The Init sound: oscillator 1 &rarr; Filter 1 (low-pass) &rarr; Out.</p>
 
 <!-- ============================================================ -->
 <h2 id="fx">10. The FX rail</h2>
@@ -235,18 +239,21 @@ higher slot or to Out. Never a loop. The Init sound: oscillator 1 &rarr; Filter 
 others. The graph shows the effect: its curve, or the spectrum before (grey) and after (colour).</p>
 <table>
   <tr><th>Effect</th><th>What it does</th></tr>
-  <tr><td>WARMTH</td><td>Saturation in each voice, in up to three bands, each with its circuit (from Boost and Tape to Fuzz and Fold), Drive and Chaos.</td></tr>
+  <tr><td>WARMTH</td><td>Saturation in each voice, in up to three bands, each with its circuit (from Boost and Tube to Fuzz and Fold, and the
+  circuits emulated part by part: Full Tube, Broken OD, Broken DS, Fuzz E), Drive, Chaos and volume (at the foot
+  of the band, in the graph). <span class="ui">Level</span>, at the bottom: the volume of the whole Warmth, like the volume of a pedal. <span class="ui">Velcro</span> imitates a fuzz with dying batteries: at a low Drive (0 to 6 dB), a held note goes silent after half a second. This is intended; raise the Drive to keep it sounding (also in Dist).</td></tr>
   <tr><td>DISP (Disperser)</td><td>A chain of all-pass filters in each voice: the sound smears, like a laser or a spring.</td></tr>
   <tr><td>EQ 1, EQ 2</td><td>Eight-band equalizers, drawn on the graph; Cut and Res move the whole curve. The headphone of a band lets you hear only it.</td></tr>
   <tr><td>FLT FX</td><td>A filter that moves along the rail: up to eight points in series, Drive, Spread (left / right), Mix, its own envelope (on the notes or on the tempo); modes Points, Comb or Shifter.</td></tr>
-  <tr><td>MOTION</td><td>Chorus, Flanger and Phaser, in three layers: each layer has its type.</td></tr>
+  <tr><td>MOTION</td><td>Chorus, Flanger and Phaser, in three layers (1 feeds 2, 2 feeds 3). Start with <strong>TYPE</strong>, on the left: the three layers, one above the other, each in its colour. The left half of a layer switches it on or off, the right half shows its settings; then choose its type by its name. Everything to the right, Mix included, belongs to the layer shown and takes its colour.</td></tr>
   <tr><td>SC (Sidechain)</td><td>The level dips following a curve you draw: on the tempo, on each note, or from the sidechain input.</td></tr>
   <tr><td>DYN (Dynamics)</td><td>Three-band compressor, down and up (like OTT), with its families ALL, SPEED, FORCE; and LIMIT, the limiter at the very end.</td></tr>
-  <tr><td>DELAY</td><td>Three delays in series, each with its mode: Classic, Collide, Attune (resonators tuned to the notes); ping-pong, diffusion, pitch and frequency shift in the loop.</td></tr>
+  <tr><td>DELAY</td><td>Three delays in series, each with its mode: Classic, Collide, Attune (resonators tuned to the notes). <strong>TYPE</strong>, on the left, chooses the delay, as in MOTION; its mode is chosen by its name in COLOR, and Mix and Duck are those of the delay shown; ping-pong, diffusion, pitch and frequency shift in the loop.</td></tr>
   <tr><td>CLOUD</td><td>A spectral reverb: a cloud of grains of spectrum.</td></tr>
   <tr><td>ROOM</td><td>A soft reverb, from a small room to a hall; Freeze holds the tail.</td></tr>
   <tr><td>BLUR</td><td>A spectral smear behind the direct sound: Smear, Cloud, Tilt, Feedback, Bloom, Duck.</td></tr>
-  <tr><td>DIST</td><td>The saturation of Warmth, on the mix of all voices: the notes rub together.</td></tr>
+  <tr><td>DIST</td><td>The saturation of Warmth, on the mix of all voices: the notes rub together. Almost the same circuits: Glue and Full Oct added, Broken OD left out. The same volume per band and the same
+  <span class="ui">Level</span> for the whole DIST.</td></tr>
   <tr><td>LOFI</td><td>Spectral degradation: bins removed, crushed, held, scrambled.</td></tr>
   <tr><td>CHOP</td><td>A gate on the tempo: Pattern, Tear (bands), Bounce, Stutter.</td></tr>
   <tr><td>BINS</td><td>A step sequencer on 16 frequency bands: draw the grid on the graph.</td></tr>
@@ -257,7 +264,7 @@ others. The graph shows the effect: its curve, or the spectrum before (grey) and
 <h2 id="mods">11. Mods and macros</h2>
 <figure><img src="img/mods.webp" alt="MODS"></figure>
 <p>Twelve <strong>Mods</strong>, each of one type: <em>Curve</em> (a shape you draw, looped), <em>Random</em>, <em>Chaos</em>, <em>Step</em> or
-<em>Env</em> (an envelope). Their <em>Trigger</em>: Note, Seq (each step of the sequencer that plays) or another Mod.</p>
+<em>Env</em> (an envelope). Their <em>Trigger</em>: Note, Seq (each step of the sequencer that plays) or another Mod. On the tempo, a Mod can last up to 64 bars.</p>
 <ul>
   <li><strong>To link</strong>: drag the number of a Mod (the strip above the graph) onto a knob, a box, or a bump of the graph. The page MODS shows
   its links; a right-click on a control sets the amount or removes the link.</li>
@@ -275,8 +282,15 @@ timbre from step to step. Rows: On, Sound, Note, Velocity, Probability, Ratchet,
 <ul>
   <li>A <strong>red</strong> letter follows your gestures: what you change on the knobs is added to it. A letter under a <strong>padlock</strong>
   stays as it is. Click its dot to switch.</li>
-  <li><span class="ui">Gen</span> generates new red letters, <span class="ui">Mut</span> varies them; each letter's level is set automatically.</li>
+  <li><span class="ui">Gen</span> generates new red letters, letter A included, <span class="ui">Mut</span> varies them; each
+  letter's level is set automatically. The styles: <em>Techno</em> (A on the four beats), <em>Industrial</em> (broken hits, off the
+  beats), <em>Hypnotic</em>, <em>Drone</em>, <em>Texture</em>, <em>Percussion</em>.</li>
+  <li>A letter's <strong>card</strong>: click the <strong>letter</strong> to switch it off (its steps fall silent, the sequence stays written);
+  the <strong>headphone</strong> puts it in solo; its <strong>drawing</strong>, in its frame with the speaker, lets you hear it (sequence stopped).</li>
+  <li>A key held when a preset switches the sequencer on starts the sequence. In <em>Drone</em> (the three dots of HOLD), the held
+  chord sounds under the sequence.</li>
   <li>The scale (27 scales) keeps the notes in tune; <em>One voice</em> plays every step with the knobs, and Morph becomes Glide.</li>
+  <li>Each row can have its own <strong>length</strong>: drag the handle at its end, and it loops on its own while the others go on. Double-click: the length of the sequence again.</li>
   <li><strong>Marks</strong>: up to eight snapshots of the whole sequence, to come back to.</li>
   <li>The sequence can become a <strong>table</strong>: the button beside the styles writes it into a User table of an oscillator.</li>
 </ul>
@@ -295,10 +309,11 @@ tables. <span class="ui">Menu</span> &gt; Bank Folder chooses where they live (<
 <!-- ============================================================ -->
 <h2 id="dice">14. Dice and Mutate</h2>
 <ul>
-  <li>The <strong>global die</strong> (top bar) mutates the whole sound around itself, at the same level: pitch, output, routes, envelopes,
-  EQs and delay modes stay; the filters move only a little. Its dots show the strength: 1 Subtle, 2 Medium, 3 Wild, 4 Extreme -- its three dots,
+  <li>The <strong>global die</strong> (top bar) mutates the whole sound around itself, at the same level: pitch, output, routes, envelopes, sequencer,
+  EQs, DYN, SC and delay modes stay; the filters move only a little. Its dots show the strength: 1 Subtle, 2 Medium, 3 Wild, 4 Extreme -- its three dots,
   or a right-click, to choose it.</li>
-  <li>Each <strong>module</strong> has its own die (in its corner), which mutates only it.</li>
+  <li>Each <strong>module</strong> has its own die (in its corner; not DYN), which mutates only it.</li>
+  <li>While it searches, the die <strong>spins</strong>: it tries eight rolls and keeps the first that stays at the same volume. If none does, the sound does not change: roll again.</li>
   <li><strong>Undo</strong> (Ctrl+Z) goes back to before the roll; Redo (Ctrl+Shift+Z).</li>
 </ul>
 
@@ -311,6 +326,8 @@ tables. <span class="ui">Menu</span> &gt; Bank Folder chooses where they live (<
   <li><span class="ui">HQ</span>: less aliasing (distortions, PM, the safety limiter): <em>Off</em>, <em>Render</em> (only when the host renders
   offline) or <em>Always</em>. It costs some CPU.</li>
   <li><span class="ui">FX OFF</span>: all the effects off together, to compare.</li>
+  <li><span class="ui">PANIC</span>: everything stops -- all the notes (including those held by HOLD or the drone), HOLD, the sequence that
+  runs on its own, the tails of the effects; the sound comes back clean.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -326,6 +343,9 @@ tables. <span class="ui">Menu</span> &gt; Bank Folder chooses where they live (<
   <tr><td>Drag an arc</td><td>A modulated control</td><td>The amount of the link</td></tr>
   <tr><td>Click a bump</td><td>The graph</td><td>Its window</td></tr>
   <tr><td>Drag an FX button</td><td>The FX rail</td><td>Change the order</td></tr>
+  <tr><td>Wheel</td><td>A bump on the graph</td><td>Its width</td></tr>
+  <tr><td>Double-click</td><td>A bump, an EQ band, the DISP graph</td><td>On / off</td></tr>
+  <tr><td>Double-click a point / drag its ring</td><td>The SC and Mod curves</td><td>Remove the point / bend</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Anywhere</td><td>Undo / Redo</td></tr>
 </table>
 

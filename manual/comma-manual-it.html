@@ -89,10 +89,10 @@ copre l'interfaccia finché non attivi. Reinstallare non fa ripartire la prova.<
   <li>Acquista Comma: <span class="ui">Menu</span> &rarr; <span class="ui">License...</span> &rarr; <span class="ui">Buy Comma</span> apre il negozio.</li>
   <li>Ricevi una chiave di licenza via email. Incollala nella finestra della licenza e premi <span class="ui">Activate</span>.
       Serve una connessione internet una sola volta.</li>
-  <li>Una chiave vale per <strong>3 computer</strong>. <span class="ui">Deactivate</span> libera questo computer, per usare la chiave su un altro.</li>
+  <li>Una chiave vale per <strong>3 computer</strong>. <span class="ui">Deactivate</span> rimuove la licenza da questo computer. Per passare la chiave a un nuovo computer, scrivi a <a href="mailto:contact@havfunaudio.com">contact@havfunaudio.com</a> con la tua chiave: liberiamo una attivazione.</li>
 </ol>
-<p>Dopo l'attivazione Comma funziona offline. Di tanto in tanto verifica la chiave presso il negozio; essere offline non cambia nulla. Vengono inviati
-solo la chiave e un'impronta anonima del computer, nient'altro. La finestra della licenza mostra lo stato: i giorni di prova rimasti, oppure
+<p>Dopo l'attivazione Comma funziona offline. Di tanto in tanto verifica la chiave presso il negozio; essere offline non cambia nulla. Viene inviata
+solo la chiave, nient'altro. La finestra della licenza mostra lo stato: i giorni di prova rimasti, oppure
 "Activated on this computer" con la chiave parzialmente nascosta.</p>
 <p><strong>Crediti.</strong> Comma è realizzato con JUCE. Il carattere dell'interfaccia è Inter by Rasmus Andersson, SIL Open Font License 1.1; i testi delle licenze sono installati accanto a Comma (<span class="ui">Inter-OFL.txt</span>, <span class="ui">THIRD-PARTY-NOTICES.txt</span>).</p>
 
@@ -125,7 +125,7 @@ solo la chiave e un'impronta anonima del computer, nient'altro. La finestra dell
   <li><span class="ui">?</span>: attiva o disattiva i suggerimenti.</li>
   <li>La <strong>lista dei preset</strong>, le sue frecce e i suoi due dadi.</li>
   <li>I <strong>preset di rapporti</strong>: accordi per le otto voci, con i propri dadi. Accanto, <strong>Mutate</strong> e la sua intensità (vedi I dadi).</li>
-  <li><span class="ui">Menu</span>: tema colore, dimensione della finestra, licenza; nell'applicazione autonoma, il suo tempo.</li>
+  <li><span class="ui">Menu</span>: tema colore, dimensione della finestra, la visita guidata (<em>Take the Tour...</em>), questo manuale (<em>User Manual...</em>), licenza; nell'applicazione autonoma, il suo tempo.</li>
   <li>Le <strong>testate delle voci</strong>: rapporto, desintonia, pan, motore, mute, solo, dadi e uno spettro in tempo reale per ogni voce. La colonna scorre fino a V8.</li>
   <li>Il <strong>corpo della voce</strong>: la pagina scelta in 2, per ogni voce.</li>
   <li>Il riquadro <strong>Global / Sub</strong>: intonazione, velocity, guadagno verso gli effetti, fader delle voci, inviluppo master, glide; oppure l'oscillatore Sub.</li>
@@ -154,7 +154,7 @@ In un host comanda il tempo dell'host.</p>
   <tr><td>Tre puntini <span class="ui">⋮</span></td><td>In verticale, accanto a un nome (numero della voce, macro, etichetta XY, pulsante Mod, cartella, tag) o nell'angolo in alto a destra di un grafico (inviluppi, EQ, filtri, Spectron): un clic apre il menu di ciò che si trova lì, lo stesso del clic destro. Ciò che funziona si vede: il clic destro resta una scorciatoia, mai l'unica strada.</td></tr>
   <tr><td>Clic destro</td><td>Il menu del controllo: <em>Set value...</em> e, per ogni collegamento di modulazione che lo raggiunge: Amount +10 %, Amount -10 %, Invert sign, Set amount..., Remove link.</td></tr>
   <tr><td>Passaggio del mouse</td><td>Un fumetto mostra il valore. Con <span class="ui">?</span> attivo, un suggerimento spiega il controllo.</td></tr>
-  <tr><td>SYNC (grafici d'inviluppo)</td><td>In alto a sinistra di ogni grafico d'inviluppo, tranne l'altezza: Attack, Decay e Release diventano valori di nota del tempo (da 0 a 4 battute, terzine e puntate). Ogni tempo prende il valore più vicino, letto a 120 BPM (0,5 s = una semiminima): trascinare un punto passa da un valore all'altro, e le cifre si leggono in valori di nota. Una sorgente di modulazione su Attack o Decay li muove ancora, valore per valore. Spento: tornano i tempi in secondi, invariati.</td></tr>
+  <tr><td>SYNC (grafici d'inviluppo)</td><td>In alto a sinistra di ogni grafico d'inviluppo, tranne l'altezza e Follow: Attack, Decay e Release diventano valori di nota del tempo (da 0 a 4 battute, terzine e puntate). Ogni tempo prende il valore più vicino, letto a 120 BPM (0,5 s = una semiminima): trascinare un punto passa da un valore all'altro, e le cifre si leggono in valori di nota. Una sorgente di modulazione su Attack o Decay li muove ancora, valore per valore. Spento: tornano i tempi in secondi, invariati.</td></tr>
 </table>
 <p>Due tipi di fumetti: il <strong>suggerimento</strong> (a cosa serve un controllo) compare solo quando <span class="ui">?</span> è acceso;
 l'<strong>informazione</strong> (un valore, o ciò che una sorgente di modulazione sta muovendo in quel momento) compare sempre al passaggio del mouse.</p>
@@ -168,7 +168,6 @@ indica lo stato attuale, con il colore o con il testo. Il valore dietro un'etich
   <tr><th>Etichetta</th><th>Un clic...</th></tr>
   <tr><td>Numero della voce (1...8), nella testata della voce e sopra i fader delle voci</td><td>Silenzia la voce. Il numero diventa grigio, e il motore, lo spettro e la pagina della voce impallidiscono; puoi comunque regolarli.</td></tr>
   <tr><td><span class="ui">Sub</span> (sopra il suo fader)</td><td>Accende o spegne il Sub (in grigio quando è spento).</td></tr>
-  <tr><td>Titoli dei riquadri <span class="ui">ATTACK</span>, <span class="ui">WARP 1</span>, <span class="ui">WARP 2</span></td><td>Spengono o accendono quel blocco (titolo pallido quando è spento). Warp conserva la sua modalità.</td></tr>
   <tr><td><span class="ui">Ratio</span> / <span class="ui">Hz</span> (testata della voce)</td><td>La voce segue la tastiera secondo un rapporto, o suona una frequenza fissa.</td></tr>
   <tr><td><span class="ui">Semi</span> (Wave A e B, Logic A e B), <span class="ui">Pitch</span> (Impact, banda di Noise), <span class="ui">Cut</span> (filtro di Attack), <span class="ui">Ratio</span> (Mod e Rate di Mangle)</td><td>Passa alla modalità Hz: l'etichetta diventa <span class="ui">Hz</span> e la casella indica una frequenza. Clicca <span class="ui">Hz</span> per tornare indietro.</td></tr>
   <tr><td><span class="ui">Rate</span> (Chorus, Flange, Phaser, Cloud, Spatial, Drift e Bloom di Motion, Disperse del Mangle, i Mod)</td><td>Tre unità per una velocità: <em>Hz</em>; <em>Sync</em>, un valore di nota del tempo dell'host, che prende il posto del valore; <em>ms</em>, la durata di un ciclo (digita «500» o «2.5 s»). Un clic passa all'unità successiva; i tre puntini, subito dopo la parola, aprono l'elenco <em>Hz / Sync / ms</em>. Ogni unità conserva il suo valore.</td></tr>
@@ -195,7 +194,7 @@ motore <span class="ui">Empty</span> è muta e non consuma nulla.</p>
   <tr><td>Numero della voce</td><td>Clicca per silenziare la voce (diventa grigia, e il suo motore, il suo spettro e la sua pagina impallidiscono). I suoi tre puntini (alla sua destra), o un clic destro: <em>Copy</em> il suono di questa voce, <em>Paste</em> su un'altra voce, <em>Copy to the other voices</em>, <em>Undo paste</em>. Rapporto, desintonia, livello, pan, mute e solo non vengono copiati. Un Exciter di Impact che punterebbe alla voce di destinazione stessa torna su Hit.</td></tr>
   <tr><td>Cuffie</td><td>Solo di questa voce. Una voce in solo suona anche se è silenziata.</td></tr>
   <tr><td>Casella del motore</td><td>Il motore della voce: Add, Impact, Chaos, Logic, Shard, Wave, Sample, Noise o Empty. Clic: l'elenco dei motori (un secondo clic lo chiude); trascinare: li scorre uno per uno.</td></tr>
-  <tr><td>Dado</td><td>Il dado d'oro estrae una texture suonabile per la voce (circuito di dissonanza, Pluck, PM, Spectron con la sua curva, e i suoi due Warp). I suoi tre puntini, accanto: estrarre <em>solo il motore</em> (mai Empty), estrarre <em>tutto</em> su tutto il suo intervallo, o tornare indietro (la texture, o il motore di prima). Clic destro sul dado: torna com'era.</td></tr>
+  <tr><td>Dado</td><td>Il dado d'oro estrae una texture suonabile per la voce (circuito di dissonanza, Pluck, PM, Spectron con la sua curva, i suoi due Warp e Mangle). I suoi tre puntini, accanto: estrarre <em>solo il motore</em> (mai Empty), estrarre <em>tutto</em> su tutto il suo intervallo, o tornare indietro (la texture, o il motore di prima). Clic destro sul dado: torna com'era.</td></tr>
   <tr><td>Ratio</td><td>Altezza della voce come multiplo della nota: 1 = la nota, 2 = un'ottava sopra, 1,5 = una quinta (da 0,1 a 8). Trascina una cifra in alto o in basso per cambiarla (<kbd>Maiusc</kbd>: passi fini), clicca per digitare un valore. Rilascia qui una sorgente di modulazione per modulare l'altezza di questa sola voce, in semitoni. Clicca l'etichetta <span class="ui">Ratio</span>, o clic destro sulla casella, per una <strong>frequenza fissa</strong> (da 10 a 999,9 Hz): la voce ignora la tastiera, per un drone, una cassa o un tom. Pitch, desintonia e inviluppo di altezza continuano a muoverla. I tre puntini, subito dopo la parola, aprono la stessa scelta.</td></tr>
   <tr><td>ct (V Detune)</td><td>Desintona la voce rispetto al suo rapporto, qualunque sia il motore (fino a 2 semitoni in entrambe le direzioni). Pochi cent rispetto alle altre voci: battono e l'accordo respira. Un clic sull'unità (<span class="ui">ct</span>, nel colore d'accento), o un clic destro: desintonia in <strong>Hz</strong> (fino a 20 Hz in entrambe le direzioni), lo stesso battimento su ogni nota, mentre i cent battono più in fretta salendo sulla tastiera.</td></tr>
   <tr><td>Pan</td><td>Pan della voce. Doppio clic: al centro. L'impostazione <span class="ui">Stereo</span> di Spatial allarga o restringe tutte le voci insieme.</td></tr>
@@ -220,7 +219,7 @@ cambia le note dell'accordo, mai il suono. La lista contiene anche accordi integ
 <!-- ============================================================ -->
 <h2 id="engines">7. I motori</h2>
 <p>La pagina <span class="ui">Engine</span> mostra la casella del motore di ogni voce. Ogni motore ha un <span class="ui">Vol</span> (il suo livello nella
-voce) e un <span class="ui">KeyT</span> (key tracking: a 100 il motore segue la nota; a 0 resta vicino al C4 qualunque cosa suoni, un'altezza
+voce) e un <span class="ui">KeyT</span> (key tracking: a 100 il motore segue la nota; a 0 resta vicino al C3 qualunque cosa suoni, un'altezza
 o una texture fissa; nel mezzo la segue di meno). Diversi controlli di altezza hanno una <strong>modalità Hz</strong>: clicca l'etichetta
 (<span class="ui">Semi</span>, <span class="ui">Pitch</span> o <span class="ui">Cut</span>) per impostare invece una frequenza fissa, cliccala di nuovo per tornare indietro.
 In modalità Hz la rotella del mouse dà passi fini.</p>
@@ -354,7 +353,7 @@ fino a 256 frame), anche in sottocartelle, poi clicca su un grafico di tabella &
   <tr><td>Spray</td><td>Grain: spostamento casuale di ogni grano (0 = pulito, 100 % = ovunque nel file).</td></tr>
   <tr><td>Grain, Density</td><td>Grain: lunghezza di ogni grano (ms) e grani al secondo.</td></tr>
   <tr><td>Length, Fade</td><td>One-shot (al posto di Scan e Spray): quanto suona, e la dissolvenza alla fine.</td></tr>
-  <tr><td>Pitch, KeyT</td><td>Sul C4 il file suona alla sua altezza originale. KeyT 0: mantiene l'altezza del file.</td></tr>
+  <tr><td>Pitch, KeyT</td><td>Sul C3 il file suona alla sua altezza originale. KeyT 0: mantiene l'altezza del file.</td></tr>
   <tr><td>Detune</td><td>Desintonia casuale di ogni grano (un chorus, poi uno sciame). One-shot: sinistra e destra si allontanano.</td></tr>
   <tr><td>Reverse</td><td>Quota di grani suonati all'indietro. One-shot: sopra il 50 % il segmento suona all'indietro.</td></tr>
   <tr><td>Width</td><td>Distribuisce i grani (o le due letture one-shot) nel campo stereo.</td></tr>
@@ -396,10 +395,10 @@ PM esiste per Add, Wave, Logic e Shard; una pagina che non si applica a un motor
 <table>
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
   <tr><td>Lista dei file</td><td>I file one-shot. <em>Off</em>: lo strato è muto. Dado d'oro: un altro file; rosa: Start, Length, Fade e Pitch.</td></tr>
-  <tr><td>Grafico</td><td>Il file e, in ciano, ciò che suona sul C4. Trascina lateralmente: Start.</td></tr>
+  <tr><td>Grafico</td><td>Il file e, in ciano, ciò che suona sul C3. Trascina lateralmente: Start.</td></tr>
   <tr><td>Start, Length, Fade</td><td>Dove inizia la riproduzione, quanto suona, la dissolvenza alla fine.</td></tr>
   <tr><td>Route</td><td><em>Post</em>: aggiunto dopo l'inviluppo della voce, senza i suoi effetti -- il clic resta intero anche con un attacco lento. <em>Pre</em>: miscelato con il motore prima dei suoi effetti e dei Warp -- prende il colore e l'inviluppo della voce. La pagina Punch tratta anche lo strato Post.</td></tr>
-  <tr><td>Pitch, KeyT</td><td>Sul C4 il file suona alla sua altezza originale; KeyT 0 la mantiene lì.</td></tr>
+  <tr><td>Pitch, KeyT</td><td>Sul C3 il file suona alla sua altezza originale; KeyT 0 la mantiene lì.</td></tr>
   <tr><td>Gain, Vol</td><td>Guadagno per pareggiare il file a orecchio (0 dB = il file come è stato registrato), poi il livello dello strato.</td></tr>
   <tr><td>Filter, Cut, Res</td><td>Off, LP, BP o HP sullo strato; frequenza di taglio in semitoni rispetto alla voce (modalità Hz sull'etichetta). Un BP stretto trasforma un clic in un ping.</td></tr>
 </table>
@@ -437,7 +436,7 @@ PM esiste per Add, Wave, Logic e Shard; una pagina che non si applica a un motor
 <figure><img src="img/page-warp.webp" alt="Pagina Warp"></figure>
 <p>Due slot di warp per voce, dopo il suo motore; Warp 2 segue Warp 1. Le schede <span class="ui">Warp 1</span> e
 <span class="ui">Warp 2</span> a sinistra mostrano uno slot alla volta (ogni voce ricorda il proprio); il punto di una scheda si accende quando
-il suo slot non è su Off. Clicca il titolo WARP 1 / WARP 2 per accendere o spegnere uno slot (le sue impostazioni vengono conservate).</p>
+il suo slot non è su Off. Metti il suo Mode su Off per spegnere uno slot.</p>
 <table>
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
   <tr><td>Grafico</td><td>La curva del warp: ingresso in orizzontale, uscita in verticale.</td></tr>
@@ -449,7 +448,7 @@ il suo slot non è su Off. Clicca il titolo WARP 1 / WARP 2 per accendere o speg
   <tr><td>Depth</td><td>0: nessuna banda, tutto il suono viene deformato. Fino a 96 dB: viene deformata solo la banda.</td></tr>
   <tr><td>Out</td><td>Fuori dalla banda: <em>Keep</em> mantiene la voce com'era, <em>Cut</em> la taglia (con Amount al 100 % si sente solo la banda deformata).</td></tr>
   <tr><td>Dadi</td><td>Ogni slot ha la propria coppia. Oro: un warp suonabile (una vera modalità, Amount e Shape addomesticati, una banda su un'armonica, Keep). Rosa: tutte le modalità, sorgenti e impostazioni della banda, Off e Cut compresi. La freccia, o un clic destro: torna allo slot com'era prima del lancio. Il dado d'oro della testata della voce estrae entrambi gli slot.</td></tr>
-  <tr><td>Init</td><td>Riporta ogni impostazione Warp di questa voce al valore predefinito: entrambi gli slot, qualunque sia quello visibile. I loro on / off restano.</td></tr>
+  <tr><td>Init</td><td>Riporta ogni impostazione Warp di questa voce al valore predefinito: entrambi gli slot, qualunque sia quello visibile.</td></tr>
 </table>
 
 <h3 id="pg-mangle">Mangle</h3>
@@ -563,7 +562,7 @@ Drive; Disperse Freq, Sweep, Rate e Mix; Stutter Chance e Speed; Rate Ratio, Hz 
 <table>
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
   <tr><td>Grafico dell'inviluppo</td><td>Trascina i punti: Attack e Release in orizzontale (tempo), la fine del Decay in orizzontale e in verticale (Sustain), il plateau in verticale. Rotella, clic destro o i tre puntini (in alto a destra): la curva dei segmenti, copia / incolla l'inviluppo. <kbd>Maiusc</kbd>: passi fini. Le cifre indicano A / D / S / R / curva. Rilascia una sorgente di modulazione su Attack o Decay per modularli. Il punto di Attack si sposta anche in verticale: il <em>picco</em> che l'attacco raggiunge (Peak, 1 = pieno). Sotto il Sustain, l'inviluppo risale verso di esso dopo l'attacco. Modella solo l'inviluppo; la pagina Punch doma il colpo contenuto nel suono stesso.</td></tr>
-  <tr><td>Link</td><td>Gli inviluppi collegati si muovono insieme: ne cambi uno, gli altri seguono. Collegare una voce le assegna l'inviluppo di quelle già collegate.</td></tr>
+  <tr><td>Link</td><td>Gli inviluppi collegati si muovono insieme: ne cambi uno, gli altri seguono. Collegare una voce le assegna l'inviluppo di quelle già collegate. Solo la forma è comune: ogni voce mantiene il proprio SYNC.</td></tr>
   <tr><td>Free / Retrig</td><td>Quando vengono impostate le fasi iniziali delle parziali: solo dopo che il suono si è spento (Free) o a ogni nota (Retrig) -- anche su note sovrapposte, senza clic.</td></tr>
   <tr><td>Ph Align</td><td>0 = le fasi com'erano, 1 = esattamente l'obiettivo di Ph Curve.</td></tr>
   <tr><td>Ph Curve</td><td>Forma delle fasi iniziali: 0 = tutte allineate (un clic netto), &plusmn;1 = distribuite sul periodo.</td></tr>
@@ -602,6 +601,7 @@ Drive; Disperse Freq, Sweep, Rate e Mix; Stutter Chance e Speed; Rate Ratio, Hz 
   <tr><td>Legato</td><td>On: una nota suonata mentre un'altra è tenuta cambia solo l'altezza; gli inviluppi non ripartono.</td></tr>
   <tr><td>Always / Legato only</td><td>Quando scivola il glide: a ogni nota, o solo su una nota suonata mentre un'altra è tenuta.</td></tr>
   <tr><td>Glide</td><td>Ogni nuova nota scivola dall'altezza precedente in questo tempo (fino a 2 s). Off: salta.</td></tr>
+  <tr><td>Key, From</td><td>Abbassa il livello suonando più in alto, fino a 12 dB per ottava sopra la nota di From. Agisce prima degli effetti: le note alte saturano anche meno. Key Off: non cambia nulla.</td></tr>
 </table>
 
 <h3>Sub</h3>
@@ -612,7 +612,7 @@ Drive; Disperse Freq, Sweep, Rate e Mix; Stutter Chance e Speed; Rate Ratio, Hz 
   <tr><td>On</td><td>Accende o spegne il Sub (cliccare il nome del suo fader fa lo stesso).</td></tr>
   <tr><td>Wave (grafico)</td><td>Sine, Triangle, Pulse o Sawtooth. Trascina il grafico lateralmente per cambiarla.</td></tr>
   <tr><td>Oct, Semi, Fine</td><td>Ottava sotto la nota (da 0 a -3), trasposizione (&plusmn;48 semitoni oltre a Oct), intonazione fine in cent.</td></tr>
-  <tr><td>KeyT</td><td>100: segue la nota. 0: resta vicino al C4.</td></tr>
+  <tr><td>KeyT</td><td>100: segue la nota. 0: resta vicino al C3.</td></tr>
   <tr><td>Vol</td><td>Livello del Sub.</td></tr>
   <tr><td>Warmth</td><td>Accende il circuito del Sub: un drive, poi un passa-basso a 24 dB/ott. Neutro finché non giri un'impostazione.</td></tr>
   <tr><td>Drive, LP, Res</td><td>Saturazione (nessun effetto su Pulse), passa-basso da 30 Hz a 20 kHz, risonanza.</td></tr>
@@ -622,8 +622,8 @@ Drive; Disperse Freq, Sweep, Rate e Mix; Stutter Chance e Speed; Rate Ratio, Hz 
 <!-- ============================================================ -->
 <h2 id="eqf">10. EQ's/Filters</h2>
 <figure><img src="img/eq-filters.webp" alt="Scheda EQ's/Filters"></figure>
-<p>Quattro EQ (A-D), quattro filtri (F1-F4), Modal e Warmth. La barra a sinistra mostra una pagina; l'interruttore su ogni pulsante della barra accende
-o spegne quello stadio (accenderlo apre anche la sua pagina). Spento: nulla viene calcolato.</p>
+<p>Quattro EQ (A-D), quattro filtri (F1-F4), Modal e Warmth. Tre pannelli si mostrano insieme, in un'area che scorre: un EQ, un filtro (o Modal) e Warmth. La barra a sinistra sceglie quale EQ e quale filtro; l'interruttore su ogni pulsante della barra accende
+o spegne quello stadio (accenderlo lo mostra anche). Spento: nulla viene calcolato.</p>
 <p><strong>Trascina un pulsante della barra in alto o in basso per cambiare l'ordine</strong> (la maniglia a sei punti, in fondo al pulsante, lo ricorda): il suono attraversa questi dieci moduli nell'ordine dell'elenco,
 ovunque siano instradati (un solo ordine per le voci, i gruppi, Voices e All). L'ordine predefinito è EQ A-D, F1-F4, Warmth, Modal. L'ordine
 viene salvato con il preset.</p>
@@ -697,6 +697,8 @@ e <span class="ui">Init</span> (tutte le impostazioni tornano ai valori predefin
 lo accende o lo spegne (accenderlo apre anche la pagina). <strong>Trascina un pulsante in alto o in basso per cambiare l'ordine</strong> (la maniglia a sei punti, in fondo ai pulsanti che si spostano, lo ricorda): il suono attraversa
 gli effetti nell'ordine dell'elenco. Due posizioni speciali: in cima all'elenco, Dist viene prima del Warmth; in fondo,
 Sidechain viene dopo Spatial, subito prima di Dynamics.</p>
+<p><strong>FX Route</strong> (in alto nella scheda): ciò che entra negli effetti. All: tutto. Voices: tutto tranne il Sub. Una voce o un gruppo: solo quello. Il resto evita il Crush, gli EQ's/Filters instradati su All o Voices e gli FX, e si unisce prima di Dynamics.</p>
+<p><strong>I dadi della scheda FX.</strong> Oro: due o tre effetti di tempo e spazio (Reverb, Delay, Chorus, Flange, Phaser, Prism, Cloud, Lush, Taps, Disperse), gli altri spenti. Rosa: tutti gli effetti, Dist e Crush compresi, ciascuno una volta su due, su tutta la sua gamma. Clic destro su un dado: indietro.</p>
 <p><span class="ui">FX On / FX Off</span> silenzia tutti gli effetti insieme, per confrontare con e senza (Spatial, Dynamics e il Limiter
 continuano a funzionare). Non viene salvato con il preset.</p>
 <p>Sotto le pagine, il <strong>monitor di uscita</strong>: lo spettro di ciò che esce da Comma (con il tetto del Limiter, che puoi
@@ -720,7 +722,7 @@ Il riquadro ha lo stesso posto e la stessa misura per tutti e otto: da un effett
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
   <tr><td>Bitcrush</td><td>On / off.</td></tr>
   <tr><td>Bits</td><td>Profondità in bit, da 16 fino a 1.</td></tr>
-  <tr><td>Down Sample</td><td>Mantiene ogni campione per questo numero di campioni (da 1 a 50, frazioni ammesse): aliasing, un anello lo-fi.</td></tr>
+  <tr><td>Down</td><td>Mantiene ogni campione per questo numero di campioni (da 1 a 50, frazioni ammesse): aliasing, un anello lo-fi.</td></tr>
   <tr><td>Mix</td><td>Da asciutto a completamente "crushato".</td></tr>
   <tr><td>Band, Res</td><td>Passa-alto e passa-basso sul suono "crushato", prima del Mix: avvicinali per ottenere un passa-banda. Off alle estremità. Res: la risonanza di entrambi i bordi, da dolce a molto stretta.</td></tr>
   <tr><td>Tabella dei bit</td><td>I 16 bit, il più significativo a sinistra: clicca una cella per forzare quel bit a zero (trascina per dipingere).</td></tr>
@@ -745,7 +747,7 @@ Il riquadro ha lo stesso posto e la stessa misura per tutti e otto: da un effett
 
 <h3>Filter FX</h3>
 <figure><img src="img/fx-filterfx.webp" alt="Filter FX"></figure>
-<p>Lo stesso filtro di F1-F4, collocato nella barra. Il suo inviluppo è quello di F1, con un proprio <span class="ui">Amount</span>.</p>
+<p>Lo stesso filtro di F1-F4, collocato nella barra. Ha il proprio inviluppo, con il suo <span class="ui">Amount</span>.</p>
 
 <h3>Disperse</h3>
 <p>Una lunga catena di filtri passa-tutto accordati su una frequenza: ogni transiente viene stirato in un "piou".</p>
@@ -897,7 +899,7 @@ prima degli effetti.</p>
   <tr><td>Low Byp</td><td>Sotto questa frequenza le voci tornano al centro.</td></tr>
   <tr><td>Width</td><td>Ogni lato scivola verso una propria copia rimescolata: molto ampio al 100 %; la somma mono si assottiglia.</td></tr>
   <tr><td>M/S</td><td>Una copia rimescolata del centro aggiunta a sinistra e sottratta a destra: la somma mono conserva l'originale.</td></tr>
-  <tr><td colspan="2"><strong>Width &amp; M/S motion</strong>: le tre impostazioni sotto questo titolo muovono il rimescolamento di Width e M/S, e nient'altro.</td></tr>
+  <tr><td colspan="2"><strong>MOTION</strong>: le tre impostazioni di questo riquadro muovono il rimescolamento di Width e M/S, e nient'altro.</td></tr>
   <tr><td>Drift</td><td>L'immagine di Width e M/S deriva lentamente, banda per banda: il suono oscilla dolcemente tra sinistra e destra (ottimo sulle percussioni e sui suoni brevi). Gli attacchi restano puliti. 0 = fermo.</td></tr>
   <tr><td>Rate</td><td>Velocità di Drift, da 0,05 a 2 Hz. Veloce e con un Drift ampio, comincia a suonare come un chorus. La parola Rate passa anche a Sync o ms.</td></tr>
   <tr><td>Shape</td><td>Sine: onde morbide e regolari. Random: ogni onda scivola verso un nuovo valore estratto a caso.</td></tr>
@@ -947,7 +949,7 @@ nome e guadagno, e le sue cuffie.</p>
 <h3>Il modo più rapido: trascina e rilascia</h3>
 <p>Trascina un qualsiasi <strong>pulsante Mod</strong> (la barra a sinistra della scheda Modulation, o le scorciatoie Mod in basso a destra delle altre
 schede), un'<strong>etichetta di macro</strong> (M1-M8) o un'<strong>etichetta XY</strong> su un controllo. Durante il trascinamento, passare sopra una scheda o un pulsante
-di pagina la apre; il controllo sotto il cursore si illumina. Al rilascio viene creato un collegamento al 100 %. Un controllo che non si può modulare (le rotelle della tastiera, le soglie di Dynamics...) lo dice al rilascio, e nessun collegamento viene creato.</p>
+di pagina la apre; il controllo sotto il cursore si illumina. Al rilascio viene creato un collegamento al 100 %. Un controllo che non si può modulare (le rotelle della tastiera, le soglie di Dynamics...) lo dice al rilascio, e nessun collegamento viene creato. Una macro non può modulare un'altra macro.</p>
 <p>Un controllo modulato mostra un arco bianco (la portata dei suoi collegamenti) e un punto colorato per ogni sorgente. Per cambiare la quantità, <strong>trascina l'arco bianco</strong> di una manopola, o la sottile banda bianca di una casella (sul bordo superiore; su una casella verticale, sul bordo sinistro)
 (verso l'alto o a destra: di più; <kbd>Maiusc</kbd>: passi fini; più collegamenti: il più forte), o fai clic destro sul
 controllo: Amount &plusmn;10 %, Invert sign, Set amount..., Remove link. Passa il mouse su un pulsante Mod, una macro o un'etichetta XY per vedere tutto ciò che muove.</p>
@@ -1004,7 +1006,7 @@ controllo. Una scorciatoia in uso si illumina; passaci sopra con il mouse per le
 visibile). La <strong>rotella del pitch</strong> torna al centro da sola; la <strong>rotella di modulazione</strong> resta dove la lasci (segue il
 CC1 della tua tastiera MIDI; instradala con la sorgente <em>Mod Wheel</em>). Le due piccole caselle impostano l'estensione del bend verso l'alto e verso il basso (in
 semitoni).</p>
-<p>La tastiera si apre su C1 e scorre da C0 a C8 (C2 = nota MIDI 48, 130,81 Hz, come in Bitwig). Trascina oltre il suo bordo sinistro o destro per farla scorrere, più lontano più veloce; scorre anche con la rotella del mouse. Le frecce alle due estremità si accendono quando ci sono altre note da quella parte: clicca una per saltare di un'ottava. Sulla tastiera del computer, A suona C2, W C#2, S D2... fino a K, C3. <span class="ui">Vel 78</span>: acceso, ogni tasto della tastiera a schermo suona a 78,7 % di velocity (il valore predefinito di Bitwig), ovunque clicchi; spento, più in alto clicchi su un tasto, più piano suona. Un controller MIDI mantiene la propria velocity.</p>
+<p>La tastiera si apre su C1 e scorre da C0 a C8 (C2 = nota MIDI 48, 130,81 Hz, come in Bitwig). Trascina oltre il suo bordo sinistro o destro per farla scorrere, più lontano più veloce; scorre anche con la rotella del mouse. Le frecce alle due estremità si accendono quando ci sono altre note da quella parte: clicca una per saltare di un'ottava. Sulla tastiera del computer, A suona C2, W C#2, S D2... fino a K, C3, poi O, L, P e ; fino a E3. <span class="ui">Vel 78</span>: acceso, ogni tasto della tastiera a schermo suona a 78,7 % di velocity (il valore predefinito di Bitwig), ovunque clicchi; spento, più in alto clicchi su un tasto, più piano suona. Un controller MIDI mantiene la propria velocity.</p>
 <p>Il pulsante verticale <span class="ui">Hold</span> tiene la nota: finché è acceso, i rilasci dei tasti (dalla tastiera sullo schermo o dal MIDI) restano in attesa e si applicano
 quando si spegne; un tasto ancora premuto continua a suonare. Il <strong>pedale di sustain</strong> (CC64) fa lo stesso finché è premuto, e
 accende Hold. Hold resta acceso quando passate a M o C: le note continuano a suonare, e K resta acceso.</p>
@@ -1016,7 +1018,7 @@ accende Hold. Hold resta acceso quando passate a M o C: le note continuano a suo
 <p>Otto passi. Clicca il numero di un passo per attivarlo o disattivarlo, il suo grado per scegliere da I a VII della scala, e sotto per scegliere l'accordo
 (Major, Minor, Dim, Aug, Sus2, Sus4, 6, m6, 7, Maj7, m7, m7b5, dim7, 9, m9, Maj9, add9, o un preset di rapporti). Con
 <span class="ui">Prog</span> attivo, ogni nota che suoni prende il passo attivo successivo: spostata del suo grado, suonata con il suo accordo. Salvata con il
-preset.</p>
+preset. Il menu di un accordo contiene anche <em>Prog</em>: progressioni già pronte, e le tue (Save, Save As...), che riempiono i passi a partire da questo; <em>Clear Step</em> svuota il passo.</p>
 
 <h3>Scala</h3>
 <p><span class="ui">Scale</span> in alto: scegli una tonica (da C a B) e una scala (Off, Major, Minor, Harmonic Minor, Dorian, Phrygian, Lydian,
@@ -1068,11 +1070,13 @@ Da <em>DeFaUlT</em> non viene ripreso nulla.</p>
   <tr><td>CurvePresets, SpectronPresets, SidechainPresets</td><td>Curve di modulazione, curve di Spectron, forme di Sidechain.</td></tr>
   <tr><td>Wavetables</td><td>Tabelle per Wave e Shard (e le tabelle create da Capture).</td></tr>
   <tr><td>Samples</td><td>File WAV per Sample, Noise (modalità Sample) e Attack, e ciò che Rec registra.</td></tr>
+  <tr><td>Recipes</td><td>Le ricette dei motori (Impact, Noise, Sample).</td></tr>
+  <tr><td>ProgressionPresets</td><td>Progressioni di accordi.</td></tr>
 </table>
 <p>Il pulsante <span class="ui">Bank folder</span> (scheda Presets) sposta l'intero banco altrove (un disco cloud, un disco esterno), torna a
 <code>Documents\Comma</code>, o lo mostra in Esplora risorse. Può anche aggiungere cartelle Wavetables e Samples supplementari. Un preset memorizza i
 <em>nomi</em> delle sue tabelle e dei suoi campioni: condividi quei file insieme al preset.</p>
-<p>Non salvati con i preset (conservati su questo computer): tema, dimensione della finestra, suggerimenti, modalità del misuratore, FX On/Off, Hold, Vel 78, il tempo dell'applicazione autonoma.</p>
+<p>Non salvati con i preset (conservati su questo computer): tema, dimensione della finestra, suggerimenti, modalità del misuratore, Vel 78, il tempo dell'applicazione autonoma. FX On/Off e Hold non vengono conservati affatto: a ogni caricamento di Comma, FX è su On e Hold è spento.</p>
 
 <!-- ============================================================ -->
 <h2 id="dice">16. I dadi</h2>
@@ -1086,8 +1090,8 @@ Da <em>DeFaUlT</em> non viene ripreso nulla.</p>
 </ul>
 <p>Li trovi sulla lista dei preset, sui preset di rapporti, su ogni testata di voce, sui motori Add, Chaos e Logic, sulle liste di Impact, Noise, Sample
 e Attack, su Spectron, ogni slot di Warp, ogni blocco del Mangle, ogni banco di EQ e di filtri, le forme di Sidechain, le curve di modulazione e il
-sequencer Step.</p>
-<p><strong>Mutate</strong> è il cugino gentile dei dadi: invece di estrarre un altro suono, sposta di poco ogni controllo continuo della patch attorno al suo valore. Il box accanto dice di quanto: <em>Subtle</em>, <em>Medium</em> o <em>Wild</em>. Sotto, un <strong>orientamento</strong>: <em>Electrize</em> (cyber, techno, new wave) muta come Medium, poi spinge il suono in quella direzione. Liste, commutatori, motori, instradamenti, rapporti, intonazioni, livelli di uscita e i due controlli di velocity non si muovono mai; l'inviluppo master si muove solo in Wild. E un controllo lasciato a zero o a un estremo della sua corsa resta lì: ciò che hai spento resta spento. Clicca ancora per allontanarti di più; clic destro: i valori di prima dell'ultima mutazione. Il cambiamento avviene durante un breve silenzio (circa 75 ms): una nota tenuta non salta.</p>
+sequencer Step; e la scheda FX ha la sua coppia (vedi gli effetti).</p>
+<p><strong>Mutate</strong> è il cugino gentile dei dadi: invece di estrarre un altro suono, sposta di poco ogni controllo continuo della patch attorno al suo valore. Il box accanto dice di quanto: <em>Subtle</em>, <em>Medium</em> o <em>Wild</em>. Sotto, un <strong>orientamento</strong>: <em>Electrize</em> (cyber, techno, new wave) muta come Medium, poi spinge il suono in quella direzione. Liste, commutatori, motori, instradamenti, rapporti, intonazioni, livelli di uscita, il Limiter, le macro, il pad XY, l'intervallo del pitch bend e i due controlli di velocity non si muovono mai; l'inviluppo master si muove solo in Wild. E un controllo lasciato a zero o a un estremo della sua corsa resta lì: ciò che hai spento resta spento. Clicca ancora per allontanarti di più; clic destro: i valori di prima dell'ultima mutazione. Il cambiamento avviene durante un breve silenzio (circa 75 ms): una nota tenuta non salta.</p>
 
 <!-- ============================================================ -->
 <h2 id="ref">17. Riferimento rapido</h2>
