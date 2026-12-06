@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labo Noir · HavFun Audio</title>
+<meta name="description" content="Labo Noir is a synthesizer for Windows, in development: you build a sound like a chemical reaction, with vials on the spectrum, reactors, molecules and an alembic.">
+<meta property="og:title" content="Labo Noir · HavFun Audio">
+<meta property="og:description" content="Labo Noir is a synthesizer for Windows, in development: you build a sound like a chemical reaction, with vials on the spectrum, reactors, molecules and an alembic.">
+<meta property="og:image" content="images/labonoir/bench.webp">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>:root { --accent: #00E5FF; --fond: #0A1116; }</style>
+</head>
+<body>
+<header class="entete">
+  <a class="marque marque-texte" href="index.html"><strong>HavFun</strong> Audio</a>
+  <nav aria-label="Products"><a href="comma.html">Comma</a><a href="inner.html">Inner</a><a href="labonoir.html" aria-current="page">Labo Noir</a><a href="sonic9.html">Sonic 9</a></nav>
+  
+</header>
+<main>
+
+<section class="haut">
+  <p class="slogan">Chemical synthesizer · coming soon</p>
+  <h1>Labo Noir<span class="sous-titre">A sound built like a reaction</span></h1>
+  <div class="intro"><p><strong>Labo Noir</strong> turns synthesis into a chemistry lab. A source wave feeds the reactors; in each reactor, vials sit on the spectrum and take their own band of the sound to ring it, shift it or fill it with noise. Two vials close together react with each other, a burner heats them up, and it all ends in the alembic, with its effects.</p>
+<p>Almost every gesture is made on the drawing itself: drag a vial, heat it, look inside with the magnifier and tie its atoms into a molecule.</p>
+<p>It is still in the lab. Write to us to hear when it is out.</p></div>
+  <div class="boutons"><span class="bouton inactif">Coming soon</span><a class="bouton plein" href="mailto:contact@havfunaudio.com?subject=Labo%20Noir%20release">Tell me when it is out</a></div>
+  <p class="petit">Windows 10 / 11 (64-bit) · VST3 plugin and standalone application</p>
+  <div class="carrousel auto"><div class="cadre"><figure class="vue active"><img src="images/labonoir/bench.webp" alt="Labo Noir, Bench page" width="1224" height="745" loading="eager"><figcaption><strong>Bench</strong> · the source, a reactor and the alembic, from left to right</figcaption></figure>
+<figure class="vue"><img src="images/labonoir/source.webp" alt="Labo Noir, Source page" width="1224" height="745" loading="lazy"><figcaption><strong>Source</strong> · draw the wave, or paint its harmonics</figcaption></figure>
+<figure class="vue"><img src="images/labonoir/reactor.webp" alt="Labo Noir, Reactor page" width="1224" height="745" loading="lazy"><figcaption><strong>Reactor</strong> · three vials on the spectrum, heated by their burners</figcaption></figure>
+<figure class="vue"><img src="images/labonoir/molecule.webp" alt="Labo Noir, Molecule page" width="1224" height="745" loading="lazy"><figcaption><strong>Molecule</strong> · the atoms of a vial, to pitch, weigh and tie</figcaption></figure>
+<figure class="vue"><img src="images/labonoir/modulation.webp" alt="Labo Noir, Modulation page" width="1224" height="745" loading="lazy"><figcaption><strong>Modulation</strong> · an LFO seen through the magnifier</figcaption></figure>
+<figure class="vue"><img src="images/labonoir/alembic.webp" alt="Labo Noir, Alembic page" width="1224" height="745" loading="lazy"><figcaption><strong>Alembic</strong> · the effects: Press and its passes</figcaption></figure><button type="button" class="fleche prec" aria-label="Previous">‹</button><button type="button" class="fleche suiv" aria-label="Next">›</button><span class="compteur">1 / 6</span></div><div class="miniatures"><button type="button" aria-label="Bench"><img src="images/labonoir/bench.webp" alt="" loading="lazy" width="1224" height="745"><span>Bench</span></button><button type="button" aria-label="Source"><img src="images/labonoir/source.webp" alt="" loading="lazy" width="1224" height="745"><span>Source</span></button><button type="button" aria-label="Reactor"><img src="images/labonoir/reactor.webp" alt="" loading="lazy" width="1224" height="745"><span>Reactor</span></button><button type="button" aria-label="Molecule"><img src="images/labonoir/molecule.webp" alt="" loading="lazy" width="1224" height="745"><span>Molecule</span></button><button type="button" aria-label="Modulation"><img src="images/labonoir/modulation.webp" alt="" loading="lazy" width="1224" height="745"><span>Modulation</span></button><button type="button" aria-label="Alembic"><img src="images/labonoir/alembic.webp" alt="" loading="lazy" width="1224" height="745"><span>Alembic</span></button></div></div>
+</section>
+<section class="bloc"><h2>What's inside</h2><div class="grille"><article class="carte"><h3>Reactors and vials</h3><p>Reactors in a chain, three vials each: Ring, Shift, Noise and more, each one working on its own band of the spectrum.</p></article>
+<article class="carte"><h3>Molecules</h3><p>Look inside a vial: its atoms are partials you pitch, weigh and tie together into bonds, stretched until they turn inharmonic.</p></article>
+<article class="carte"><h3>Chemical modulation</h3><p>LFOs, envelopes, steps and chemical randoms: drag a pipe from a modulator to any setting and watch it move.</p></article>
+<article class="carte"><h3>The alembic</h3><p>Filter, Press with its passes, Motion, Delay, Room, EQ and Limit, in the order you choose.</p></article></div></section>
+
+
+
+<script>
+document.querySelectorAll('.carrousel').forEach(function (c) {
+  var vues = c.querySelectorAll('.vue'), minis = c.querySelectorAll('.miniatures button');
+  var compteur = c.querySelector('.compteur'), i = 0, minuteur = null;
+  function montrer(n) {
+    vues[i].classList.remove('active'); if (minis[i]) minis[i].classList.remove('active');
+    i = (n + vues.length) % vues.length;
+    vues[i].classList.add('active'); compteur.textContent = (i + 1) + ' / ' + vues.length;
+    if (minis[i]) { minis[i].classList.add('active'); minis[i].parentNode.scrollTo({left: minis[i].offsetLeft - minis[i].parentNode.clientWidth / 2 + minis[i].clientWidth / 2, behavior: 'smooth'}); }
+  }
+  c.querySelector('.prec').onclick = function () { montrer(i - 1); };
+  c.querySelector('.suiv').onclick = function () { montrer(i + 1); };
+  minis.forEach(function (b, n) { b.onclick = function () { montrer(n); }; });
+  if (minis[0]) minis[0].classList.add('active');
+  if (c.classList.contains('auto') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var lancer = function () { clearInterval(minuteur); minuteur = setInterval(function () { montrer(i + 1); }, 4000); };
+    c.onmouseenter = function () { clearInterval(minuteur); };
+    c.onmouseleave = lancer;
+    lancer();
+  }
+});
+document.querySelectorAll('.lecteur').forEach(function (l) {
+  var audio = l.querySelector('audio'), titre = l.querySelector('.titre-cours'), boutons = l.querySelectorAll('.liste button'), i = 0;
+  function jouer(n) {
+    boutons[i].classList.remove('active'); i = n; boutons[i].classList.add('active');
+    audio.src = boutons[i].dataset.src; titre.textContent = boutons[i].lastChild.textContent; audio.play();
+  }
+  boutons[0].classList.add('active');
+  boutons.forEach(function (b, n) { b.onclick = function () { jouer(n); }; });
+  audio.onended = function () { if (i + 1 < boutons.length) jouer(i + 1); };
+});
+</script>
+
+</main>
+<footer class="pied">
+  <div>© 2026 HavFun Audio · <a href="mailto:contact@havfunaudio.com">contact@havfunaudio.com</a></div>
+  <div><a href="comma.html">Comma</a><a href="inner.html">Inner</a><a href="labonoir.html">Labo Noir</a><a href="sonic9.html">Sonic 9</a><a href="legal.html">Legal notice</a><a href="terms.html">Terms of sale</a><a href="eula.html">Comma license</a><a href="inner-license.html">Inner license</a><a href="sonic9-license.html">Sonic 9 license</a></div>
+</footer>
+</body>
+</html>
