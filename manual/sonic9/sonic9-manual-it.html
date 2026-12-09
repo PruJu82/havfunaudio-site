@@ -73,7 +73,7 @@ e un limiter fissa il picco finale. Tutto è mono, fatto per stare sotto una tra
   <li><span class="ui">Theme</span>: il colore d'accento e lo sfondo (TR Grey, Black, mimetiche, zebrature, TR Silver). Tema, sfondo
   e dimensione della finestra appartengono al tuo computer, non ai preset.</li>
   <li><span class="ui">Menu</span>: la dimensione della finestra (dal 60 % al 200 %; puoi anche trascinare l'angolo), la cartella dei banchi e questo manuale.</li>
-  <li>A destra, su entrambe le schede: il <strong>Limiter</strong>, il misuratore e <span class="ui">TRIGGER</span>.</li>
+  <li>A destra, ogni scheda ha il suo <strong>Limiter</strong>, il suo misuratore e il suo <span class="ui">TRIGGER</span>: le stesse impostazioni, collocate per quella scheda. Sonic 9 si apre sempre su KICK.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -85,7 +85,7 @@ e un limiter fissa il picco finale. Tutto è mono, fatto per stare sotto una tra
   <tr><td>Doppio clic</td><td>Torna al valore predefinito.</td></tr>
   <tr><td>Triplo clic</td><td>Torna al valore predefinito <em>e</em> permette di digitare un valore con la tastiera.</td></tr>
   <tr><td>Rotella</td><td>Cambia il valore sotto il mouse.</td></tr>
-  <tr><td>Il nome di una sezione</td><td>Il suo interruttore: cliccalo per accendere o spegnere la sezione.</td></tr>
+  <tr><td>Il nome di una sezione</td><td>Il suo interruttore: cliccatelo per accendere o spegnere la sezione (accesa: a colori; spenta: grigio su una piastra scura).</td></tr>
   <tr><td><span class="ui">S</span></td><td>Solo: sentire solo quella sorgente (Click, Sample, Kick, Sub), la coda del Rumble da sola, o ciò che toglie il Limiter. I solo servono all'ascolto: non vengono salvati.</td></tr>
 </table>
 
@@ -96,22 +96,25 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 
 <h3 id="click">Click</h3>
 <figure><img src="img/click.webp" alt="Click" style="max-width:190px"></figure>
+<p>L'attacco del kick. Senza file suona il suo Type; <span class="ui">Load...</span> apre il menu dei suoni, e un file lasciato sulla zona accanto sostituisce il Type.</p>
 <table>
-  <tr><th>Controllo</th><th>Effetto</th></tr>
-  <tr><td>Type</td><td>Tick (il colpo secco della 909), Noise (una raffica filtrata) o Blip (un seno breve).</td></tr>
-  <tr><td>Tone</td><td>Il colore del clic: in basso è sordo, in alto è brillante.</td></tr>
-  <tr><td>Length, Level</td><td>Quanto dura il clic; il suo livello.</td></tr>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td>Load..., la zona</td><td>Il menu: le cartelle a sinistra, i suoni al centro (Factory: Tick, il colpo della 909; Noise, un soffio filtrato; Blip, un seno breve), le azioni a destra (Import..., Rename, Delete, cartelle). Import copia i vostri file nel banco <code>Clicks</code>. La zona mostra il suono in uso: lasciateci sopra un file audio per caricarlo. Scegliere un Type toglie il file.</td></tr>
+  <tr><td>Pitch</td><td>In alto a destra: suona il click più veloce o più lento, in semitoni (più alto: più corto e brillante). Sui Type e sui file.</td></tr>
+  <tr><td>Tone</td><td>Il colore del click: grave è sordo, acuto è brillante.</td></tr>
+  <tr><td>Length, Level</td><td>Quanto dura il click; il suo livello.</td></tr>
 </table>
 
 <h3 id="sample">Sample</h3>
 <figure><img src="img/sample.webp" alt="Sample" style="max-width:190px"></figure>
-<p>Un transiente tuo: clicca <span class="ui">Load...</span> o trascina un file audio in qualsiasi punto della finestra.</p>
+<p>Un transiente vostro. <span class="ui">Load...</span> apre il menu dei suoni: 12 transienti di fabbrica (Beater Hard, Wood Block, Metal Tick, Clap Front, Vinyl Pop...) e i vostri file. Oppure lasciate un file audio sulla zona accanto.</p>
 <table>
-  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td>Load..., la zona</td><td>Lo stesso menu del Click; Import copia i vostri file nel banco <code>Samples</code>, Clear scarica il sample.</td></tr>
   <tr><td>Level, Pitch</td><td>Il suo livello; lo traspone, in semitoni.</td></tr>
-  <tr><td>Start</td><td>Dove comincia a suonare (salta il suo inizio).</td></tr>
-  <tr><td>Decay</td><td>Lo sfuma. Al massimo, suona fino alla fine.</td></tr>
-  <tr><td>Tone</td><td>Un passa-basso: più in basso è più scuro.</td></tr>
+  <tr><td>Start</td><td>Dove inizia a suonare (salta l'inizio).</td></tr>
+  <tr><td>Decay</td><td>Lo spegne in dissolvenza. Al massimo, suona fino alla fine.</td></tr>
+  <tr><td>Tone</td><td>Un passa-basso: più basso, più scuro.</td></tr>
 </table>
 
 <h3 id="kick">Kick</h3>
@@ -140,14 +143,16 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="rumble">Rumble</h3>
-<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:190px"></figure>
-<p>La coda grave che rotola dietro il kick.</p>
+<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:280px"></figure>
+<p>La coda grave che rotola dietro il kick. La sua sorgente è il kick stesso, o un suono vostro suonato a ogni kick nelle stesse linee e con le stesse impostazioni: un altro colore. <span class="ui">Load...</span> apre il menu (Factory: Kick, poi 12 sorgenti fatte apposta: Floor Tom, Taiko, Steel Sheet, Oil Drum, Low Gong, Hall Tail, Parking, Thunder, Engine, Low Wind...), oppure lasciate un file audio sulla zona sotto.</p>
 <table>
-  <tr><th>Controllo</th><th>Effetto</th></tr>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td>Load..., la zona</td><td>La sorgente: <em>Kick</em>, o il nome del file. Import copia i vostri file nel banco <code>Rumbles</code>.</td></tr>
   <tr><td>Level</td><td>Il suo livello.</td></tr>
-  <tr><td>Time, Feedback</td><td>Il tempo di delay (corto: stretto; lungo: un rotolare più lento); quanto continua a rotolare.</td></tr>
-  <tr><td>Tone, Drive</td><td>Un passa-basso dentro il rumble (più in basso è più profondo); saturazione dentro il suo loop.</td></tr>
-  <tr><td>Duck</td><td>Tiene basso il rumble mentre suona il kick, così il punch resta pulito.</td></tr>
+  <tr><td>Time, Feedback</td><td>Il tempo di ritardo (corto: stretto; lungo: un rotolare più lento); quanto continua a rotolare.</td></tr>
+  <tr><td>Tone, Drive</td><td>Un passa-basso nel rumble (più basso, più profondo); saturazione nel suo anello.</td></tr>
+  <tr><td>Duck</td><td>Abbassa il rumble mentre suona il kick: il colpo resta pulito.</td></tr>
+  <tr><td>Pitch</td><td>Suona il file sorgente più veloce o più lento, in semitoni (grigio finché la sorgente è il kick).</td></tr>
 </table>
 
 <h3 id="dist">Distortion</h3>
@@ -159,7 +164,7 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
   <tr><td>Drive</td><td>Quanto forte il suono colpisce la curva.</td></tr>
   <tr><td>Dynamics</td><td>Sopra 0: più drive sull'attacco; sotto 0: più sulla coda.</td></tr>
   <tr><td>Tone, Mix, Output</td><td>Un passa-basso dopo; secco / distorto; il livello dopo.</td></tr>
-  <tr><td>Character, Voicing</td><td>Solo Tape: il ginocchio del clipper (da morbido a duro); quanto dei suoi filtri (0: la curva da sola, 1: il modello completo).</td></tr>
+  <tr><td>Character, Voicing</td><td>Solo Tape (in grigio con gli altri tipi): il ginocchio del clipper (da morbido a duro); quanto dei suoi filtri (0: la curva da sola, 1: il modello completo).</td></tr>
 </table>
 
 <!-- ============================================================ -->
@@ -179,7 +184,7 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="mb">Multiband</h3>
-<figure><img src="img/multiband.webp" alt="Multiband"></figure>
+<figure><img src="img/multiband.webp" alt="Multiband" style="max-width:280px"></figure>
 <p>Tre compressori, uno per banda (LOW, MID, HIGH). Trascina nel suo grafico: le due linee verticali sono i crossover (la loro frequenza in
 basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mostrano la riduzione di guadagno. Clicca in una banda per sceglierla: le caselle sotto mostrano le sue impostazioni. Rotella: il suo ratio. Doppio clic: la sua soglia torna al valore predefinito. L'occhio (in alto a destra) nasconde livelli (spettro, griglia, etichette, riduzione).</p>
 <table>
@@ -198,16 +203,20 @@ basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mos
   <tr><td>Release</td><td>Quanto rapidamente il limiter rilascia.</td></tr>
   <tr><td>Velocity</td><td>Quanto la velocity cambia il livello (0: ogni colpo a pieno livello).</td></tr>
 </table>
-<figure><img src="img/meter.webp" alt="Misuratore e Trigger" style="max-width:190px"></figure>
-<p>Il misuratore mostra il livello d'uscita (OUT) e la riduzione di guadagno del limiter (GR). <span class="ui">TRIGGER</span> suona il kick senza tastiera.</p>
+<figure><img src="img/meter.webp" alt="Misuratore e Trigger" style="max-width:280px"></figure>
+<p>Il misuratore mostra il livello d'uscita (OUT) e la riduzione di guadagno del limiter (GR, in arancione). Più largo che alto, si sdraia, con il picco trattenuto
+in grande a destra; più alto che largo, si alza, con il picco sopra OUT e la riduzione sopra GR. <span class="ui">TRIGGER</span> suona il kick senza tastiera.</p>
 
 <!-- ============================================================ -->
 <h2 id="presets">9. Preset e banchi</h2>
 <p>Clicca il nome del preset per il menu: famiglie a sinistra, preset al centro, azioni a destra (Save, Save As, Rename, Delete,
-Init...). Le frecce li scorrono. Un <strong>*</strong> dopo il nome significa che il suono (o il sample) è cambiato da quando è stato caricato o
+Init...). Le frecce li scorrono. <em>All</em> li elenca tutti in ordine alfabetico, con la loro cartella in piccolo; Save As chiede una cartella (User di default). Un <strong>*</strong> dopo il nome significa che il suono (o il sample) è cambiato da quando è stato caricato o
 salvato. I preset eliminati vanno nel cestino, dopo una conferma.</p>
 <p>I banchi stanno in <code>Documents\Sonic9</code>: <code>Presets</code> (il suono completo, di fabbrica <em>Factory</em>) e <code>EqPresets</code>
 (l'EQ, di fabbrica <em>Basic</em>). <span class="ui">Menu</span> &gt; Bank Folder sceglie un'altra cartella.</p>
+
+<p><code>Samples</code>, <code>Clicks</code> e <code>Rumbles</code> raccolgono i suoni dei tre menu <span class="ui">Load...</span> (di fabbrica
+<em>Factory</em>, ricreata se manca un file o è cambiato). Un file lasciato su Sonic 9 viene <strong>copiato</strong> alla radice del suo banco, come fa Import: resta con i vostri suoni anche se l'originale si sposta. Un preset ricorda i suoi suoni dal loro posto nel banco: li ritrova su un altro computer. Un suono introvabile appare come <em>missing: Nome</em> in rosso, e il preset lo conserva finché non ne scegliete un altro.</p>
 
 <!-- ============================================================ -->
 <h2 id="ref">10. Riferimento rapido</h2>
@@ -222,7 +231,7 @@ salvato. I preset eliminati vanno nel cestino, dopo una conferma.</p>
   <tr><td>Trascinare un punto</td><td>Grafico dell'EQ</td><td>Frequenza e guadagno</td></tr>
   <tr><td>Doppio clic / clic destro su un punto</td><td>Grafico dell'EQ</td><td>Banda accesa / spenta; il suo tipo</td></tr>
   <tr><td>Trascinare</td><td>Grafico del Multiband</td><td>Crossover e soglie</td></tr>
-  <tr><td>Rilasciare un file</td><td>La finestra</td><td>Caricare il sample</td></tr>
+  <tr><td>Rilasciare un file</td><td>La finestra</td><td>Caricare il sample (copiato in Samples)</td></tr>
 </table>
 </main>
 </div>

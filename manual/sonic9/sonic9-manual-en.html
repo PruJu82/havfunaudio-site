@@ -73,7 +73,7 @@ and a limiter sets the final peak. Everything is mono, made to sit under a techn
   <li><span class="ui">Theme</span>: the accent colour and the background (TR Grey, Black, camouflages, zebras, TR Silver). Theme, background
   and window size belong to your computer, not to the presets.</li>
   <li><span class="ui">Menu</span>: the window size (60 % to 200 %; you can also drag the corner), the bank folder and this manual.</li>
-  <li>On the right, on both tabs: the <strong>Limiter</strong>, the meter and <span class="ui">TRIGGER</span>.</li>
+  <li>On the right, each tab has its own <strong>Limiter</strong>, meter and <span class="ui">TRIGGER</span>: the same settings, placed for that tab. Sonic 9 always opens on KICK.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -85,7 +85,7 @@ and a limiter sets the final peak. Everything is mono, made to sit under a techn
   <tr><td>Double-click</td><td>Back to the default value.</td></tr>
   <tr><td>Triple-click</td><td>Back to the default <em>and</em> type a value with the keyboard.</td></tr>
   <tr><td>Wheel</td><td>Changes the value under the mouse.</td></tr>
-  <tr><td>The name of a section</td><td>Its switch: click it to turn the section on or off.</td></tr>
+  <tr><td>The name of a section</td><td>Its switch: click it to turn the section on or off (on: coloured; off: grey on a dark plate).</td></tr>
   <tr><td><span class="ui">S</span></td><td>Solo: hear only that source (Click, Sample, Kick, Sub), the Rumble's tail alone, or what the Limiter removes. Solos are for listening: they are not saved.</td></tr>
 </table>
 
@@ -96,18 +96,21 @@ it, or after the Multiband; the EQ just before or after the Distortion, or befor
 
 <h3 id="click">Click</h3>
 <figure><img src="img/click.webp" alt="Click" style="max-width:190px"></figure>
+<p>The attack of the kick. Without a file it plays its Type; <span class="ui">Load...</span> opens the sounds menu, and a file dropped on the zone next to it replaces the Type.</p>
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
-  <tr><td>Type</td><td>Tick (the 909 knock), Noise (a filtered burst) or Blip (a short sine).</td></tr>
+  <tr><td>Load..., the zone</td><td>The menu: folders on the left, sounds in the middle (Factory: Tick, the 909 knock; Noise, a filtered burst; Blip, a short sine), actions on the right (Import..., Rename, Delete, folders). Import copies your files into the <code>Clicks</code> bank. The zone shows the sound playing: drop an audio file on it to load it. Choosing a Type takes the file away.</td></tr>
+  <tr><td>Pitch</td><td>Top right: plays the click faster or slower, in semitones (higher: shorter and brighter). On the Types and on files.</td></tr>
   <tr><td>Tone</td><td>The colour of the click: low is dull, high is bright.</td></tr>
   <tr><td>Length, Level</td><td>How long the click lasts; its level.</td></tr>
 </table>
 
 <h3 id="sample">Sample</h3>
 <figure><img src="img/sample.webp" alt="Sample" style="max-width:190px"></figure>
-<p>A transient of your own: click <span class="ui">Load...</span> or drop an audio file anywhere on the window.</p>
+<p>A transient of your own. <span class="ui">Load...</span> opens the sounds menu: 12 factory transients (Beater Hard, Wood Block, Metal Tick, Clap Front, Vinyl Pop...) and your own files. Or drop an audio file on the zone next to it.</p>
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Load..., the zone</td><td>The same menu as the Click's; Import copies your files into the <code>Samples</code> bank, Clear unloads the sample.</td></tr>
   <tr><td>Level, Pitch</td><td>Its level; transposes it, in semitones.</td></tr>
   <tr><td>Start</td><td>Where it starts playing (skips its beginning).</td></tr>
   <tr><td>Decay</td><td>Fades it out. At the maximum, it plays to its end.</td></tr>
@@ -140,14 +143,16 @@ it, or after the Multiband; the EQ just before or after the Distortion, or befor
 </table>
 
 <h3 id="rumble">Rumble</h3>
-<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:190px"></figure>
-<p>The low tail that rolls behind the kick.</p>
+<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:280px"></figure>
+<p>The low tail that rolls behind the kick. Its source is the kick itself, or a sound of your own played at each kick through the same lines and the same settings: a new colour. <span class="ui">Load...</span> opens the menu (Factory: Kick, then 12 sources made for it: Floor Tom, Taiko, Steel Sheet, Oil Drum, Low Gong, Hall Tail, Parking, Thunder, Engine, Low Wind...), or drop an audio file on the zone below it.</p>
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Load..., the zone</td><td>The source: <em>Kick</em>, or the name of the file. Import copies your files into the <code>Rumbles</code> bank.</td></tr>
   <tr><td>Level</td><td>Its level.</td></tr>
   <tr><td>Time, Feedback</td><td>The delay time (short: tight; long: a slower roll); how long it keeps rolling.</td></tr>
   <tr><td>Tone, Drive</td><td>A low pass inside the rumble (lower is deeper); saturation inside its loop.</td></tr>
   <tr><td>Duck</td><td>Keeps the rumble down while the kick plays, so the punch stays clear.</td></tr>
+  <tr><td>Pitch</td><td>Plays the source file faster or slower, in semitones (greyed out while the source is the kick).</td></tr>
 </table>
 
 <h3 id="dist">Distortion</h3>
@@ -159,7 +164,7 @@ it, or after the Multiband; the EQ just before or after the Distortion, or befor
   <tr><td>Drive</td><td>How hard the sound hits the curve.</td></tr>
   <tr><td>Dynamics</td><td>Above 0: more drive on the attack; below 0: more on the tail.</td></tr>
   <tr><td>Tone, Mix, Output</td><td>A low pass after it; dry / distorted; the level after it.</td></tr>
-  <tr><td>Character, Voicing</td><td>Tape only: the knee of the clipper (soft to hard); how much of its filters (0: the curve alone, 1: the full model).</td></tr>
+  <tr><td>Character, Voicing</td><td>Tape only (greyed out with the other types): the knee of the clipper (soft to hard); how much of its filters (0: the curve alone, 1: the full model).</td></tr>
 </table>
 
 <!-- ============================================================ -->
@@ -179,7 +184,7 @@ it, or after the Multiband; the EQ just before or after the Distortion, or befor
 </table>
 
 <h3 id="mb">Multiband</h3>
-<figure><img src="img/multiband.webp" alt="Multiband"></figure>
+<figure><img src="img/multiband.webp" alt="Multiband" style="max-width:280px"></figure>
 <p>Three compressors, one per band (LOW, MID, HIGH). Drag in its graph: the two vertical lines are the crossovers (their frequency at the
 bottom), the horizontal line of each band its threshold. The orange bars show the gain reduction. Click in a band to choose it: the boxes below show its settings. Wheel: its ratio. Double-click: its threshold back to the default. The eye (top right) hides layers (spectrum, grid, labels, reduction).</p>
 <table>
@@ -198,16 +203,20 @@ bottom), the horizontal line of each band its threshold. The orange bars show th
   <tr><td>Release</td><td>How fast the limiter lets go.</td></tr>
   <tr><td>Velocity</td><td>How much the velocity changes the level (0: every hit at full level).</td></tr>
 </table>
-<figure><img src="img/meter.webp" alt="Meter and Trigger" style="max-width:190px"></figure>
-<p>The meter shows the output level (OUT) and the limiter's gain reduction (GR). <span class="ui">TRIGGER</span> plays the kick without a keyboard.</p>
+<figure><img src="img/meter.webp" alt="Meter and Trigger" style="max-width:280px"></figure>
+<p>The meter shows the output level (OUT) and the limiter's gain reduction (GR, in orange). Wider than tall, it lies down, the held peak in large figures
+on the right; taller than wide, it stands up, the held peak above OUT and the reduction above GR. <span class="ui">TRIGGER</span> plays the kick without a keyboard.</p>
 
 <!-- ============================================================ -->
 <h2 id="presets">9. Presets and banks</h2>
 <p>Click the preset name for the menu: families on the left, presets in the middle, actions on the right (Save, Save As, Rename, Delete,
-Init...). The arrows step through them. A <strong>*</strong> after the name means the sound (or the sample) changed since it was loaded or
+Init...). The arrows step through them. <em>All</em> lists every preset in alphabetical order, with its folder in small letters; Save As asks for a folder (User by default). A <strong>*</strong> after the name means the sound (or the sample) changed since it was loaded or
 saved. Deleted presets go to the recycle bin, after a confirmation.</p>
 <p>The banks live in <code>Documents\Sonic9</code>: <code>Presets</code> (the whole sound, factory <em>Factory</em>) and <code>EqPresets</code>
 (the EQ, factory <em>Basic</em>). <span class="ui">Menu</span> &gt; Bank Folder chooses another folder.</p>
+
+<p><code>Samples</code>, <code>Clicks</code> and <code>Rumbles</code> hold the sounds of the three <span class="ui">Load...</span> menus (factory
+<em>Factory</em>, rebuilt if a file goes missing or was changed). A file dropped on Sonic 9 is <strong>copied</strong> to the root of its bank, as Import does: it stays with your sounds even if the original moves. A preset remembers its sounds by their place in the bank: it finds them again on another computer. A sound it cannot find shows <em>missing: Name</em> in red, and the preset keeps it until you choose another one.</p>
 
 <!-- ============================================================ -->
 <h2 id="ref">10. Quick reference</h2>
@@ -222,7 +231,7 @@ saved. Deleted presets go to the recycle bin, after a confirmation.</p>
   <tr><td>Drag a point</td><td>EQ graph</td><td>Frequency and gain</td></tr>
   <tr><td>Double-click / right-click a point</td><td>EQ graph</td><td>Band on / off; its type</td></tr>
   <tr><td>Drag</td><td>Multiband graph</td><td>Crossovers and thresholds</td></tr>
-  <tr><td>Drop a file</td><td>The window</td><td>Load the sample</td></tr>
+  <tr><td>Drop a file</td><td>The window</td><td>Load the sample (copied into Samples)</td></tr>
 </table>
 </main>
 </div>
