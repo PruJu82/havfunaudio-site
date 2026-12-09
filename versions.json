@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "products": {
+    "comma": {
+      "name": "Comma",
+      "version": "1.0.0.3",
+      "page": "https://havfunaudio.com/comma.html",
+      "download": "https://havfunaudio.com/download/Comma-Setup-1.0.0.3.exe"
+    },
+    "inner": {
+      "name": "Inner",
+      "version": "1.0.0",
+      "page": "https://havfunaudio.com/inner.html",
+      "download": "https://havfunaudio.com/download/Inner-Setup-1.0.0.exe"
+    },
+    "sonic9": {
+      "name": "Sonic 9",
+      "version": "0.1.5.1",
+      "page": "https://havfunaudio.com/sonic9.html",
+      "download": "https://havfunaudio.com/download/Sonic9-Setup-0.1.5.1.exe"
+    }
+  }
+}
