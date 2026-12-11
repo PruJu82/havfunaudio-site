@@ -180,6 +180,23 @@ figcaption { color: var(--doux); font-size: 0.9rem; margin-top: 10px; text-align
   font-size: 0.9rem; text-decoration: none;
 }
 .annonce:hover { background: rgba(0, 229, 255, 0.22); }
+/* --- HavFun Hub (11/12) : la communaute, puis une ligne par produit --- */
+.hub-communaute { padding-top: 8px; }
+.hub-lien { color: var(--texte); text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.hub-lien:hover { border-color: var(--accent); background: rgba(0, 229, 255, 0.06); }
+.hub-lien h3 { margin: 0 0 6px; }
+.hub-lien .suite { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; }
+.hub-produits { display: grid; gap: 18px; }
+.hub-produit {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 24px;
+  background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 18px;
+}
+.hub-produit img { width: 100%; border-radius: 6px; border: 1px solid var(--bord); display: block; }
+.hub-produit h2 { margin: 6px 0 6px; }
+.hub-produit p { color: var(--doux); margin: 0 0 12px; }
+.hub-version { margin-left: 10px; color: var(--doux); font-size: 0.85rem; }
+.hub-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hub-liens { margin: 12px 0 0 !important; font-size: 0.9rem; }
 .etat {
   display: inline-block; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--accent);
   color: var(--accent); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
@@ -203,5 +220,5 @@ details p { margin: 10px 0 0; }
   body { font-size: 16px; }
   .haut { padding-top: 24px; }
   .entete { justify-content: center; }
-  .produit { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .produit, .hub-produit { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
 }
