@@ -5,19 +5,19 @@
       "name": "Comma",
       "version": "1.0.0.3",
       "page": "https://havfunaudio.com/comma.html",
-      "download": "https://havfunaudio.com/download/Comma-Setup-1.0.0.3.exe"
+      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/comma-1.0.0.3/Comma-Setup-1.0.0.3.exe"
     },
     "inner": {
       "name": "Inner",
       "version": "1.0.0",
       "page": "https://havfunaudio.com/inner.html",
-      "download": "https://havfunaudio.com/download/Inner-Setup-1.0.0.exe"
+      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/inner-1.0.0/Inner-Setup-1.0.0.exe"
     },
     "sonic9": {
       "name": "Sonic 9",
       "version": "0.1.5.6",
       "page": "https://havfunaudio.com/sonic9.html",
-      "download": "https://havfunaudio.com/download/Sonic9-Setup-0.1.5.6.exe"
+      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/sonic9-0.1.5.6/Sonic9-Setup-0.1.5.6.exe"
     }
   }
 }
