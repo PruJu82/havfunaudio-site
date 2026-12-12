@@ -15,9 +15,9 @@
     },
     "sonic9": {
       "name": "Sonic 9",
-      "version": "0.1.5.6",
+      "version": "0.1.5.7",
       "page": "https://havfunaudio.com/sonic9.html",
-      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/sonic9-0.1.5.6/Sonic9-Setup-0.1.5.6.exe"
+      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/sonic9-0.1.5.7/Sonic9-Setup-0.1.5.7.exe"
     }
   }
 }
