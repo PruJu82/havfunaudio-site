@@ -197,6 +197,18 @@ figcaption { color: var(--doux); font-size: 0.9rem; margin-top: 10px; text-align
 .hub-version { margin-left: 10px; color: var(--doux); font-size: 0.85rem; }
 .hub-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .hub-liens { margin: 12px 0 0 !important; font-size: 0.9rem; }
+/* Les mises a jour du Hub (12/12/2026) : un cadre, la liste qui defile, la plus recente en haut. */
+.maj-liste { max-height: 340px; overflow-y: auto; border: 1px solid var(--bord); border-radius: 8px; padding: 4px 18px;
+             background: rgba(255, 255, 255, 0.02); scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.maj-liste::-webkit-scrollbar { width: 8px; }
+.maj-liste::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+.maj-liste::-webkit-scrollbar-track { background: transparent; }
+.maj { padding: 14px 0; border-bottom: 1px solid var(--bord); }
+.maj:last-child { border-bottom: none; }
+.maj-tete { margin: 0 0 6px; display: flex; gap: 12px; align-items: baseline; }
+.maj-tete time { color: var(--doux); font-size: 0.85rem; min-width: 92px; }
+.maj ul { margin: 0; padding-left: 20px; color: var(--doux); }
+.maj li { margin: 3px 0; }
 .etat {
   display: inline-block; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--accent);
   color: var(--accent); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
