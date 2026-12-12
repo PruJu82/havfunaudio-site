@@ -127,15 +127,15 @@ whether several solos can be on together.</p>
   <tr><td>Table</td><td>The wavetable (click: the menu of tables, by family; <em>Load WAV</em> imports your own sound into a User table). The arrows step through them.</td></tr>
   <tr><td>Res</td><td>How many harmonics or partials are played: 32 to 512, or Full. A colour first: fewer harmonics, a darker sound.</td></tr>
   <tr><td>Pitch, Drift, Rate</td><td>Pitch in semitones (its arrows: half a semitone per click); Drift: the pitch moving by itself (in cents), with its shape (sine, triangle, random) and speed -- from a slow drift to a vibrato.</td></tr>
-  <tr><td>Unison, Detune, Spread, Thick</td><td>Up to 8 copies, detuned and spread in the stereo field; Thick thickens the sound (Cycle, Spectral, Shards).</td></tr>
-  <tr><td>Pan, Route</td><td>Balance; and where the oscillator goes: Filter 1-4, Out, Mod Only (it only modulates), or Dry (straight to the output, without filters or effects).</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick, Pan</td><td>Up to 8 copies, detuned and spread in the stereo field; Thick thickens the sound (Cycle, Spectral, Shards); Pan: the balance.</td></tr>
+  <tr><td>Route</td><td>Where the oscillator goes: Filter 1-4, Out, Mod Only (it only modulates), or Dry (straight to the output, without filters or effects).</td></tr>
   <tr><td>Level</td><td>The fader of the oscillator. At the very bottom: silence (-inf).</td></tr>
   <tr><td>Env</td><td>The oscillator's own envelope (off by default). Its icon switches it on; its small curve opens it in full.</td></tr>
 </table>
 
 <h3 id="eng-cycle">Cycle</h3>
 <figure><img src="img/engine-cycle.webp" alt="The Cycle engine"></figure>
-<p>The classic wavetable: one cycle per period, rebuilt from the spectrum. Its tools, each at 0 = the table as it is:</p>
+<p>The classic wavetable: one cycle per period, rebuilt from the spectrum. Its tools, in two frames, PHASE (Punch, Bend, Squash) and HARMONICS (Octave, Harm Shift, Formant, Anchor), each at 0 = the table as it is:</p>
 <table>
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>Punch</td><td>-1: smooth (the phases spread out); +1: sharp (every harmonic in phase). The level stays.</td></tr>
@@ -178,7 +178,7 @@ the effect.</p>
 <figure><img src="img/engine-pulse.webp" alt="The Pulse engine"></figure>
 <p>A very fast sequencer inside the oscillator: 8 or 16 steps per period of the note (clock <em>Note</em>) or per bar (clock <em>Tempo</em>).
 Each step plays an event: an impulse, a burst of noise, a partial, an FM tone, or a cycle of the table (type <em>Table</em>, with Position and
-Spread). In the grid, the top is the level of each step and the bottom its chance; each row has its die. <em>Mutate</em> makes the pattern
+Spread, in the <em>TABLE</em> frame). In the grid, the top is the level of each step and the bottom its chance; each row has its die. <em>Mutate</em> makes the pattern
 evolve (0: frozen). <em>PATTERN</em> loads and saves patterns. The grid lights the steps as they play.</p>
 
 <h3 id="between">PM, Ring, Cross, Mask</h3>
@@ -225,7 +225,7 @@ evolve (0: frozen). <em>PATTERN</em> loads and saves patterns. The grid lights t
 <h2 id="filters">9. Filters and routing</h2>
 <figure><img src="img/filters.webp" alt="FILTERS"></figure>
 <p>Four filter <strong>slots</strong>. Each one is a filter (low-pass, band-pass, high-pass, notch), a comb or a frequency shifter, with its own
-envelope (Env &gt; Cutoff) and its Mix. Its curve appears on the graph, with a handle: sideways = frequency, height = resonance. A slot that is
+envelope (Env &gt; Cutoff) and its Mix. Each slot has its own colour, carried into its settings and its envelope. Its curve appears on the graph; its handle sits in the band of the filters, at the top of the graph: drag sideways = frequency, up or down = resonance (Shift: fine). A slot that is
 off lets the sound through. <em>Filters Open</em> opens all the filters together.</p>
 <figure><img src="img/routing.webp" alt="Routing"></figure>
 <p><span class="ui">Routing</span> (top bar) shows the matrix: each oscillator and the sub go to a slot, to Out or to Dry; each slot goes to a

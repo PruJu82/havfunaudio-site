@@ -127,15 +127,15 @@ si pueden estar activos varios solos a la vez.</p>
   <tr><td>Table</td><td>La tabla de ondas (clic: el menú de tablas, por familias; <em>Load WAV</em> importa tu propio sonido en una tabla User). Las flechas las recorren.</td></tr>
   <tr><td>Res</td><td>Cuántos armónicos o parciales suenan: de 32 a 512, o Full. Ante todo un color: menos armónicos, un sonido más oscuro.</td></tr>
   <tr><td>Pitch, Drift, Rate</td><td>Afinación en semitonos (sus flechas: 0,5 semitonos por clic); Drift: la afinación que se mueve sola (en cents), con su forma (seno, triángulo, aleatoria) y su velocidad -- de una deriva lenta a un vibrato.</td></tr>
-  <tr><td>Unison, Detune, Spread, Thick</td><td>Hasta 8 copias, desafinadas y repartidas en el campo estéreo; Thick engorda el sonido (Cycle, Spectral, Shards).</td></tr>
-  <tr><td>Pan, Route</td><td>Balance; y adónde va el oscilador: Filter 1-4, Out, Mod Only (solo modula) o Dry (directo a la salida, sin filtros ni efectos).</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick, Pan</td><td>Hasta 8 copias, desafinadas y repartidas en el campo estéreo; Thick engorda el sonido (Cycle, Spectral, Shards); Pan: el balance.</td></tr>
+  <tr><td>Route</td><td>Adónde va el oscilador: Filter 1-4, Out, Mod Only (solo modula) o Dry (directo a la salida, sin filtros ni efectos).</td></tr>
   <tr><td>Level</td><td>El fader del oscilador. Abajo del todo: silencio (-inf).</td></tr>
   <tr><td>Env</td><td>La envolvente propia del oscilador (apagada por defecto). Su icono la enciende; su pequeña curva la abre en grande.</td></tr>
 </table>
 
 <h3 id="eng-cycle">Cycle</h3>
 <figure><img src="img/engine-cycle.webp" alt="El motor Cycle"></figure>
-<p>La tabla de ondas clásica: un ciclo por periodo, reconstruido a partir del espectro. Sus herramientas, cada una en 0 = la tabla tal cual:</p>
+<p>La tabla de ondas clásica: un ciclo por periodo, reconstruido a partir del espectro. Sus herramientas, en dos marcos, PHASE (Punch, Bend, Squash) y HARMONICS (Octave, Harm Shift, Formant, Anchor), cada una en 0 = la tabla tal cual:</p>
 <table>
   <tr><th>Control</th><th>Efecto</th></tr>
   <tr><td>Punch</td><td>-1: suave (las fases se reparten); +1: afilado (todos los armónicos en fase). El nivel se mantiene.</td></tr>
@@ -178,7 +178,7 @@ efecto.</p>
 <figure><img src="img/engine-pulse.webp" alt="El motor Pulse"></figure>
 <p>Un secuenciador muy rápido dentro del oscilador: 8 o 16 pasos por periodo de la nota (reloj <em>Note</em>) o por compás (reloj <em>Tempo</em>).
 Cada paso toca un evento: un impulso, una ráfaga de ruido, un parcial, un tono FM o un ciclo de la tabla (tipo <em>Table</em>, con Position y
-Spread). En la rejilla, arriba está el nivel de cada paso y abajo su probabilidad; cada fila tiene su dado. <em>Mutate</em> hace evolucionar el patrón
+Spread, en el marco <em>TABLE</em>). En la rejilla, arriba está el nivel de cada paso y abajo su probabilidad; cada fila tiene su dado. <em>Mutate</em> hace evolucionar el patrón
 (0: congelado). <em>PATTERN</em> carga y guarda patrones. La rejilla ilumina los pasos a medida que suenan.</p>
 
 <h3 id="between">PM, Ring, Cross, Mask</h3>
@@ -225,7 +225,7 @@ Spread). En la rejilla, arriba está el nivel de cada paso y abajo su probabilid
 <h2 id="filters">9. Filtros y enrutamiento</h2>
 <figure><img src="img/filters.webp" alt="FILTERS"></figure>
 <p>Cuatro <strong>slots</strong> de filtro. Cada uno es un filtro (paso bajo, paso banda, paso alto, notch), un filtro peine o un desplazador de frecuencia, con su propia
-envolvente (Env &gt; Cutoff) y su Mix. Su curva aparece en el gráfico, con un tirador: de lado = frecuencia, altura = resonancia. Un slot apagado
+envolvente (Env &gt; Cutoff) y su Mix. Cada slot tiene su propio color, también en sus ajustes y su envolvente. Su curva aparece en el gráfico; su tirador está en la banda de los filtros, arriba del gráfico: arrastrar de lado = frecuencia, arriba o abajo = resonancia (Mayús: fino). Un slot apagado
 deja pasar el sonido. <em>Filters Open</em> abre todos los filtros a la vez.</p>
 <figure><img src="img/routing.webp" alt="Routing"></figure>
 <p><span class="ui">Routing</span> (barra superior) muestra la matriz: cada oscilador y el sub van a un slot, a Out o a Dry; cada slot va a un

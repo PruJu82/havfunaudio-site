@@ -127,15 +127,15 @@ Solo choisit si plusieurs solos peuvent être allumés ensemble.</p>
   <tr><td>Table</td><td>La table d'ondes (un clic : le menu des tables, par famille ; <em>Load WAV</em> importe votre propre son dans une table User). Les flèches les parcourent.</td></tr>
   <tr><td>Res</td><td>Combien d'harmoniques ou de partiels sont joués : 32 à 512, ou Full. Une couleur avant tout : moins d'harmoniques, un son plus sombre.</td></tr>
   <tr><td>Pitch, Drift, Rate</td><td>La hauteur en demi-tons (ses flèches : 0,5 demi-ton par clic) ; Drift : la hauteur qui bouge toute seule (en cents), avec sa forme (sinus, triangle, hasard) et sa vitesse -- de la dérive lente au vibrato.</td></tr>
-  <tr><td>Unison, Detune, Spread, Thick</td><td>Jusqu'à 8 copies, désaccordées et étalées dans la stéréo ; Thick épaissit le son (Cycle, Spectral, Shards).</td></tr>
-  <tr><td>Pan, Route</td><td>La balance ; et où va l'oscillateur : Filter 1-4, Out, Mod Only (il ne fait que moduler), ou Dry (droit à la sortie, sans filtres ni effets).</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick, Pan</td><td>Jusqu'à 8 copies, désaccordées et étalées dans la stéréo ; Thick épaissit le son (Cycle, Spectral, Shards) ; Pan : la balance.</td></tr>
+  <tr><td>Route</td><td>Où va l'oscillateur : Filter 1-4, Out, Mod Only (il ne fait que moduler), ou Dry (droit à la sortie, sans filtres ni effets).</td></tr>
   <tr><td>Level</td><td>Le fader de l'oscillateur. Tout en bas : le silence (-inf).</td></tr>
   <tr><td>Env</td><td>L'enveloppe propre de l'oscillateur (éteinte par défaut). Son icône l'allume ; sa petite courbe l'ouvre en grand.</td></tr>
 </table>
 
 <h3 id="eng-cycle">Cycle</h3>
 <figure><img src="img/engine-cycle.webp" alt="Le moteur Cycle"></figure>
-<p>La table d'ondes classique : un cycle par période, reconstruit depuis le spectre. Ses outils, chacun à 0 = la table telle quelle :</p>
+<p>La table d'ondes classique : un cycle par période, reconstruit depuis le spectre. Ses outils, en deux cadres, PHASE (Punch, Bend, Squash) et HARMONICS (Octave, Harm Shift, Formant, Anchor), chacun à 0 = la table telle quelle :</p>
 <table>
   <tr><th>Réglage</th><th>Rôle</th></tr>
   <tr><td>Punch</td><td>-1 : lisse (les phases s'étalent) ; +1 : pointu (toutes les harmoniques en phase). Le niveau reste.</td></tr>
@@ -178,7 +178,7 @@ Amount prend le nom de l'effet.</p>
 <figure><img src="img/engine-pulse.webp" alt="Le moteur Pulse"></figure>
 <p>Un séquenceur très rapide dans l'oscillateur : 8 ou 16 pas par période de la note (horloge <em>Note</em>) ou par mesure (horloge
 <em>Tempo</em>). Chaque pas joue un événement : une impulsion, un bout de bruit, un partiel, un son FM, ou un cycle de la table (type
-<em>Table</em>, avec Position et Spread). Dans la grille, le haut est le niveau de chaque pas, le bas sa chance ; chaque rangée a son dé.
+<em>Table</em>, avec Position et Spread, dans le cadre <em>TABLE</em>). Dans la grille, le haut est le niveau de chaque pas, le bas sa chance ; chaque rangée a son dé.
 <em>Mutate</em> fait évoluer le motif (0 : figé). <em>PATTERN</em> charge et enregistre des motifs. La grille allume les pas qui jouent.</p>
 
 <h3 id="between">PM, Ring, Cross, Mask</h3>
@@ -225,8 +225,8 @@ tiers d'octave, &plusmn;24 dB) font une courbe de gain en hertz -- comme des for
 <h2 id="filters">9. Filtres et routage</h2>
 <figure><img src="img/filters.webp" alt="FILTERS"></figure>
 <p>Quatre <strong>emplacements</strong> de filtres. Chacun est un filtre (passe-bas, passe-bande, passe-haut, réjecteur), un comb ou un
-décaleur de fréquence, avec sa propre enveloppe (Env &gt; Cutoff) et son Mix. Sa courbe apparaît sur le graphe, avec une poignée : de côté =
-la fréquence, en hauteur = la résonance. Un emplacement éteint laisse passer le son. <em>Filters Open</em> ouvre tous les filtres ensemble.</p>
+décaleur de fréquence, avec sa propre enveloppe (Env &gt; Cutoff) et son Mix. Chaque emplacement a sa couleur, reprise dans ses réglages et son enveloppe. Sa courbe apparaît sur le graphe ; sa poignée est dans la bande des
+filtres, en haut du graphe : glisser de côté = la fréquence, vers le haut ou le bas = la résonance (Maj : fin). Un emplacement éteint laisse passer le son. <em>Filters Open</em> ouvre tous les filtres ensemble.</p>
 <figure><img src="img/routing.webp" alt="Routing"></figure>
 <p><span class="ui">Routing</span> (barre du haut) montre la matrice : chaque oscillateur et le sub vont vers un emplacement, vers Out ou vers
 Dry ; chaque emplacement va vers un emplacement de numéro plus grand, vers Out ou vers Dry. Jamais de boucle. Le son Init : oscillateur 1 &rarr;

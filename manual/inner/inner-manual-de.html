@@ -127,15 +127,15 @@ ob mehrere Solos gleichzeitig aktiv sein können.</p>
   <tr><td>Table</td><td>Die Wavetable (Klick: das Menü der Tables, nach Familien; <em>Load WAV</em> importiert Ihren eigenen Klang in eine User-Table). Die Pfeile blättern durch sie.</td></tr>
   <tr><td>Res</td><td>Wie viele Harmonische oder Teiltöne gespielt werden: 32 bis 512, oder Full. Vor allem eine Farbe: weniger Harmonische, ein dunklerer Klang.</td></tr>
   <tr><td>Pitch, Drift, Rate</td><td>Tonhöhe in Halbtönen (Pfeile: 0,5 Halbtöne pro Klick); Drift: die Tonhöhe bewegt sich von selbst (in Cent), mit ihrer Form (Sinus, Dreieck, Zufall) und Geschwindigkeit -- von langsamem Abdriften bis zum Vibrato.</td></tr>
-  <tr><td>Unison, Detune, Spread, Thick</td><td>Bis zu 8 Kopien, verstimmt und im Stereofeld verteilt; Thick macht den Klang dicker (Cycle, Spectral, Shards).</td></tr>
-  <tr><td>Pan, Route</td><td>Balance; und wohin der Oszillator geht: Filter 1-4, Out, Mod Only (er moduliert nur) oder Dry (direkt zum Ausgang, ohne Filter und Effekte).</td></tr>
+  <tr><td>Unison, Detune, Spread, Thick, Pan</td><td>Bis zu 8 Kopien, verstimmt und im Stereofeld verteilt; Thick macht den Klang dicker (Cycle, Spectral, Shards); Pan: die Balance.</td></tr>
+  <tr><td>Route</td><td>Wohin der Oszillator geht: Filter 1-4, Out, Mod Only (er moduliert nur) oder Dry (direkt zum Ausgang, ohne Filter und Effekte).</td></tr>
   <tr><td>Level</td><td>Der Fader des Oszillators. Ganz unten: Stille (-inf).</td></tr>
   <tr><td>Env</td><td>Die eigene Hüllkurve des Oszillators (standardmäßig aus). Ihr Symbol schaltet sie ein; ihre kleine Kurve öffnet sie in voller Größe.</td></tr>
 </table>
 
 <h3 id="eng-cycle">Cycle</h3>
 <figure><img src="img/engine-cycle.webp" alt="Die Engine Cycle"></figure>
-<p>Die klassische Wavetable: ein Zyklus pro Periode, aus dem Spektrum neu aufgebaut. Ihre Werkzeuge, jedes bei 0 = die Table, wie sie ist:</p>
+<p>Die klassische Wavetable: ein Zyklus pro Periode, aus dem Spektrum neu aufgebaut. Ihre Werkzeuge, in zwei Rahmen, PHASE (Punch, Bend, Squash) und HARMONICS (Octave, Harm Shift, Formant, Anchor), jedes bei 0 = die Table, wie sie ist:</p>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
   <tr><td>Punch</td><td>-1: weich (die Phasen verteilen sich); +1: spitz (alle Harmonischen in Phase). Der Pegel bleibt.</td></tr>
@@ -178,7 +178,7 @@ des Effekts.</p>
 <figure><img src="img/engine-pulse.webp" alt="Die Engine Pulse"></figure>
 <p>Ein sehr schneller Sequencer im Oszillator: 8 oder 16 Schritte pro Periode der Note (Takt <em>Note</em>) oder pro Takt (Takt <em>Tempo</em>).
 Jeder Schritt spielt ein Ereignis: einen Impuls, einen Rauschstoß, einen Teilton, einen FM-Ton oder einen Zyklus der Table (Typ <em>Table</em>, mit Position und
-Spread). Im Raster ist oben der Pegel jedes Schritts und unten seine Wahrscheinlichkeit; jede Zeile hat ihren Würfel. <em>Mutate</em> lässt das Muster
+Spread, im Rahmen <em>TABLE</em>). Im Raster ist oben der Pegel jedes Schritts und unten seine Wahrscheinlichkeit; jede Zeile hat ihren Würfel. <em>Mutate</em> lässt das Muster
 sich entwickeln (0: eingefroren). <em>PATTERN</em> lädt und speichert Muster. Das Raster lässt die Schritte aufleuchten, während sie spielen.</p>
 
 <h3 id="between">PM, Ring, Cross, Mask</h3>
@@ -225,7 +225,7 @@ sich entwickeln (0: eingefroren). <em>PATTERN</em> lädt und speichert Muster. D
 <h2 id="filters">9. Filter und Routing</h2>
 <figure><img src="img/filters.webp" alt="FILTERS"></figure>
 <p>Vier Filter-<strong>Slots</strong>. Jeder ist ein Filter (Tiefpass, Bandpass, Hochpass, Notch), ein Kammfilter oder ein Frequency Shifter, mit seiner eigenen
-Hüllkurve (Env &gt; Cutoff) und seinem Mix. Seine Kurve erscheint auf dem Graphen, mit einem Griff: seitlich = Frequenz, Höhe = Resonanz. Ein ausgeschalteter Slot
+Hüllkurve (Env &gt; Cutoff) und seinem Mix. Jeder Slot hat seine eigene Farbe, auch in seinen Einstellungen und seiner Hüllkurve. Seine Kurve erscheint auf dem Graphen; sein Griff liegt im Band der Filter, oben im Graphen: seitlich ziehen = Frequenz, nach oben oder unten = Resonanz (Shift: fein). Ein ausgeschalteter Slot
 lässt den Klang durch. <em>Filters Open</em> öffnet alle Filter zusammen.</p>
 <figure><img src="img/routing.webp" alt="Routing"></figure>
 <p><span class="ui">Routing</span> (obere Leiste) zeigt die Matrix: Jeder Oszillator und der Sub gehen zu einem Slot, zu Out oder zu Dry; jeder Slot geht zu einem
