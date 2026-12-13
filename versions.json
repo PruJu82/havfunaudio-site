@@ -9,9 +9,9 @@
     },
     "inner": {
       "name": "Inner",
-      "version": "1.0.0.1",
+      "version": "1.0.0.2",
       "page": "https://havfunaudio.com/inner.html",
-      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/inner-1.0.0.1/Inner-Setup-1.0.0.1.exe"
+      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/inner-1.0.0.2/Inner-Setup-1.0.0.2.exe"
     },
     "sonic9": {
       "name": "Sonic 9",
