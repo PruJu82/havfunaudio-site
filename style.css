@@ -234,3 +234,38 @@ details p { margin: 10px 0 0; }
   .entete { justify-content: center; }
   .produit, .hub-produit { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
 }
+
+/* LE SONDAGE ET LA BOITE A MESSAGES DU HUB (18/12/2026, maquette validee : apercu/sondage.html) */
+.avis { max-width: 760px; margin-left: auto; margin-right: auto; }
+.avis .carte { padding: 28px 30px; }
+.avis h2 { margin-bottom: 0.2em; }
+.avis .chapeau { color: var(--doux); margin: 0 0 22px; }
+.avis .question { color: #fff; font-weight: 600; margin: 0 0 12px; }
+.avis .question span, .avis label span { color: var(--doux); font-weight: 400; font-size: 0.9rem; }
+.choix { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+.choix button {
+  font: inherit; font-size: 0.95rem; color: var(--doux); cursor: pointer;
+  background: transparent; border: 1px solid var(--bord); border-radius: 999px; padding: 8px 16px;
+  transition: color .15s, background .15s, box-shadow .15s, border-color .15s;
+}
+.choix button:hover { color: var(--texte); border-color: var(--accent); }
+.choix button[aria-pressed="true"] { color: #031418; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px rgba(0, 229, 255, 0.45); }
+.avis label { display: block; color: #fff; font-weight: 600; margin: 0 0 8px; }
+.avis textarea, .avis input[type=email] {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--texte);
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--bord); border-radius: 8px; padding: 12px 14px;
+}
+.avis textarea { min-height: 120px; resize: vertical; margin-bottom: 18px; }
+.avis textarea:focus, .avis input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+.avis .bas { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+.avis .note { color: var(--doux); font-size: 0.85rem; margin: 0; max-width: 440px; }
+.avis .bouton { font: inherit; cursor: pointer; }
+.avis .bouton:disabled { opacity: 0.6; cursor: wait; }
+.avis .erreur { color: #ff8a8a; font-size: 0.9rem; margin: 12px 0 0; min-height: 0; }
+.avis .erreur:empty { display: none; }
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.avis .merci { display: none; text-align: center; padding: 30px 0 10px; }
+.avis .merci h3 { font-size: 1.4rem; margin-bottom: 0.4em; }
+.avis .merci p { color: var(--doux); margin: 0; }
+.avis.envoye form { display: none; }
+.avis.envoye .merci { display: block; }
