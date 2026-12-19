@@ -53,6 +53,10 @@ td[colspan] { white-space: normal; font-weight: normal; }
 .ui { font-weight: 600; padding: 0 4px; border-radius: 3px; background: var(--code); white-space: nowrap; }
 kbd { font: 13px/1 Consolas, monospace; padding: 2px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--code); }
 .note { background: var(--note); border-left: 4px solid var(--note-line); padding: 10px 14px; border-radius: 4px; margin: 0 0 16px; }
+/* The official latency, in large type before everything else. */
+.latence { background: var(--note); border: 2px solid var(--note-line); border-radius: 8px; padding: 18px 22px; margin: 0 0 32px; font-size: 18px; }
+.latence .grand { font-size: 28px; font-weight: 700; line-height: 1.25; margin: 0 0 8px; }
+.latence p:last-child { margin: 0; }
 .flow { font: 14px/1.7 Consolas, monospace; background: var(--code); padding: 12px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
 ol.callouts li::marker { font-weight: 700; color: var(--accent); }
 @media (max-width: 900px) {
