@@ -48,7 +48,7 @@ e un limiter fissa il picco finale. Tutto è mono, fatto per stare sotto una tra
 <ul>
   <li>il plugin <strong>VST3</strong> in <code>C:\Program Files\Common Files\VST3</code>;</li>
   <li>l'applicazione <strong>standalone</strong> <code>Sonic 9.exe</code> e questo manuale in <code>C:\Program Files\HavFun Company\Sonic 9</code>, con un collegamento nel menu Start;</li>
-  <li>i tuoi <strong>file</strong> stanno in <code>Documents\Sonic9</code>: preset, preset di EQ, la disposizione della finestra e le tue impostazioni. Il programma di installazione non li sostituisce mai.</li>
+  <li>i tuoi <strong>file</strong> stanno in <code>Documents\Sonic9</code>: preset, preset di EQ e le tue impostazioni. Il programma di installazione non li sostituisce mai; un aggiornamento porta solo l'ultima disposizione della finestra.</li>
 </ul>
 <p>Nell'ultima pagina, il programma di installazione propone di avviare Sonic 9 e di mostrare questo manuale. Più tardi, <span class="ui">Menu</span> &gt; <em>User Manual</em> lo riapre.</p>
 
@@ -72,7 +72,7 @@ e un limiter fissa il picco finale. Tutto è mono, fatto per stare sotto una tra
   <span class="ui">SCULPT</span> (EQ e Multiband); <span class="ui">Theme</span>; <span class="ui">?</span> (fumetti d'aiuto); <span class="ui">Menu</span>.</li>
   <li><span class="ui">Theme</span>: il colore d'accento e lo sfondo (TR Grey, Black, mimetiche, zebrature, TR Silver). Tema, sfondo
   e dimensione della finestra appartengono al tuo computer, non ai preset.</li>
-  <li><span class="ui">Menu</span>: la dimensione della finestra (dal 60 % al 200 %; puoi anche trascinare l'angolo), la cartella dei banchi e questo manuale.</li>
+  <li><span class="ui">Menu</span>: la dimensione della finestra (dal 60 % al 200 %; puoi anche trascinare l'angolo), la cartella dei banchi, questo manuale, il Discord e la ricerca di aggiornamenti.</li>
   <li>A destra, ogni scheda ha il suo <strong>Limiter</strong>, il suo misuratore e il suo <span class="ui">TRIGGER</span>: le stesse impostazioni, collocate per quella scheda. Sonic 9 si apre sempre su KICK.</li>
 </ul>
 
@@ -95,18 +95,18 @@ e un limiter fissa il picco finale. Tutto è mono, fatto per stare sotto una tra
 di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o dopo il Multiband.</p>
 
 <h3 id="click">Click</h3>
-<figure><img src="img/click.webp" alt="Click" style="max-width:190px"></figure>
+<figure><img src="img/click.webp" alt="Click" style="width:220px"></figure>
 <p>L'attacco del kick. Senza file suona il suo Type; <span class="ui">Load...</span> apre il menu dei suoni, e un file lasciato sulla zona accanto sostituisce il Type.</p>
 <table>
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
   <tr><td>Load..., la zona</td><td>Il menu: le cartelle a sinistra, i suoni al centro (Factory: Tick, il colpo della 909; Noise, un soffio filtrato; Blip, un seno breve), le azioni a destra (Import..., Rename, Delete, cartelle). Import copia i vostri file nel banco <code>Clicks</code>. La zona mostra il suono in uso: lasciateci sopra un file audio per caricarlo. Scegliere un Type toglie il file.</td></tr>
-  <tr><td>Pitch</td><td>In alto a destra: suona il click più veloce o più lento, in semitoni (più alto: più corto e brillante). Sui Type e sui file.</td></tr>
+  <tr><td>Pitch</td><td>Suona il click più veloce o più lento, in semitoni (più alto: più corto e brillante). Sui Type e sui file.</td></tr>
   <tr><td>Tone</td><td>Il colore del click: grave è sordo, acuto è brillante.</td></tr>
   <tr><td>Length, Level</td><td>Quanto dura il click; il suo livello.</td></tr>
 </table>
 
 <h3 id="sample">Sample</h3>
-<figure><img src="img/sample.webp" alt="Sample" style="max-width:190px"></figure>
+<figure><img src="img/sample.webp" alt="Sample" style="width:220px"></figure>
 <p>Un transiente vostro. <span class="ui">Load...</span> apre il menu dei suoni: 12 transienti di fabbrica (Beater Hard, Wood Block, Metal Tick, Clap Front, Vinyl Pop...) e i vostri file. Oppure lasciate un file audio sulla zona accanto.</p>
 <table>
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
@@ -118,7 +118,7 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="kick">Kick</h3>
-<figure><img src="img/kick.webp" alt="Kick"></figure>
+<figure><img src="img/kick.webp" alt="Kick" style="width:420px"></figure>
 <p>Il corpo della 909: un seno la cui altezza scende.</p>
 <table>
   <tr><th>Controllo</th><th>Effetto</th></tr>
@@ -133,7 +133,7 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="sub">Sub</h3>
-<figure><img src="img/sub.webp" alt="Sub" style="max-width:190px"></figure>
+<figure><img src="img/sub.webp" alt="Sub" style="width:360px"></figure>
 <p>Un seno 808 agganciato al kick (legge la fase del corpo: nessun battimento).</p>
 <table>
   <tr><th>Controllo</th><th>Effetto</th></tr>
@@ -145,7 +145,7 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="rumble">Rumble</h3>
-<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:280px"></figure>
+<figure><img src="img/rumble.webp" alt="Rumble" style="width:360px"></figure>
 <p>La coda grave che rotola dietro il kick. La sua sorgente è il kick stesso, o un suono vostro suonato a ogni kick nelle stesse linee e con le stesse impostazioni: un altro colore. <span class="ui">Load...</span> apre il menu (Factory: Kick, poi 12 sorgenti fatte apposta: Floor Tom, Taiko, Steel Sheet, Oil Drum, Low Gong, Hall Tail, Parking, Thunder, Engine, Low Wind...), oppure lasciate un file audio sulla zona sotto.</p>
 <table>
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
@@ -158,7 +158,7 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="dist">Distortion</h3>
-<figure><img src="img/distortion.webp" alt="Distortion"></figure>
+<figure><img src="img/distortion.webp" alt="Distortion" style="width:420px"></figure>
 <table>
   <tr><th>Controllo</th><th>Effetto</th></tr>
   <tr><td>Type</td><td>La curva: Soft, Tube, Tape (il modello di Comma), Hard o Fold.</td></tr>
@@ -174,11 +174,11 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 <figure><img src="img/tab-sculpt.webp" alt="La scheda SCULPT"></figure>
 
 <h3 id="eq">EQ</h3>
-<figure><img src="img/eq.webp" alt="EQ"></figure>
+<figure><img src="img/eq.webp" alt="EQ" style="width:420px"></figure>
 <p>Otto bande su un grafico, con lo spettro dietro. Una banda neutra viene saltata: non costa nulla e non cambia nulla.</p>
 <table>
   <tr><th>Controllo</th><th>Effetto</th></tr>
-  <tr><td>Il grafico</td><td>Trascina un punto numerato: frequenza e guadagno (in High Pass, Low Pass e Notch: frequenza e Q). Rotella su un Bell o uno shelf: il suo Q. Doppio clic su un punto: banda accesa / spenta. Clic destro: il suo tipo. L'occhio (in alto a destra) nasconde livelli (spettro, curva, griglia, etichette); i punti restano.</td></tr>
+  <tr><td>Il grafico</td><td>Trascina un punto numerato: frequenza e guadagno (in High Pass, Low Pass e Notch: frequenza e Q). Rotella su un Bell o uno shelf: il suo Q. Doppio clic su un punto: banda accesa / spenta. Clic destro: il suo tipo. L'occhio (sopra il grafico) nasconde livelli (spettro, curva, griglia, etichette); i punti restano.</td></tr>
   <tr><td>Position</td><td>Dove si trova l'EQ: subito prima o dopo la Distortion, o prima o dopo il Multiband.</td></tr>
   <tr><td>EQ n On, S</td><td>La banda mostrata sotto il grafico: il suo interruttore e il suo solo.</td></tr>
   <tr><td>Type, Freq, Gain, Q</td><td>Bell, shelf, High / Low Pass o Notch; la sua frequenza, il guadagno (Bell e shelf) e la larghezza (alto: stretta).</td></tr>
@@ -186,9 +186,9 @@ di esso o dopo il Multiband; l'EQ subito prima o dopo la Distortion, o prima o d
 </table>
 
 <h3 id="mb">Multiband</h3>
-<figure><img src="img/multiband.webp" alt="Multiband" style="max-width:280px"></figure>
+<figure><img src="img/multiband.webp" alt="Multiband" style="width:420px"></figure>
 <p>Tre compressori, uno per banda (LOW, MID, HIGH). Trascina nel suo grafico: le due linee verticali sono i crossover (la loro frequenza in
-basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mostrano la riduzione di guadagno. Clicca in una banda per sceglierla: le caselle sotto mostrano le sue impostazioni. Rotella: il suo ratio. Doppio clic: la sua soglia torna al valore predefinito. L'occhio (in alto a destra) nasconde livelli (spettro, griglia, etichette, riduzione).</p>
+basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mostrano la riduzione di guadagno. Clicca in una banda per sceglierla: le caselle sotto mostrano le sue impostazioni. Rotella: il suo ratio. Doppio clic: la sua soglia torna al valore predefinito. L'occhio (sopra il grafico) nasconde livelli (spettro, griglia, etichette, riduzione).</p>
 <table>
   <tr><th>Controllo</th><th>Effetto</th></tr>
   <tr><td>Thr, Ratio, Gain (per banda)</td><td>Dove comincia la compressione; quanto forte comprime al di sopra; il livello della banda dopo la compressione.</td></tr>
@@ -197,7 +197,7 @@ basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mos
 
 <!-- ============================================================ -->
 <h2 id="out">8. Limiter, misuratore, Trigger</h2>
-<figure><img src="img/limiter.webp" alt="Limiter" style="max-width:190px"></figure>
+<figure><img src="img/limiter.webp" alt="Limiter" style="width:360px"></figure>
 <table>
   <tr><th>Controllo</th><th>Effetto</th></tr>
   <tr><td>Drive</td><td>Spinge il suono nel limiter: più forte, più denso.</td></tr>
@@ -205,7 +205,7 @@ basso), la linea orizzontale di ogni banda la sua soglia. Le barre arancioni mos
   <tr><td>Release</td><td>Quanto rapidamente il limiter rilascia.</td></tr>
   <tr><td>Velocity</td><td>Quanto la velocity cambia il livello (0: ogni colpo a pieno livello).</td></tr>
 </table>
-<figure><img src="img/meter.webp" alt="Misuratore e Trigger" style="max-width:280px"></figure>
+<figure><img src="img/meter.webp" alt="Misuratore e Trigger" style="width:360px"></figure>
 <p>Il misuratore mostra il livello d'uscita (OUT) e la riduzione di guadagno del limiter (GR, in arancione). Più largo che alto, si sdraia, con il picco trattenuto
 in grande a destra; più alto che largo, si alza, con il picco sopra OUT e la riduzione sopra GR. <span class="ui">TRIGGER</span> suona il kick senza tastiera.</p>
 

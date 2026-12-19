@@ -48,7 +48,7 @@ und ein Limiter setzt die endgültige Spitze. Alles ist mono, gemacht, um unter 
 <ul>
   <li>das <strong>VST3</strong>-Plugin in <code>C:\Program Files\Common Files\VST3</code>;</li>
   <li>die <strong>Standalone</strong>-Anwendung <code>Sonic 9.exe</code> und dieses Handbuch in <code>C:\Program Files\HavFun Company\Sonic 9</code>, mit einer Verknüpfung im Startmenü;</li>
-  <li>Ihre <strong>eigenen Dateien</strong> liegen in <code>Documents\Sonic9</code>: Presets, EQ-Presets, das Fensterlayout und Ihre Einstellungen. Das Installationsprogramm ersetzt sie nie.</li>
+  <li>Ihre <strong>eigenen Dateien</strong> liegen in <code>Documents\Sonic9</code>: Presets, EQ-Presets und Ihre Einstellungen. Das Installationsprogramm ersetzt sie nie; ein Update bringt nur das neueste Fensterlayout mit.</li>
 </ul>
 <p>Auf seiner letzten Seite bietet das Installationsprogramm an, Sonic 9 zu starten und dieses Handbuch anzuzeigen. Später öffnet <span class="ui">Menu</span> &gt; <em>User Manual</em> es wieder.</p>
 
@@ -72,7 +72,7 @@ und ein Limiter setzt die endgültige Spitze. Alles ist mono, gemacht, um unter 
   <span class="ui">SCULPT</span> (EQ und Multiband); <span class="ui">Theme</span>; <span class="ui">?</span> (Hilfeblasen); <span class="ui">Menu</span>.</li>
   <li><span class="ui">Theme</span>: die Akzentfarbe und der Hintergrund (TR Grey, Black, Tarnmuster, Zebras, TR Silver). Thema, Hintergrund
   und Fenstergröße gehören zu Ihrem Computer, nicht zu den Presets.</li>
-  <li><span class="ui">Menu</span>: die Fenstergröße (60 % bis 200 %; Sie können auch an der Ecke ziehen), der Bankordner und dieses Handbuch.</li>
+  <li><span class="ui">Menu</span>: die Fenstergröße (60 % bis 200 %; Sie können auch an der Ecke ziehen), der Bankordner, dieses Handbuch, der Discord und die Suche nach Updates.</li>
   <li>Rechts hat jeder Tab seinen eigenen <strong>Limiter</strong>, Pegelmesser und <span class="ui">TRIGGER</span>: dieselben Einstellungen, für diesen Tab platziert. Sonic 9 öffnet immer auf KICK.</li>
 </ul>
 
@@ -95,18 +95,18 @@ und ein Limiter setzt die endgültige Spitze. Alles ist mono, gemacht, um unter 
 ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vor oder nach dem Multiband.</p>
 
 <h3 id="click">Click</h3>
-<figure><img src="img/click.webp" alt="Click" style="max-width:190px"></figure>
+<figure><img src="img/click.webp" alt="Click" style="width:220px"></figure>
 <p>Der Anschlag des Kicks. Ohne Datei spielt er seinen Type; <span class="ui">Load...</span> öffnet das Sound-Menü, und eine Datei, die auf das Feld daneben gezogen wird, ersetzt den Type.</p>
 <table>
   <tr><th>Regler</th><th>Was er tut</th></tr>
   <tr><td>Load..., das Feld</td><td>Das Menü: links die Ordner, in der Mitte die Sounds (Factory: Tick, das Klopfen der 909; Noise, ein gefilterter Rauschstoß; Blip, ein kurzer Sinus), rechts die Aktionen (Import..., Rename, Delete, Ordner). Import kopiert Ihre Dateien in die Bank <code>Clicks</code>. Das Feld zeigt den aktuellen Sound: Ziehen Sie eine Audiodatei darauf, um sie zu laden. Ein Type entfernt die Datei wieder.</td></tr>
-  <tr><td>Pitch</td><td>Oben rechts: spielt den Click schneller oder langsamer, in Halbtönen (höher: kürzer und heller). Für die Types und für Dateien.</td></tr>
+  <tr><td>Pitch</td><td>Spielt den Click schneller oder langsamer, in Halbtönen (höher: kürzer und heller). Für die Types und für Dateien.</td></tr>
   <tr><td>Tone</td><td>Die Farbe des Clicks: tief dumpf, hoch hell.</td></tr>
   <tr><td>Length, Level</td><td>Wie lange der Click dauert; sein Pegel.</td></tr>
 </table>
 
 <h3 id="sample">Sample</h3>
-<figure><img src="img/sample.webp" alt="Sample" style="max-width:190px"></figure>
+<figure><img src="img/sample.webp" alt="Sample" style="width:220px"></figure>
 <p>Ein eigener Transient. <span class="ui">Load...</span> öffnet das Sound-Menü: 12 Werks-Transienten (Beater Hard, Wood Block, Metal Tick, Clap Front, Vinyl Pop...) und Ihre eigenen Dateien. Oder ziehen Sie eine Audiodatei auf das Feld daneben.</p>
 <table>
   <tr><th>Regler</th><th>Was er tut</th></tr>
@@ -118,7 +118,7 @@ ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vo
 </table>
 
 <h3 id="kick">Kick</h3>
-<figure><img src="img/kick.webp" alt="Kick"></figure>
+<figure><img src="img/kick.webp" alt="Kick" style="width:420px"></figure>
 <p>Der Körper der 909: ein Sinus, dessen Tonhöhe fällt.</p>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
@@ -133,7 +133,7 @@ ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vo
 </table>
 
 <h3 id="sub">Sub</h3>
-<figure><img src="img/sub.webp" alt="Sub" style="max-width:190px"></figure>
+<figure><img src="img/sub.webp" alt="Sub" style="width:360px"></figure>
 <p>Ein 808-Sinus, an die Kick gekoppelt (er liest die Phase des Körpers: keine Schwebung).</p>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
@@ -145,7 +145,7 @@ ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vo
 </table>
 
 <h3 id="rumble">Rumble</h3>
-<figure><img src="img/rumble.webp" alt="Rumble" style="max-width:280px"></figure>
+<figure><img src="img/rumble.webp" alt="Rumble" style="width:360px"></figure>
 <p>Der tiefe Nachhall, der hinter dem Kick rollt. Seine Quelle ist der Kick selbst oder ein eigener Sound, der bei jedem Kick durch dieselben Leitungen mit denselben Einstellungen läuft: eine neue Farbe. <span class="ui">Load...</span> öffnet das Menü (Factory: Kick, dann 12 eigens dafür gemachte Quellen: Floor Tom, Taiko, Steel Sheet, Oil Drum, Low Gong, Hall Tail, Parking, Thunder, Engine, Low Wind...), oder ziehen Sie eine Audiodatei auf das Feld darunter.</p>
 <table>
   <tr><th>Regler</th><th>Was er tut</th></tr>
@@ -158,7 +158,7 @@ ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vo
 </table>
 
 <h3 id="dist">Distortion</h3>
-<figure><img src="img/distortion.webp" alt="Distortion"></figure>
+<figure><img src="img/distortion.webp" alt="Distortion" style="width:420px"></figure>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
   <tr><td>Type</td><td>Die Kurve: Soft, Tube, Tape (das Modell von Comma), Hard oder Fold.</td></tr>
@@ -174,11 +174,11 @@ ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vo
 <figure><img src="img/tab-sculpt.webp" alt="Der Tab SCULPT"></figure>
 
 <h3 id="eq">EQ</h3>
-<figure><img src="img/eq.webp" alt="EQ"></figure>
+<figure><img src="img/eq.webp" alt="EQ" style="width:420px"></figure>
 <p>Acht Bänder auf einem Graphen, mit dem Spektrum dahinter. Ein neutrales Band wird übersprungen: Es kostet nichts und ändert nichts.</p>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
-  <tr><td>Der Graph</td><td>Ziehen Sie einen nummerierten Punkt: Frequenz und Verstärkung (bei High Pass, Low Pass und Notch: Frequenz und Q). Mausrad auf einem Bell oder Shelf: sein Q. Doppelklick auf einen Punkt: Band ein / aus. Rechtsklick: sein Typ. Das Auge (oben rechts) blendet Ebenen aus (Spektrum, Kurve, Raster, Beschriftungen); die Punkte bleiben.</td></tr>
+  <tr><td>Der Graph</td><td>Ziehen Sie einen nummerierten Punkt: Frequenz und Verstärkung (bei High Pass, Low Pass und Notch: Frequenz und Q). Mausrad auf einem Bell oder Shelf: sein Q. Doppelklick auf einen Punkt: Band ein / aus. Rechtsklick: sein Typ. Das Auge (über dem Graphen) blendet Ebenen aus (Spektrum, Kurve, Raster, Beschriftungen); die Punkte bleiben.</td></tr>
   <tr><td>Position</td><td>Wo der EQ sitzt: direkt vor oder nach der Distortion, oder vor oder nach dem Multiband.</td></tr>
   <tr><td>EQ n On, S</td><td>Das unter dem Graphen gezeigte Band: sein Schalter und sein Solo.</td></tr>
   <tr><td>Type, Freq, Gain, Q</td><td>Bell, Shelves, High / Low Pass oder Notch; seine Frequenz, Verstärkung (Bell und Shelves) und Breite (hoch: schmal).</td></tr>
@@ -186,9 +186,9 @@ ihm oder nach dem Multiband; der EQ direkt vor oder nach der Distortion, oder vo
 </table>
 
 <h3 id="mb">Multiband</h3>
-<figure><img src="img/multiband.webp" alt="Multiband" style="max-width:280px"></figure>
+<figure><img src="img/multiband.webp" alt="Multiband" style="width:420px"></figure>
 <p>Drei Kompressoren, einer pro Band (LOW, MID, HIGH). Ziehen Sie in seinem Graphen: Die zwei senkrechten Linien sind die Übergänge (ihre Frequenz
-unten), die waagerechte Linie jedes Bandes sein Schwellwert. Die orangefarbenen Balken zeigen die Pegelreduktion. Klicken Sie in ein Band, um es zu wählen: Die Felder darunter zeigen seine Einstellungen. Mausrad: sein Ratio. Doppelklick: sein Schwellwert zurück auf den Standard. Das Auge (oben rechts) blendet Ebenen aus (Spektrum, Raster, Beschriftungen, Reduktion).</p>
+unten), die waagerechte Linie jedes Bandes sein Schwellwert. Die orangefarbenen Balken zeigen die Pegelreduktion. Klicken Sie in ein Band, um es zu wählen: Die Felder darunter zeigen seine Einstellungen. Mausrad: sein Ratio. Doppelklick: sein Schwellwert zurück auf den Standard. Das Auge (über dem Graphen) blendet Ebenen aus (Spektrum, Raster, Beschriftungen, Reduktion).</p>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
   <tr><td>Thr, Ratio, Gain (pro Band)</td><td>Wo die Kompression beginnt; wie stark sie darüber komprimiert; der Pegel des Bandes nach der Kompression.</td></tr>
@@ -197,7 +197,7 @@ unten), die waagerechte Linie jedes Bandes sein Schwellwert. Die orangefarbenen 
 
 <!-- ============================================================ -->
 <h2 id="out">8. Limiter, Pegelmesser, Trigger</h2>
-<figure><img src="img/limiter.webp" alt="Limiter" style="max-width:190px"></figure>
+<figure><img src="img/limiter.webp" alt="Limiter" style="width:360px"></figure>
 <table>
   <tr><th>Regler</th><th>Wirkung</th></tr>
   <tr><td>Drive</td><td>Treibt den Klang in den Limiter: lauter, dichter.</td></tr>
@@ -205,7 +205,7 @@ unten), die waagerechte Linie jedes Bandes sein Schwellwert. Die orangefarbenen 
   <tr><td>Release</td><td>Wie schnell der Limiter loslässt.</td></tr>
   <tr><td>Velocity</td><td>Wie stark die Anschlagstärke den Pegel ändert (0: jeder Schlag mit vollem Pegel).</td></tr>
 </table>
-<figure><img src="img/meter.webp" alt="Pegelmesser und Trigger" style="max-width:280px"></figure>
+<figure><img src="img/meter.webp" alt="Pegelmesser und Trigger" style="width:360px"></figure>
 <p>Der Pegelmesser zeigt den Ausgangspegel (OUT) und die Pegelreduktion des Limiters (GR, orange). Breiter als hoch liegt er, die gehaltene Spitze groß
 rechts; höher als breit steht er, die Spitze über OUT und die Reduktion über GR. <span class="ui">TRIGGER</span> spielt den Kick ohne Tastatur.</p>
 
