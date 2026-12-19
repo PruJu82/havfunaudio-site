@@ -43,6 +43,17 @@
 
 
 <script>
+document.querySelectorAll('.video a[data-video]').forEach(function (a) {
+  a.onclick = function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.dataset.titre; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    a.replaceWith(f); f.focus();
+  };
+});
 document.querySelectorAll('.carrousel').forEach(function (c) {
   var vues = c.querySelectorAll('.vue'), minis = c.querySelectorAll('.miniatures button');
   var compteur = c.querySelector('.compteur'), i = 0, minuteur = null;

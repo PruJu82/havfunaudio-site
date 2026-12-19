@@ -129,6 +129,28 @@ figcaption { color: var(--doux); font-size: 0.9rem; margin-top: 10px; text-align
 .captures { grid-template-columns: minmax(0, 1fr); }   /* la bande des miniatures ne doit pas elargir la page */
 .doux { color: var(--doux); margin-top: -0.4em; }
 
+/* La video du produit (19/12) : notre image et un bouton ; le lecteur de YouTube ne prend sa place qu'au clic */
+.video { max-width: 740px; margin: 4px auto 22px; }
+.video a, .video iframe {
+  display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+  border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 229, 255, 0.08);
+}
+.video img { width: 100%; height: 100%; object-fit: cover; }
+.video .lire {
+  position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%;
+  background: rgba(10, 17, 22, 0.82); border: 2px solid var(--accent); box-shadow: 0 0 28px rgba(0, 229, 255, 0.45); transition: transform 0.2s, background 0.2s;
+}
+.video .lire::after {
+  content: ""; position: absolute; left: 29px; top: 22px; border-style: solid; border-width: 14px 0 14px 23px;
+  border-color: transparent transparent transparent var(--accent);
+}
+.video a:hover .lire, .video a:focus-visible .lire { transform: scale(1.1); background: rgba(0, 60, 70, 0.9); }
+.video .duree {
+  position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 999px;
+  background: rgba(10, 17, 22, 0.82); color: var(--texte); font-size: 0.85rem;
+}
+.note-video { color: var(--doux); font-size: 0.8rem; margin: 10px 0 0; opacity: 0.8; }
+
 /* Le lecteur : un seul audio, la liste des demos dessous, a hauteur fixe */
 .lecteur { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); overflow: hidden; }
 .en-cours {
@@ -232,6 +254,7 @@ details p { margin: 10px 0 0; }
   body { font-size: 16px; }
   .haut { padding-top: 24px; }
   .entete { justify-content: center; }
+  .video .lire { transform: scale(0.8); }
   .produit, .hub-produit { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
 }
 
