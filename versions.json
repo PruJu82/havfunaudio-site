@@ -3,9 +3,9 @@
   "products": {
     "comma": {
       "name": "Comma",
-      "version": "1.0.0.3",
+      "version": "1.0.0.4",
       "page": "https://havfunaudio.com/comma.html",
-      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/comma-1.0.0.3/Comma-Setup-1.0.0.3.exe"
+      "download": "https://github.com/PruJu82/havfunaudio-site/releases/download/comma-1.0.0.4/Comma-Setup-1.0.0.4.exe"
     },
     "inner": {
       "name": "Inner",
